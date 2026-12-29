@@ -1,0 +1,6 @@
+node_modules/
+dist/
+.vercel/
+test/shots/
+*.log
+.DS_Store

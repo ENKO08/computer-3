@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CALM · Study tools for four courses</title>
+<meta name="description" content="CALM: interactive study tools for Classical Control Systems, TE 385 Signals and Systems, COE 381 Microprocessors and MATH 351 Numerical Analysis.">
+<meta property="og:title" content="CALM · Study tools for four courses">
+<meta property="og:description" content="Lessons, labs, simulators and timed practice papers, with worked solutions.">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#0E1117">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230E1117'/%3E%3Cpath d='M5 22C7.5 6 10 6 12 16c1.6 6.5 3.4 6.5 5 0 1.1-3.8 2.4-3.8 3.5 0 .8 2.2 1.8 2.2 2.5 0' fill='none' stroke='%2358C4DD' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='M23 16h4.5' stroke='%23F0C674' stroke-width='2.4' stroke-linecap='round'/%3E%3C/svg%3E">
+<script>
+// Old links to the control course (from when it was the whole site) carry a route like #sim or #l-routh: send them on.
+if (/^#(home|sim|lab|challenges|l-|ch-)/.test(location.hash)) location.replace('control/index.html' + location.hash);
+// Draw the hero curve on the first visit only, not every time a student comes back from a course.
+try { if (sessionStorage.getItem('calm-seen')) document.documentElement.className += ' seen'; sessionStorage.setItem('calm-seen', '1'); } catch (e) {}
+</script>
+<style>
+@font-face{font-family:Inter;font-style:normal;font-weight:400;font-display:swap;src:url(fonts/inter-latin-400-normal.woff2) format('woff2')}
+@font-face{font-family:Inter;font-style:normal;font-weight:600;font-display:swap;src:url(fonts/inter-latin-600-normal.woff2) format('woff2')}
+@font-face{font-family:CalmSerif;font-style:normal;font-weight:400;font-display:swap;src:url(fonts/KaTeX_Main-Regular.woff2) format('woff2')}
+:root{--bg:#0E1117;--panel:#141820;--well:#0B0E13;--line:rgba(255,255,255,.08);--ink:#E6EDF3;--dim:#AAB4BF;--mute:#7D8590;--cy:#58C4DD;--au:#F0C674;--mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+*{box-sizing:border-box}
+html{background:var(--bg)}
+body{margin:0;color:var(--ink);font:16px/1.55 Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:clip}
+.wrap{max-width:1120px;margin:0 auto;padding:0 clamp(16px,4vw,32px)}
+
+/* hero */
+.hero{padding-top:clamp(40px,8vw,88px)}
+.hero h1{display:flex;align-items:center;gap:clamp(14px,2vw,22px);margin:0;font:400 clamp(60px,11vw,112px)/1 CalmSerif,Georgia,serif;letter-spacing:.045em}
+.hero h1 svg{width:clamp(44px,7vw,72px);height:auto;flex:none}
+.lede{margin:22px 0 0;max-width:34em;font-size:clamp(17px,2vw,20px);line-height:1.5;color:var(--dim)}
+.lede b{color:var(--ink);font-weight:600}
+.band{position:relative;height:clamp(96px,15vw,168px);margin-top:clamp(28px,5vw,48px)}
+.band svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.band .resp{fill:none;stroke:var(--cy);stroke-width:2;stroke-linejoin:round;vector-effect:non-scaling-stroke}
+.band .final{stroke:var(--au);stroke-width:1.25;stroke-dasharray:5 7;opacity:.7;vector-effect:non-scaling-stroke}
+.band .zero{stroke:rgba(255,255,255,.1);stroke-width:1;vector-effect:non-scaling-stroke}
+.band .tol{fill:var(--au);opacity:.13}
+.band .tick{stroke:var(--au);stroke-width:1.25;opacity:.8;vector-effect:non-scaling-stroke}
+.settle{position:absolute;left:53.4%;top:calc(37% + 16px);transform:translateX(-50%);font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--au);opacity:.85;white-space:nowrap}
+.draw{animation:reveal 1.8s cubic-bezier(.3,.6,.2,1) .15s both}
+@keyframes reveal{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0 0 0 0)}}
+.seen .draw{animation:none}
+@media (prefers-reduced-motion:reduce){.draw{animation:none}.card,.go i{transition:none!important}}
+
+/* courses */
+main.wrap{padding-top:clamp(28px,5vw,44px);padding-bottom:clamp(44px,7vw,72px)}
+.nw{white-space:nowrap}
+.label{margin:0 0 16px;font-size:12.5px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--mute)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,440px),1fr));gap:18px}
+.card{display:flex;flex-direction:column;background:var(--panel);border:1px solid var(--line);border-radius:16px;overflow:hidden;color:inherit;text-decoration:none;transition:border-color .2s,transform .2s}
+.card:hover{border-color:color-mix(in srgb,var(--a) 55%,transparent);transform:translateY(-2px)}
+.card:focus-visible{outline:2px solid var(--a);outline-offset:3px}
+.plate{height:136px;display:flex;align-items:center;padding:0 20px;border-bottom:1px solid var(--line);background-color:var(--well);background-image:linear-gradient(rgba(255,255,255,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.035) 1px,transparent 1px);background-size:16px 16px;background-position:-1px -1px}
+.plate svg{display:block;height:112px;width:100%;max-width:340px}
+.plate text{font-family:Inter,system-ui,sans-serif}
+.plate .m{font-family:var(--mono)}
+.body{flex:1;display:flex;flex-direction:column;gap:10px;padding:20px 22px 20px}
+.eyebrow{margin:0;font-size:12px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--a)}
+.card h3{margin:0;font-size:22px;line-height:1.2;font-weight:600;letter-spacing:-.01em}
+.what{margin:0;color:var(--dim)}
+.has{list-style:none;display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 0;padding:0}
+.has li{font-size:13px;line-height:1.3;padding:5px 10px;border-radius:999px;border:1px solid var(--line);background:rgba(255,255,255,.035);font-variant-numeric:tabular-nums}
+.foot{margin-top:auto;padding-top:14px;border-top:1px solid var(--line);display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px 16px}
+.you{margin:0;font-size:13.5px;color:var(--mute);font-variant-numeric:tabular-nums}
+.you.on{color:var(--ink)}
+.go{font-weight:600;color:var(--a);white-space:nowrap}
+.go i{display:inline-block;font-style:normal;transition:transform .2s}
+.card:hover .go i{transform:translateX(3px)}
+
+footer{border-top:1px solid var(--line);color:var(--mute);font-size:14px}
+footer .wrap{padding-top:24px;padding-bottom:44px}
+footer p{margin:0 0 6px;max-width:62em}
+footer b{color:var(--dim);font-weight:600}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <h1><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="0.5" y="0.5" width="31" height="31" rx="8" fill="#0E1117" stroke="rgba(255,255,255,0.16)"/><path d="M5 22C7.5 6 10 6 12 16c1.6 6.5 3.4 6.5 5 0 1.1-3.8 2.4-3.8 3.5 0 .8 2.2 1.8 2.2 2.5 0" fill="none" stroke="#58C4DD" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M23 16h4.5" stroke="#F0C674" stroke-width="2.4" stroke-linecap="round"/></svg>CALM</h1>
+    <p class="lede">Study tools for <b>four courses</b>: lessons, labs, simulators and timed practice papers, with worked solutions to check yourself against.</p>
+  </div>
+  <div class="band" aria-hidden="true">
+    <svg class="draw" viewBox="0 40 1200 200" preserveAspectRatio="none">
+      <line class="zero" x1="0" y1="232" x2="1200" y2="232"/>
+      <rect class="tol" x="640" y="111.6" width="560" height="4.8"/>
+      <line class="final" x1="0" y1="114" x2="1200" y2="114"/>
+      <line class="tick" x1="640" y1="100" x2="640" y2="128"/>
+      <path class="resp" d="M0 232 L20 232.0 L29 228.1 L38 217.4 L47 201.1 L56 181.0 L65 158.8 L74 136.2 L82 114.5 L91 95.2 L100 79.2 L109 67.2 L118 59.5 L127 56.1 L136 56.8 L145 61.1 L154 68.4 L163 77.7 L172 88.4 L181 99.6 L190 110.5 L198 120.4 L207 128.9 L216 135.4 L225 139.9 L234 142.2 L243 142.5 L252 140.9 L261 137.7 L270 133.4 L279 128.3 L288 122.8 L297 117.4 L306 112.3 L314 107.9 L323 104.4 L332 101.8 L341 100.4 L350 99.9 L359 100.4 L368 101.8 L377 103.7 L386 106.1 L395 108.8 L404 111.5 L413 114.1 L422 116.4 L430 118.2 L439 119.7 L448 120.5 L457 120.9 L466 120.8 L475 120.3 L484 119.4 L493 118.3 L502 117.0 L511 115.6 L520 114.3 L529 113.2 L538 112.2 L546 111.4 L555 110.9 L564 110.6 L573 110.6 L582 110.8 L591 111.2 L600 111.7 L609 112.3 L618 113.0 L627 113.6 L636 114.2 L645 114.8 L654 115.2 L662 115.5 L671 115.6 L680 115.7 L689 115.6 L698 115.4 L707 115.2 L716 114.9 L725 114.6 L734 114.3 L743 114.0 L752 113.7 L761 113.5 L770 113.3 L778 113.2 L787 113.2 L796 113.2 L805 113.3 L814 113.4 L823 113.5 L832 113.7 L841 113.8 L850 114.0 L859 114.1 L868 114.2 L877 114.3 L886 114.4 L894 114.4 L903 114.4 L912 114.4 L921 114.3 L930 114.3 L939 114.2 L948 114.1 L957 114.0 L966 114.0 L975 113.9 L984 113.9 L993 113.8 L1002 113.8 L1010 113.8 L1019 113.8 L1028 113.8 L1037 113.9 L1046 113.9 L1055 113.9 L1064 114.0 L1073 114.0 L1082 114.0 L1091 114.1 L1100 114.1 L1109 114.1 L1118 114.1 L1126 114.1 L1135 114.1 L1144 114.1 L1153 114.1 L1162 114.0 L1171 114.0 L1180 114.0 L1200 114.0"/>
+    </svg>
+    <span class="settle draw">settles</span>
+  </div>
+</header>
+
+<main class="wrap">
+  <h2 class="label">Courses</h2>
+  <div class="grid">
+
+    <a class="card" href="control/index.html" style="--a:#58C4DD">
+      <div class="plate">
+        <svg viewBox="0 0 320 112" aria-hidden="true">
+          <path d="M18 56H118M92 14V98" stroke="rgba(255,255,255,.24)" stroke-width="1.2"/>
+          <text x="20" y="22" font-size="10.5" fill="#7D8590">s-plane</text>
+          <path d="M57 29l10 10M67 29l-10 10M57 73l10 10M67 73l-10 10" stroke="#FC6255" stroke-width="2.2" stroke-linecap="round"/>
+          <path d="M150 92H308M150 92V16" stroke="rgba(255,255,255,.24)" stroke-width="1.2"/>
+          <path d="M150 46H308" stroke="#F0C674" stroke-width="1.2" stroke-dasharray="4 5" opacity=".8"/>
+          <path d="M150.0 92.0 L151.7 91.3 L153.4 89.3 L155.1 86.2 L156.8 82.3 L158.6 77.6 L160.3 72.5 L162.0 67.1 L163.7 61.6 L165.4 56.2 L167.1 51.1 L168.8 46.3 L170.5 42.0 L172.2 38.2 L174.0 35.1 L175.7 32.6 L177.4 30.7 L179.1 29.5 L180.8 28.9 L182.5 28.9 L184.2 29.4 L185.9 30.4 L187.6 31.7 L189.4 33.3 L191.1 35.1 L192.8 37.1 L194.5 39.1 L196.2 41.2 L197.9 43.1 L199.6 45.0 L201.3 46.7 L203.0 48.2 L204.8 49.5 L206.5 50.5 L208.2 51.4 L209.9 51.9 L211.6 52.3 L213.3 52.4 L215.0 52.3 L216.7 52.0 L218.4 51.6 L220.2 51.1 L221.9 50.4 L223.6 49.7 L225.3 49.0 L227.0 48.2 L228.7 47.5 L230.4 46.7 L232.1 46.1 L233.8 45.5 L235.6 44.9 L237.3 44.5 L239.0 44.2 L240.7 43.9 L242.4 43.7 L244.1 43.6 L245.8 43.6 L247.5 43.7 L249.2 43.8 L251.0 44.0 L252.7 44.2 L254.4 44.5 L256.1 44.8 L257.8 45.0 L259.5 45.3 L261.2 45.6 L262.9 45.8 L264.6 46.1 L266.4 46.3 L268.1 46.5 L269.8 46.6 L271.5 46.7 L273.2 46.8 L274.9 46.9 L276.6 46.9 L278.3 46.9 L280.0 46.8 L281.8 46.8 L283.5 46.7 L285.2 46.6 L286.9 46.5 L288.6 46.4 L290.3 46.3 L292.0 46.2 L293.7 46.1 L295.4 46.0 L297.2 45.9 L298.9 45.9 L300.6 45.8 L302.3 45.7 L304.0 45.7" fill="none" stroke="#58C4DD" stroke-width="2" stroke-linejoin="round"/>
+          <text x="152" y="108" font-size="10.5" fill="#7D8590">step response</text>
+        </svg>
+      </div>
+      <div class="body">
+        <p class="eyebrow">Control</p>
+        <h3>Classical Control Systems</h3>
+        <p class="what">Model a system, reduce its block diagram, predict its time response, test its stability and design with the root locus.</p>
+        <ul class="has"><li><span data-n="control.lessons">28</span> lessons in <span data-n="control.parts">7</span> parts</li><li>Pole–zero simulator</li><li><span data-n="control.problems">105</span> practice problems</li><li>A video after each lesson</li></ul>
+        <div class="foot"><p class="you" data-course="control">Not started yet</p><span class="go">Open course <i>→</i></span></div>
+      </div>
+    </a>
+
+    <a class="card" href="te385/index.html" style="--a:#58a6ff">
+      <div class="plate">
+        <svg viewBox="0 0 320 112" aria-hidden="true">
+          <g stroke-width="1.2" stroke="rgba(255,255,255,.24)"><path d="M18 86H74M96 86H152M178 86H274"/></g>
+          <g stroke="#58a6ff" stroke-width="2" fill="#58a6ff"><path d="M28 86V62M46 86V38M64 86V62"/><circle cx="28" cy="62" r="3.4"/><circle cx="46" cy="38" r="3.4"/><circle cx="64" cy="62" r="3.4"/></g>
+          <text x="85" y="70" font-size="20" fill="#AAB4BF" text-anchor="middle">∗</text>
+          <g stroke="#d29922" stroke-width="2" fill="#d29922"><path d="M106 86V62M124 86V74M142 86V80"/><circle cx="106" cy="62" r="3.4"/><circle cx="124" cy="74" r="3.4"/><circle cx="142" cy="80" r="3.4"/></g>
+          <text x="165" y="70" font-size="18" fill="#AAB4BF" text-anchor="middle">=</text>
+          <g stroke="#3fb950" stroke-width="2" fill="#3fb950"><path d="M188 86V62M206 86V26M224 86V32M242 86V62M260 86V80"/><circle cx="188" cy="62" r="3.4"/><circle cx="206" cy="26" r="3.4"/><circle cx="224" cy="32" r="3.4"/><circle cx="242" cy="62" r="3.4"/><circle cx="260" cy="80" r="3.4"/></g>
+          <g font-size="11" fill="#7D8590" text-anchor="middle" class="m"><text x="46" y="104">x[n]</text><text x="124" y="104">h[n]</text><text x="224" y="104">y[n]</text></g>
+        </svg>
+      </div>
+      <div class="body">
+        <p class="eyebrow">TE 385</p>
+        <h3>Signals and Systems</h3>
+        <p class="what">Signal types, Fourier series and transforms, Laplace and <span class="nw">z-transforms</span>, and LTI systems, with convolution you can step through.</p>
+        <ul class="has"><li>Convolution and recursion simulator</li><li><span data-n="te385.labs">7</span> concept labs</li><li>Timed exams from <span data-n="te385.questions">40</span> questions</li></ul>
+        <div class="foot"><p class="you" data-course="te385">Not started yet</p><span class="go">Open course <i>→</i></span></div>
+      </div>
+    </a>
+
+    <a class="card" href="coe381/index.html" style="--a:#3fb950">
+      <div class="plate">
+        <svg viewBox="0 0 320 112" aria-hidden="true">
+          <text x="20" y="24" font-size="12.5" class="m" fill="#d29922">ADD B</text>
+          <text x="74" y="24" font-size="12.5" class="m" fill="#AAB4BF">78h + 1Eh = 96h</text>
+          <text x="20" y="59" font-size="12" class="m" fill="#7D8590">A</text>
+          <g class="m" font-size="12.5" text-anchor="middle">
+            <rect x="38" y="41" width="22" height="25" rx="4" fill="rgba(63,185,80,.16)" stroke="#3fb950"/><text x="49" y="58" fill="#3fb950">1</text>
+            <rect x="64" y="41" width="22" height="25" rx="4" fill="none" stroke="rgba(255,255,255,.22)"/><text x="75" y="58" fill="#7D8590">0</text>
+            <rect x="90" y="41" width="22" height="25" rx="4" fill="none" stroke="rgba(255,255,255,.22)"/><text x="101" y="58" fill="#7D8590">0</text>
+            <rect x="116" y="41" width="22" height="25" rx="4" fill="rgba(63,185,80,.16)" stroke="#3fb950"/><text x="127" y="58" fill="#3fb950">1</text>
+            <rect x="146" y="41" width="22" height="25" rx="4" fill="none" stroke="rgba(255,255,255,.22)"/><text x="157" y="58" fill="#7D8590">0</text>
+            <rect x="172" y="41" width="22" height="25" rx="4" fill="rgba(63,185,80,.16)" stroke="#3fb950"/><text x="183" y="58" fill="#3fb950">1</text>
+            <rect x="198" y="41" width="22" height="25" rx="4" fill="rgba(63,185,80,.16)" stroke="#3fb950"/><text x="209" y="58" fill="#3fb950">1</text>
+            <rect x="224" y="41" width="22" height="25" rx="4" fill="none" stroke="rgba(255,255,255,.22)"/><text x="235" y="58" fill="#7D8590">0</text>
+          </g>
+          <g class="m" font-size="11" text-anchor="middle">
+            <rect x="38" y="78" width="28" height="19" rx="9.5" fill="none" stroke="rgba(255,255,255,.2)"/><text x="52" y="91.5" fill="#7D8590">C</text>
+            <rect x="72" y="78" width="28" height="19" rx="9.5" fill="none" stroke="rgba(255,255,255,.2)"/><text x="86" y="91.5" fill="#7D8590">Z</text>
+            <rect x="106" y="78" width="28" height="19" rx="9.5" fill="rgba(63,185,80,.16)" stroke="#3fb950"/><text x="120" y="91.5" fill="#3fb950">N</text>
+            <rect x="140" y="78" width="28" height="19" rx="9.5" fill="rgba(248,81,73,.16)" stroke="#f85149"/><text x="154" y="91.5" fill="#f85149">V</text>
+            <rect x="174" y="78" width="28" height="19" rx="9.5" fill="rgba(63,185,80,.16)" stroke="#3fb950"/><text x="188" y="91.5" fill="#3fb950">P</text>
+          </g>
+          <text x="214" y="92" font-size="10.5" fill="#7D8590">PSW</text>
+        </svg>
+      </div>
+      <div class="body">
+        <p class="eyebrow">COE 381</p>
+        <h3>Microprocessors</h3>
+        <p class="what">Number systems, flags, CPU internals, address decoding, pipelining, serial buses and interrupts, on an 8085-style teaching CPU you can step through.</p>
+        <ul class="has"><li>CPU simulator</li><li><span data-n="coe381.labs">8</span> concept labs</li><li>Timed exams from <span data-n="coe381.questions">32</span> questions</li></ul>
+        <div class="foot"><p class="you" data-course="coe381">Not started yet</p><span class="go">Open course <i>→</i></span></div>
+      </div>
+    </a>
+
+    <a class="card" href="math351/index.html" style="--a:#ff8aa3">
+      <div class="plate">
+        <svg viewBox="0 0 320 112" aria-hidden="true">
+          <g font-size="12" fill="#7D8590"><text x="20" y="30">7</text><text x="20" y="62">8</text><text x="20" y="94">9</text></g>
+          <g font-size="11.5" font-weight="600" text-anchor="middle">
+            <circle cx="52" cy="26" r="10.5" fill="none" stroke="#ff8aa3" stroke-width="1.4"/><text x="52" y="30" fill="#ff8aa3">A</text>
+            <circle cx="82" cy="26" r="10.5" fill="none" stroke="#ff8aa3" stroke-width="1.4"/><text x="82" y="30" fill="#ff8aa3">B</text>
+            <circle cx="112" cy="26" r="10.5" fill="#f0e4e7"/><text x="112" y="30" fill="#1b1316">C</text>
+            <circle cx="142" cy="26" r="10.5" fill="none" stroke="#ff8aa3" stroke-width="1.4"/><text x="142" y="30" fill="#ff8aa3">D</text>
+            <circle cx="172" cy="26" r="10.5" fill="none" stroke="#ff8aa3" stroke-width="1.4"/><text x="172" y="30" fill="#ff8aa3">E</text>
+            <circle cx="52" cy="58" r="10.5" fill="none" stroke="#ff8aa3" stroke-width="1.4"/><text x="52" y="62" fill="#ff8aa3">A</text>
+            <circle cx="82" cy="58" r="10.5" fill="#f0e4e7"/><text x="82" y="62" fill="#1b1316">B</text>
+            <circle cx="112" cy="58" r="10.5" fill="none" stroke="#ff8aa3" stroke-width="1.4"/><text x="112" y="62" fill="#ff8aa3">C</text>
+            <circle cx="142" cy="58" r="10.5" fill="none" stroke="#ff8aa3" stroke-width="1.4"/><text x="142" y="62" fill="#ff8aa3">D</text>
+            <circle cx="172" cy="58" r="10.5" fill="none" stroke="#ff8aa3" stroke-width="1.4"/><text x="172" y="62" fill="#ff8aa3">E</text>
+          </g>
+          <rect x="41" y="80" width="104" height="26" rx="7" fill="none" stroke="#ff8aa3" stroke-width="1.4"/>
+          <text x="52" y="97.5" font-size="12.5" class="m" fill="#E6EDF3">0.742</text>
+          <path d="M98 85.5v15" stroke="#ff8aa3" stroke-width="1.4"/>
+          <text x="196" y="46" font-size="10.5" fill="#7D8590">multiple choice</text>
+          <text x="160" y="97" font-size="10.5" fill="#7D8590">typed answer</text>
+        </svg>
+      </div>
+      <div class="body">
+        <p class="eyebrow">MATH 351</p>
+        <h3>Numerical Analysis</h3>
+        <p class="what">Gaussian elimination, LU, iterative methods, interpolation and numerical integration, as a timed practice CBE with full working.</p>
+        <ul class="has"><li><span data-n="math351.papers">4</span> practice papers</li><li><span data-n="math351.questions">69</span> questions with working</li><li>Drills for all <span data-n="math351.lectures">12</span> lectures</li></ul>
+        <div class="foot"><p class="you" data-course="math351">Not started yet</p><span class="go">Open course <i>→</i></span></div>
+      </div>
+    </a>
+
+  </div>
+</main>
+
+<footer><div class="wrap">
+  <p><b>CALM</b> is an ACES Innovation Hub project, built from the course notes and slides.</p>
+  <p>Everything runs in your browser. Progress is saved in this browser only, so come back on the same device to pick up where you left off.</p>
+</div></footer>
+
+<script>
+// Reads what each course has saved in this browser and shows one line of progress on its card.
+// Every read is guarded: storage can be blocked or hold something unexpected.
+(function () {
+  function get(key) {
+    try { var raw = localStorage.getItem(key); return raw ? JSON.parse(raw) : null; } catch (e) { return null; }
+  }
+  function count(obj, want) {
+    if (!obj || typeof obj !== 'object') return 0;
+    return Object.keys(obj).filter(function (k) { return want === undefined ? !!obj[k] : obj[k] === want; }).length;
+  }
+  function total(key, fallback) {
+    var el = document.querySelector('[data-n="' + key + '"]'), v = el ? parseInt(el.textContent, 10) : NaN;
+    return isNaN(v) ? fallback : v;
+  }
+  function trainer(prefix, total) {
+    var session = get(prefix + 'session'), history = get(prefix + 'history'), right = count(get(prefix + 'record'), 'right');
+    var last = Array.isArray(history) && history[0] && typeof history[0].score === 'number' ? history[0] : null;
+    var parts = [];
+    if (session && typeof session === 'object' && !session.submittedAt && Array.isArray(session.order)) parts.push('A paper is in progress');
+    else if (last) parts.push('Last paper ' + last.score + '/' + last.total);
+    if (right) parts.push(Math.min(right, total) + ' of ' + total + ' questions right');
+    return parts.join(' · ');
+  }
+  var read = {
+    control: function () {
+      var p = get('locus-control-progress-v1'); if (!p) return '';
+      var lessons = count(p.lessons), solved = count(p.problems, 'correct'), all = total('control.lessons', 28), parts = [];
+      if (lessons) parts.push(Math.min(lessons, all) + ' of ' + all + ' lessons done');
+      if (solved) parts.push(solved + (solved === 1 ? ' problem' : ' problems') + ' solved');
+      return parts.join(' · ');
+    },
+    te385: function () { return trainer('te385:v1:', total('te385.questions', 40)); },
+    coe381: function () { return trainer('coe381:v1:', total('coe381.questions', 32)); },
+    math351: function () {
+      var s = get('math351-cbe-v1'); if (!s) return '';
+      if (s.att && typeof s.att === 'object' && !s.att.done) return s.att.kind === 'drill' ? 'A lecture drill is in progress' : 'A paper is in progress';
+      var best = s.best && typeof s.best === 'object' ? Object.keys(s.best).map(function (k) { return +s.best[k]; }).filter(function (v) { return v >= 0; }) : [];
+      return best.length ? 'Best paper score ' + Math.max.apply(null, best) + '%' : '';
+    }
+  };
+  var lines = document.querySelectorAll('[data-course]');
+  for (var i = 0; i < lines.length; i++) {
+    var el = lines[i], f = read[el.getAttribute('data-course')], text = '';
+    try { text = f ? f() : ''; } catch (e) { text = ''; }
+    if (text) { el.textContent = text; el.className = 'you on'; }
+  }
+})();
+</script>
+</body>
+</html>

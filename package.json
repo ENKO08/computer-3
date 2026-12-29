@@ -1,0 +1,16 @@
+{
+  "name": "calm",
+  "private": true,
+  "version": "1.0.0",
+  "description": "CALM: study tools for Classical Control Systems, TE 385, COE 381 and MATH 351",
+  "type": "module",
+  "engines": {
+    "node": "22.x"
+  },
+  "scripts": {
+    "setup": "npm ci --no-audit --no-fund --prefix courses/control && npm ci --no-audit --no-fund --prefix courses/te385 && npm ci --no-audit --no-fund --prefix courses/coe381",
+    "build": "node scripts/build.mjs",
+    "test": "npm test --prefix courses/control && npm test --prefix courses/te385 && npm test --prefix courses/coe381",
+    "preview": "node scripts/serve.mjs"
+  }
+}
