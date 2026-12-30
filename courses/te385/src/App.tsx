@@ -77,14 +77,17 @@ export function App() {
       <header className="sticky top-0 z-20 border-b border-line bg-card">
         <div className="mx-auto flex max-w-[1240px] items-center gap-x-3 px-4 sm:gap-x-6">
           <div className="flex shrink-0 items-center gap-2.5">
-            <a href="../index.html" className="flex min-h-11 items-center gap-2 font-head text-lg font-semibold" title="CALM home: all courses" aria-label="CALM home: all courses">
+            <a href="../../index.html" className="flex min-h-11 items-center gap-2 font-head text-lg font-semibold" title="CALM home: all courses" aria-label="CALM home: all courses">
               <CalmMark className="h-7 w-7" />
               <span className="hidden md:inline">CALM</span>
             </a>
             <span className="hidden text-mute md:inline" aria-hidden="true">/</span>
-            <span className="hidden font-head text-lg font-semibold md:block">TE 385</span>
+            <a href="../index.html" className="hidden font-head text-lg font-semibold hover:text-data md:block" title="TE 385 lessons">TE 385</a>
+            <span className="hidden text-mute md:inline" aria-hidden="true">/</span>
+            <span className="hidden font-head text-lg font-semibold text-mute md:block">Trainer</span>
           </div>
           <nav aria-label="Main" className="scroll-x flex flex-1 gap-1">
+            <a href="../index.html" className="flex min-h-14 shrink-0 items-center border-b-2 border-transparent px-2.5 font-semibold text-mute hover:text-ink sm:px-4" title="Back to the TE 385 lessons">← Lessons</a>
             {tabs.map((t) => (
               <button
                 key={t.id}

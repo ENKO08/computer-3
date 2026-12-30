@@ -12,7 +12,7 @@ import { CalmMark } from './components/CalmMark';
 function Header({ route }: { route: string }) {
   const lessonsDone = useStore(progress, (p) => Object.values(p.lessons).filter(Boolean).length);
   const nav = [
-    { href: '#home', label: 'Lessons', on: route === 'home' || route.startsWith('l-') },
+    { href: '#home', label: 'Roadmap', on: route === 'home' || route.startsWith('l-') },
     { href: '#sim', label: 'Simulator', on: route === 'sim' },
     { href: '#lab', label: 'Mastery Lab', on: route.startsWith('lab') || route === 'challenges' || route.startsWith('ch-') },
   ];
@@ -24,10 +24,10 @@ function Header({ route }: { route: string }) {
           <span className="hidden font-serif text-[1.35rem] leading-none text-ink min-[420px]:inline">CALM</span>
         </a>
         <span className="hidden text-white/20 sm:inline">/</span>
-        <a href="#home" className="hidden whitespace-nowrap text-[12.5px] text-ink-dim hover:text-ink sm:inline">Classical Control Systems</a>
+        <a href="#home" className="hidden items-center gap-2 whitespace-nowrap text-[12.5px] text-ink-dim hover:text-ink sm:flex"><span className="h-2 w-2 shrink-0 rounded-full bg-cy shadow-[0_0_8px_#58C4DD]" /><span className="font-semibold text-ink">Classical Control</span><span className="hidden xl:inline">Systems</span></a>
         <nav className="ml-auto flex items-center gap-1">
           {nav.map((n) => (
-            <a key={n.href} href={n.href} className={`whitespace-nowrap rounded-lg px-2 py-1.5 text-[13px] font-medium transition-colors sm:px-3 sm:text-[13.5px] ${n.on ? 'bg-white/[0.08] text-ink' : 'text-ink-dim hover:text-ink'}`}>{n.label}</a>
+            <a key={n.href} href={n.href} className={`whitespace-nowrap rounded-lg px-2 py-1.5 text-[13px] font-medium transition-colors sm:px-3 sm:text-[13.5px] ${n.on ? 'bg-cy/[0.13] text-cy' : 'text-ink-dim hover:text-ink'}`}>{n.label}</a>
           ))}
         </nav>
         <span className="hidden font-mono text-[11.5px] text-ink-mute md:inline">{lessonsDone}/{LESSONS.length}</span>

@@ -54,8 +54,8 @@ export function LessonView({ id }: { id: string }) {
             <div key={pt.n} className="mb-4">
               <div className="mb-1.5 text-[10.5px] font-semibold uppercase tracking-[0.14em] text-ink-mute">{pt.n} · {pt.title}</div>
               {LESSONS.filter((l) => l.part === pt.n).map((l) => (
-                <a key={l.id} href={`#l-${l.id}`} className={`flex items-start gap-2 rounded-md px-2 py-1 leading-snug ${l.id === id ? 'bg-white/[0.06] text-ink' : 'text-ink-dim hover:text-ink'}`}>
-                  <span className={`mt-[5px] h-1.5 w-1.5 shrink-0 rounded-full ${prog[l.id] ? 'bg-mi' : l.id === id ? 'bg-au' : 'bg-white/15'}`} />
+                <a key={l.id} href={`#l-${l.id}`} className={`flex items-start gap-2 rounded-md px-2 py-1 leading-snug ${l.id === id ? 'bg-cy/[0.09] text-ink' : 'text-ink-dim hover:text-ink'}`}>
+                  <span className={`mt-[5px] h-1.5 w-1.5 shrink-0 rounded-full ${prog[l.id] ? 'bg-mi' : l.id === id ? 'bg-cy' : 'bg-white/15'}`} />
                   {l.title}
                 </a>
               ))}
@@ -66,12 +66,12 @@ export function LessonView({ id }: { id: string }) {
       <article className="min-w-0">
         <div className="mx-auto max-w-[760px]">
           <div className="reveal flex flex-wrap items-center gap-x-3 gap-y-1 text-[11.5px] font-semibold uppercase tracking-[0.14em] text-ink-mute">
-            <span className="text-au">Part {part.n} · {part.title}</span>
+            <span className="text-cy">Part {part.n} · {part.title}</span>
             <span>Lesson {idx + 1} of {LESSONS.length}</span>
             <span>{lesson.minutes} min</span>
           </div>
           <h1 className="reveal mt-3 font-serif text-[2.3rem] leading-[1.12] text-ink" style={{ animationDelay: '60ms' }}>{lesson.title}</h1>
-          <p className="reveal mt-3 text-[1.06rem] leading-relaxed text-ink-dim" style={{ animationDelay: '120ms' }}>{lesson.short}</p>
+          <p className="reveal mt-3 text-[1.06rem] leading-relaxed text-ink-dim" style={{ animationDelay: '120ms' }}><Inline text={lesson.short} /></p>
           <p className="reveal mt-2 text-[12.5px] text-ink-mute" style={{ animationDelay: '160ms' }}>{lesson.part === 0 ? 'Background for' : 'From your notes'}: {lesson.source}</p>
           {lesson.plain && (
             <div className="reveal mt-5 rounded-xl border border-mi/30 bg-mi/[0.05] px-4 py-3" style={{ animationDelay: '200ms' }}>

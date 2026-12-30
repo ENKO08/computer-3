@@ -3,9 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>CALM · Study tools for four courses</title>
-<meta name="description" content="CALM: interactive study tools for Classical Control Systems, TE 385 Signals and Systems, COE 381 Microprocessors and MATH 351 Numerical Analysis.">
-<meta property="og:title" content="CALM · Study tools for four courses">
+<title>CALM · Study tools for seven courses</title>
+<meta name="description" content="CALM: interactive study tools for Classical Control Systems, TE 385 Signals and Systems, COE 381 Microprocessors, MATH 351 Numerical Analysis, COE 371 Microelectronics, COE 363 Data Structures and Algorithms and STAT 392 Probability and Statistics.">
+<meta property="og:title" content="CALM · Study tools for seven courses">
 <meta property="og:description" content="Lessons, labs, simulators and timed practice papers, with worked solutions.">
 <meta name="color-scheme" content="dark">
 <meta name="theme-color" content="#0E1117">
@@ -69,6 +69,11 @@ main.wrap{padding-top:clamp(28px,5vw,44px);padding-bottom:clamp(44px,7vw,72px)}
 .go{font-weight:600;color:var(--a);white-space:nowrap}
 .go i{display:inline-block;font-style:normal;transition:transform .2s}
 .card:hover .go i{transform:translateX(3px)}
+@media (min-width:980px){
+  .card.wide{grid-column:1/-1;flex-direction:row}
+  .card.wide .plate{flex:0 0 46%;height:auto;min-height:136px;border-bottom:0;border-right:1px solid var(--line);justify-content:center}
+  .card.wide .plate svg{height:150px;max-width:420px}
+}
 
 footer{border-top:1px solid var(--line);color:var(--mute);font-size:14px}
 footer .wrap{padding-top:24px;padding-bottom:44px}
@@ -81,7 +86,7 @@ footer b{color:var(--dim);font-weight:600}
 <header class="hero">
   <div class="wrap">
     <h1><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="0.5" y="0.5" width="31" height="31" rx="8" fill="#0E1117" stroke="rgba(255,255,255,0.16)"/><path d="M5 22C7.5 6 10 6 12 16c1.6 6.5 3.4 6.5 5 0 1.1-3.8 2.4-3.8 3.5 0 .8 2.2 1.8 2.2 2.5 0" fill="none" stroke="#58C4DD" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M23 16h4.5" stroke="#F0C674" stroke-width="2.4" stroke-linecap="round"/></svg>CALM</h1>
-    <p class="lede">Study tools for <b>four courses</b>: lessons, labs, simulators and timed practice papers, with worked solutions to check yourself against.</p>
+    <p class="lede">Study tools for <b>seven courses</b>: lessons, labs, simulators and timed practice papers, with worked solutions to check yourself against.</p>
   </div>
   <div class="band" aria-hidden="true">
     <svg class="draw" viewBox="0 40 1200 200" preserveAspectRatio="none">
@@ -115,33 +120,33 @@ footer b{color:var(--dim);font-weight:600}
         <p class="eyebrow">Control</p>
         <h3>Classical Control Systems</h3>
         <p class="what">Model a system, reduce its block diagram, predict its time response, test its stability and design with the root locus.</p>
-        <ul class="has"><li><span data-n="control.lessons">28</span> lessons in <span data-n="control.parts">7</span> parts</li><li>Pole–zero simulator</li><li><span data-n="control.problems">105</span> practice problems</li><li>A video after each lesson</li></ul>
+        <ul class="has"><li><span data-n="control.lessons">28</span> lessons in <span data-n="control.parts">7</span> stages</li><li>Pole–zero simulator</li><li><span data-n="control.problems">105</span> practice problems</li><li>A video after each lesson</li></ul>
         <div class="foot"><p class="you" data-course="control">Not started yet</p><span class="go">Open course <i>→</i></span></div>
       </div>
     </a>
 
-    <a class="card" href="te385/index.html" style="--a:#58a6ff">
+    <a class="card" href="te385/index.html" style="--a:#6E8BFF">
       <div class="plate">
         <svg viewBox="0 0 320 112" aria-hidden="true">
           <g stroke-width="1.2" stroke="rgba(255,255,255,.24)"><path d="M18 86H74M96 86H152M178 86H274"/></g>
-          <g stroke="#58a6ff" stroke-width="2" fill="#58a6ff"><path d="M28 86V62M46 86V38M64 86V62"/><circle cx="28" cy="62" r="3.4"/><circle cx="46" cy="38" r="3.4"/><circle cx="64" cy="62" r="3.4"/></g>
+          <g stroke="#6E8BFF" stroke-width="2" fill="#6E8BFF"><path d="M28 86V62M46 86V38M64 86V62"/><circle cx="28" cy="62" r="3.4"/><circle cx="46" cy="38" r="3.4"/><circle cx="64" cy="62" r="3.4"/></g>
           <text x="85" y="70" font-size="20" fill="#AAB4BF" text-anchor="middle">∗</text>
           <g stroke="#d29922" stroke-width="2" fill="#d29922"><path d="M106 86V62M124 86V74M142 86V80"/><circle cx="106" cy="62" r="3.4"/><circle cx="124" cy="74" r="3.4"/><circle cx="142" cy="80" r="3.4"/></g>
           <text x="165" y="70" font-size="18" fill="#AAB4BF" text-anchor="middle">=</text>
-          <g stroke="#3fb950" stroke-width="2" fill="#3fb950"><path d="M188 86V62M206 86V26M224 86V32M242 86V62M260 86V80"/><circle cx="188" cy="62" r="3.4"/><circle cx="206" cy="26" r="3.4"/><circle cx="224" cy="32" r="3.4"/><circle cx="242" cy="62" r="3.4"/><circle cx="260" cy="80" r="3.4"/></g>
+          <g stroke="#E6EDF3" stroke-width="2" fill="#E6EDF3"><path d="M188 86V62M206 86V26M224 86V32M242 86V62M260 86V80"/><circle cx="188" cy="62" r="3.4"/><circle cx="206" cy="26" r="3.4"/><circle cx="224" cy="32" r="3.4"/><circle cx="242" cy="62" r="3.4"/><circle cx="260" cy="80" r="3.4"/></g>
           <g font-size="11" fill="#7D8590" text-anchor="middle" class="m"><text x="46" y="104">x[n]</text><text x="124" y="104">h[n]</text><text x="224" y="104">y[n]</text></g>
         </svg>
       </div>
       <div class="body">
         <p class="eyebrow">TE 385</p>
         <h3>Signals and Systems</h3>
-        <p class="what">Signal types, Fourier series and transforms, Laplace and <span class="nw">z-transforms</span>, and LTI systems, with convolution you can step through.</p>
-        <ul class="has"><li>Convolution and recursion simulator</li><li><span data-n="te385.labs">7</span> concept labs</li><li>Timed exams from <span data-n="te385.questions">40</span> questions</li></ul>
+        <p class="what">Periods, energy and power, shifting and scaling, system properties, convolution and difference equations, Fourier series and transforms, and Laplace and <span class="nw">z-transforms</span> with their ROC, with every past-paper question solved step by step.</p>
+        <ul class="has"><li><span data-n="te385.lessons">15</span> lessons in <span data-n="te385.parts">5</span> stages</li><li><span data-n="te385.visuals">15</span> live visuals</li><li><span data-n="te385.problems">127</span> practice problems</li><li>Trainer: timed exams from <span data-n="te385.questions">40</span> questions</li></ul>
         <div class="foot"><p class="you" data-course="te385">Not started yet</p><span class="go">Open course <i>→</i></span></div>
       </div>
     </a>
 
-    <a class="card" href="coe381/index.html" style="--a:#3fb950">
+    <a class="card" href="coe381/index.html" style="--a:#3FB950">
       <div class="plate">
         <svg viewBox="0 0 320 112" aria-hidden="true">
           <text x="20" y="24" font-size="12.5" class="m" fill="#d29922">ADD B</text>
@@ -170,41 +175,119 @@ footer b{color:var(--dim);font-weight:600}
       <div class="body">
         <p class="eyebrow">COE 381</p>
         <h3>Microprocessors</h3>
-        <p class="what">Number systems, flags, CPU internals, address decoding, pipelining, serial buses and interrupts, on an 8085-style teaching CPU you can step through.</p>
-        <ul class="has"><li>CPU simulator</li><li><span data-n="coe381.labs">8</span> concept labs</li><li>Timed exams from <span data-n="coe381.questions">32</span> questions</li></ul>
+        <p class="what">Number systems, Von Neumann and Harvard, CISC and RISC, the <span class="nw">fetch–decode–execute</span> cycle, address decoding and memory maps, pipelining, interrupts and serial buses, with every lecture example and Try Question solved step by step.</p>
+        <ul class="has"><li><span data-n="coe381.lessons">17</span> lessons in <span data-n="coe381.parts">5</span> stages</li><li><span data-n="coe381.visuals">17</span> live visuals</li><li><span data-n="coe381.problems">145</span> practice problems</li><li>Trainer: CPU simulator and timed exams from <span data-n="coe381.questions">32</span> questions</li></ul>
         <div class="foot"><p class="you" data-course="coe381">Not started yet</p><span class="go">Open course <i>→</i></span></div>
       </div>
     </a>
 
-    <a class="card" href="math351/index.html" style="--a:#ff8aa3">
+    <a class="card" href="math351/index.html" style="--a:#FF7EB6">
       <div class="plate">
         <svg viewBox="0 0 320 112" aria-hidden="true">
-          <g font-size="12" fill="#7D8590"><text x="20" y="30">7</text><text x="20" y="62">8</text><text x="20" y="94">9</text></g>
-          <g font-size="11.5" font-weight="600" text-anchor="middle">
-            <circle cx="52" cy="26" r="10.5" fill="none" stroke="#ff8aa3" stroke-width="1.4"/><text x="52" y="30" fill="#ff8aa3">A</text>
-            <circle cx="82" cy="26" r="10.5" fill="none" stroke="#ff8aa3" stroke-width="1.4"/><text x="82" y="30" fill="#ff8aa3">B</text>
-            <circle cx="112" cy="26" r="10.5" fill="#f0e4e7"/><text x="112" y="30" fill="#1b1316">C</text>
-            <circle cx="142" cy="26" r="10.5" fill="none" stroke="#ff8aa3" stroke-width="1.4"/><text x="142" y="30" fill="#ff8aa3">D</text>
-            <circle cx="172" cy="26" r="10.5" fill="none" stroke="#ff8aa3" stroke-width="1.4"/><text x="172" y="30" fill="#ff8aa3">E</text>
-            <circle cx="52" cy="58" r="10.5" fill="none" stroke="#ff8aa3" stroke-width="1.4"/><text x="52" y="62" fill="#ff8aa3">A</text>
-            <circle cx="82" cy="58" r="10.5" fill="#f0e4e7"/><text x="82" y="62" fill="#1b1316">B</text>
-            <circle cx="112" cy="58" r="10.5" fill="none" stroke="#ff8aa3" stroke-width="1.4"/><text x="112" y="62" fill="#ff8aa3">C</text>
-            <circle cx="142" cy="58" r="10.5" fill="none" stroke="#ff8aa3" stroke-width="1.4"/><text x="142" y="62" fill="#ff8aa3">D</text>
-            <circle cx="172" cy="58" r="10.5" fill="none" stroke="#ff8aa3" stroke-width="1.4"/><text x="172" y="62" fill="#ff8aa3">E</text>
+          <text x="20" y="22" font-size="12.5" class="m" fill="#FF7EB6">n = 4</text>
+          <text x="66" y="22" font-size="12.5" class="m" fill="#AAB4BF">11 113 m · exact 11 061 m</text>
+          <g fill="rgba(255,126,182,.14)" stroke="#FF7EB6" stroke-width="1.3" stroke-linejoin="round">
+            <path d="M30 100V96L95 87V100Z"/><path d="M95 100V87L160 70.5V100Z"/><path d="M160 100V70.5L225 49.2V100Z"/><path d="M225 100V49.2L290 24V100Z"/>
           </g>
-          <rect x="41" y="80" width="104" height="26" rx="7" fill="none" stroke="#ff8aa3" stroke-width="1.4"/>
-          <text x="52" y="97.5" font-size="12.5" class="m" fill="#E6EDF3">0.742</text>
-          <path d="M98 85.5v15" stroke="#ff8aa3" stroke-width="1.4"/>
-          <text x="196" y="46" font-size="10.5" fill="#7D8590">multiple choice</text>
-          <text x="160" y="97" font-size="10.5" fill="#7D8590">typed answer</text>
+          <path d="M30 96L56 93.7L82 89.6L108 84.2L134 77.8L160 70.5L186 62.5L212 53.8L238 44.5L264 34.5L290 24" fill="none" stroke="#E6EDF3" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+          <g fill="#FF7EB6"><circle cx="30" cy="96" r="3"/><circle cx="95" cy="87" r="3"/><circle cx="160" cy="70.5" r="3"/><circle cx="225" cy="49.2" r="3"/><circle cx="290" cy="24" r="3"/></g>
+          <path d="M24 100H296" stroke="rgba(255,255,255,.22)"/>
         </svg>
       </div>
       <div class="body">
         <p class="eyebrow">MATH 351</p>
         <h3>Numerical Analysis</h3>
-        <p class="what">Gaussian elimination, LU, iterative methods, interpolation and numerical integration, as a timed practice CBE with full working.</p>
-        <ul class="has"><li><span data-n="math351.papers">4</span> practice papers</li><li><span data-n="math351.questions">69</span> questions with working</li><li>Drills for all <span data-n="math351.lectures">12</span> lectures</li></ul>
+        <p class="what">Gaussian elimination and pivoting, LU, Cholesky and tridiagonal systems, Jacobi, <span class="nw">Gauss–Seidel</span> and SOR, Newton’s method for nonlinear systems, interpolation, and the trapezium and Simpson’s rules, with every lecture example solved step by step.</p>
+        <ul class="has"><li><span data-n="math351.lessons">18</span> lessons in <span data-n="math351.parts">5</span> stages</li><li><span data-n="math351.visuals">18</span> live visuals</li><li><span data-n="math351.problems">129</span> practice problems</li><li>Practice CBE: <span data-n="math351.papers">4</span> timed papers, <span data-n="math351.questions">69</span> questions</li></ul>
         <div class="foot"><p class="you" data-course="math351">Not started yet</p><span class="go">Open course <i>→</i></span></div>
+      </div>
+    </a>
+
+    <a class="card" href="coe363/index.html" style="--a:#FF9B4A">
+      <div class="plate">
+        <svg viewBox="0 0 320 112" aria-hidden="true">
+          <g stroke="rgba(255,255,255,.28)" stroke-width="1.4"><path d="M70 22L40 56M70 22L100 56M40 56L24 90M40 56L56 90M100 56L116 90"/></g>
+          <path d="M70 22L100 56L116 90" stroke="#FF9B4A" stroke-width="2.4" fill="none"/>
+          <g font-size="10" font-weight="600" text-anchor="middle" class="m">
+            <circle cx="70" cy="22" r="12" fill="rgba(255,155,74,.16)" stroke="#FF9B4A" stroke-width="1.6"/><text x="70" y="25.5" fill="#E6EDF3">50</text>
+            <circle cx="40" cy="56" r="12" fill="#1A1F29" stroke="rgba(255,255,255,.3)"/><text x="40" y="59.5" fill="#E6EDF3">31</text>
+            <circle cx="100" cy="56" r="12" fill="rgba(255,155,74,.16)" stroke="#FF9B4A" stroke-width="1.6"/><text x="100" y="59.5" fill="#E6EDF3">72</text>
+            <circle cx="24" cy="90" r="12" fill="#1A1F29" stroke="rgba(255,255,255,.3)"/><text x="24" y="93.5" fill="#E6EDF3">18</text>
+            <circle cx="56" cy="90" r="12" fill="#1A1F29" stroke="rgba(255,255,255,.3)"/><text x="56" y="93.5" fill="#E6EDF3">44</text>
+            <circle cx="116" cy="90" r="12" fill="rgba(131,193,103,.22)" stroke="#83C167" stroke-width="1.8"/><text x="116" y="93.5" fill="#E6EDF3">86</text>
+          </g>
+          <text x="150" y="30" font-size="10.5" fill="#7D8590">max-heap as an array</text>
+          <g font-size="11" text-anchor="middle" class="m">
+            <rect x="150" y="40" width="26" height="24" rx="4" fill="rgba(255,155,74,.18)" stroke="#FF9B4A"/><text x="163" y="56" fill="#E6EDF3">44</text>
+            <rect x="180" y="40" width="26" height="24" rx="4" fill="#1A1F29" stroke="rgba(255,255,255,.22)"/><text x="193" y="56" fill="#AAB4BF">42</text>
+            <rect x="210" y="40" width="26" height="24" rx="4" fill="#1A1F29" stroke="rgba(255,255,255,.22)"/><text x="223" y="56" fill="#AAB4BF">35</text>
+            <rect x="240" y="40" width="26" height="24" rx="4" fill="rgba(240,198,116,.2)" stroke="#F0C674"/><text x="253" y="56" fill="#E6EDF3">33</text>
+            <rect x="270" y="40" width="26" height="24" rx="4" fill="#1A1F29" stroke="rgba(255,255,255,.22)"/><text x="283" y="56" fill="#AAB4BF">31</text>
+            <g font-size="9" fill="#7D8590"><text x="163" y="76">0</text><text x="193" y="76">1</text><text x="223" y="76">2</text><text x="253" y="76">3</text><text x="283" y="76">4</text></g>
+          </g>
+          <text x="150" y="98" font-size="10.5" fill="#7D8590">insert · search · heapify · sort</text>
+        </svg>
+      </div>
+      <div class="body">
+        <p class="eyebrow">COE 363</p>
+        <h3>Data Structures &amp; Algorithms</h3>
+        <p class="what">Big-O, linked lists, stacks and queues, binary search trees, heaps, hashing, graphs, searching and sorting, with every operation animated beside its code and pseudocode.</p>
+        <ul class="has"><li><span data-n="coe363.lessons">19</span> lessons in <span data-n="coe363.parts">5</span> stages</li><li><span data-n="coe363.visuals">19</span> step-through visuals</li><li><span data-n="coe363.problems">79</span> practice problems</li><li>A video after each lesson</li></ul>
+        <div class="foot"><p class="you" data-course="coe363">Not started yet</p><span class="go">Open course <i>→</i></span></div>
+      </div>
+    </a>
+
+    <a class="card" href="stat392/index.html" style="--a:#EBD14E">
+      <div class="plate">
+        <svg viewBox="0 0 320 112" aria-hidden="true">
+          <path d="M14 92H150M14 92V14" stroke="rgba(255,255,255,.24)" stroke-width="1.2"/>
+          <path d="M14 92 L20.4 85.5 L26.8 79.4 L33.2 73.6 L39.6 68.3 L46 63.4 L52.4 59 L58.8 55 L65.2 51.6 L71.6 48.6 L78 46.2 L84.4 44.3 L90.8 42.9 L97.2 42 L103.6 41.6 L110 41.7 L116.4 42.3 L122.8 43.4 L129.2 44.9 L135.6 47 L142 49.5 L146 51.4 L146 92 Z" fill="rgba(235,209,78,.2)"/>
+          <path d="M14 92 L14 92 L20.4 85.5 L26.8 79.4 L33.2 73.6 L39.6 68.3 L46 63.4 L52.4 59 L58.8 55 L65.2 51.6 L71.6 48.6 L78 46.2 L78 92 Z" fill="rgba(235,209,78,.42)"/>
+          <path d="M14 92 L20.4 85.5 L26.8 79.4 L33.2 73.6 L39.6 68.3 L46 63.4 L52.4 59 L58.8 55 L65.2 51.6 L71.6 48.6 L78 46.2 L84.4 44.3 L90.8 42.9 L97.2 42 L103.6 41.6 L110 41.7 L116.4 42.3 L122.8 43.4 L129.2 44.9 L135.6 47 L142 49.5 L146 51.4" fill="none" stroke="#E6EDF3" stroke-width="1.8" stroke-linejoin="round"/>
+          <line x1="78" y1="30" x2="78" y2="92" stroke="#EBD14E" stroke-dasharray="3 3"/>
+          <text x="84" y="34" font-size="10" fill="#EBD14E" class="m">P(X ≤ x)</text>
+          <text x="14" y="108" font-size="10.5" fill="#7D8590">area under a density</text>
+          <path d="M176 92H308" stroke="rgba(255,255,255,.24)" stroke-width="1.2"/>
+          <g fill="#7D8590" opacity=".55"><rect x="180" y="84" width="14" height="8" rx="2"/><rect x="198" y="62" width="14" height="30" rx="2"/></g>
+          <g fill="#EBD14E"><rect x="216" y="36" width="14" height="56" rx="2"/><rect x="234" y="24" width="14" height="68" rx="2"/><rect x="252" y="40" width="14" height="52" rx="2"/></g>
+          <g fill="#7D8590" opacity=".55"><rect x="270" y="66" width="14" height="26" rx="2"/><rect x="288" y="82" width="14" height="10" rx="2"/></g>
+          <text x="176" y="108" font-size="10.5" fill="#7D8590">binomial · Poisson · Bayes</text>
+        </svg>
+      </div>
+      <div class="body">
+        <p class="eyebrow">STAT 392</p>
+        <h3>Probability &amp; Statistics</h3>
+        <p class="what">Bayes’ theorem, random variables, PMFs, PDFs and CDFs, expectation, variance and MGFs, and the special discrete distributions, with live charts and every slide and tutorial question solved step by step.</p>
+        <ul class="has"><li><span data-n="stat392.lessons">15</span> lessons in <span data-n="stat392.parts">5</span> stages</li><li><span data-n="stat392.visuals">15</span> live visuals</li><li><span data-n="stat392.problems">90</span> practice problems</li><li>A video after each lesson</li></ul>
+        <div class="foot"><p class="you" data-course="stat392">Not started yet</p><span class="go">Open course <i>→</i></span></div>
+      </div>
+    </a>
+
+    <a class="card wide" href="coe371/index.html" style="--a:#C297FF">
+      <div class="plate">
+        <svg viewBox="0 0 320 112" aria-hidden="true">
+          <rect x="14" y="54" width="128" height="40" rx="4" fill="#30455a"/>
+          <rect x="20" y="54" width="36" height="15" rx="5" fill="#2fa36f"/>
+          <rect x="100" y="54" width="36" height="15" rx="5" fill="#2fa36f"/>
+          <rect x="56" y="49" width="44" height="5" fill="#9fb6d9"/>
+          <rect x="56" y="32" width="44" height="17" rx="2" fill="#e5484d"/>
+          <path d="M56 54H100V55.2L56 58.2Z" fill="#ffd166"/>
+          <g font-size="10.5" fill="#7D8590" text-anchor="middle"><text x="38" y="47">S</text><text x="78" y="26">G</text><text x="118" y="47">D</text></g>
+          <text x="20" y="108" font-size="10.5" fill="#7D8590">MOSFET cross-section</text>
+          <path d="M170 92H308M170 92V16" stroke="rgba(255,255,255,.24)" stroke-width="1.2"/>
+          <path d="M170.0 92.0 L173.3 91.8 L176.7 91.2 L180.1 90.2 L183.4 88.7 L186.8 86.9 L190.1 84.6 L193.4 81.8 L196.8 78.7 L200.2 75.1 L203.5 71.1 L206.8 66.6 L210.2 61.7 L213.6 56.3 L216.9 50.5 L220.2 44.2 L223.6 37.5 L226.9 30.3 L229.0 25.7" fill="none" stroke="#F0C674" stroke-width="1.2" stroke-dasharray="4 5" opacity=".8"/>
+          <path d="M170.0 92.0 L173.3 89.2 L176.7 86.7 L180.1 84.6 L183.4 83.0 L186.8 81.7 L190.1 80.8 L193.4 80.4 L196.8 80.3 L210.2 80.2 L230.3 79.9 L250.4 79.7 L270.5 79.5 L290.6 79.3 L304.0 79.1" fill="none" stroke="#c297ff" stroke-width="1.6" stroke-linejoin="round" opacity=".55"/>
+          <path d="M170.0 92.0 L173.3 87.1 L176.7 82.6 L180.1 78.5 L183.4 74.8 L186.8 71.4 L190.1 68.5 L193.4 65.9 L196.8 63.7 L200.2 62.0 L203.5 60.6 L206.8 59.7 L210.2 59.2 L213.6 59.0 L230.3 58.5 L250.4 57.9 L270.5 57.3 L290.6 56.7 L304.0 56.3" fill="none" stroke="#c297ff" stroke-width="1.8" stroke-linejoin="round" opacity=".75"/>
+          <path d="M170.0 92.0 L173.3 85.1 L176.7 78.5 L180.1 72.4 L183.4 66.6 L186.8 61.1 L190.1 56.1 L193.4 51.4 L196.8 47.1 L200.2 43.2 L203.5 39.7 L206.8 36.6 L210.2 33.9 L213.6 31.6 L216.9 29.8 L220.2 28.3 L223.6 27.2 L226.9 26.6 L230.3 26.4 L250.4 25.2 L270.5 24.0 L290.6 22.8 L304.0 22.0" fill="none" stroke="#c297ff" stroke-width="2" stroke-linejoin="round"/>
+          <text x="172" y="108" font-size="10.5" fill="#7D8590">output curves</text>
+        </svg>
+      </div>
+      <div class="body">
+        <p class="eyebrow">COE 371</p>
+        <h3>Microelectronics</h3>
+        <p class="what">Op amps, semiconductors, diodes, MOSFETs and BJTs, transistor amplifiers and CMOS logic, in Sedra &amp; Smith’s order, with a live simulator in every lesson.</p>
+        <ul class="has"><li><span data-n="coe371.lessons">18</span> lessons in <span data-n="coe371.parts">5</span> stages</li><li><span data-n="coe371.sims">18</span> device simulators</li><li><span data-n="coe371.problems">90</span> practice problems</li><li>A video after each lesson</li></ul>
+        <div class="foot"><p class="you" data-course="coe371">Not started yet</p><span class="go">Open course <i>→</i></span></div>
       </div>
     </a>
 
@@ -248,13 +331,63 @@ footer b{color:var(--dim);font-weight:600}
       if (solved) parts.push(solved + (solved === 1 ? ' problem' : ' problems') + ' solved');
       return parts.join(' · ');
     },
-    te385: function () { return trainer('te385:v1:', total('te385.questions', 40)); },
-    coe381: function () { return trainer('coe381:v1:', total('coe381.questions', 32)); },
+    te385: function () {
+      var p = get('calm-te385-progress-v1'), parts = [];
+      if (p) {
+        var lessons = count(p.lessons), solved = count(p.problems, 'correct'), all = total('te385.lessons', 15);
+        if (lessons) parts.push(Math.min(lessons, all) + ' of ' + all + ' lessons done');
+        if (solved) parts.push(solved + (solved === 1 ? ' problem' : ' problems') + ' solved');
+      }
+      var t = trainer('te385:v1:', total('te385.questions', 40));
+      if (t) parts.push('Trainer: ' + t);
+      return parts.join(' · ');
+    },
+    coe381: function () {
+      var p = get('calm-coe381-progress-v1'), parts = [];
+      if (p) {
+        var lessons = count(p.lessons), solved = count(p.problems, 'correct'), all = total('coe381.lessons', 17);
+        if (lessons) parts.push(Math.min(lessons, all) + ' of ' + all + ' lessons done');
+        if (solved) parts.push(solved + (solved === 1 ? ' problem' : ' problems') + ' solved');
+      }
+      var t = trainer('coe381:v1:', total('coe381.questions', 32));
+      if (t) parts.push('Trainer: ' + t);
+      return parts.join(' · ');
+    },
     math351: function () {
-      var s = get('math351-cbe-v1'); if (!s) return '';
-      if (s.att && typeof s.att === 'object' && !s.att.done) return s.att.kind === 'drill' ? 'A lecture drill is in progress' : 'A paper is in progress';
-      var best = s.best && typeof s.best === 'object' ? Object.keys(s.best).map(function (k) { return +s.best[k]; }).filter(function (v) { return v >= 0; }) : [];
-      return best.length ? 'Best paper score ' + Math.max.apply(null, best) + '%' : '';
+      var p = get('calm-math351-progress-v1'), parts = [];
+      if (p) {
+        var lessons = count(p.lessons), solved = count(p.problems, 'correct'), all = total('math351.lessons', 18);
+        if (lessons) parts.push(Math.min(lessons, all) + ' of ' + all + ' lessons done');
+        if (solved) parts.push(solved + (solved === 1 ? ' problem' : ' problems') + ' solved');
+      }
+      var s = get('math351-cbe-v1');
+      if (s && s.att && typeof s.att === 'object' && !s.att.done) parts.push(s.att.kind === 'drill' ? 'CBE: a lecture drill is in progress' : 'CBE: a paper is in progress');
+      else if (s) {
+        var best = s.best && typeof s.best === 'object' ? Object.keys(s.best).map(function (k) { return +s.best[k]; }).filter(function (v) { return v >= 0; }) : [];
+        if (best.length) parts.push('CBE best ' + Math.max.apply(null, best) + '%');
+      }
+      return parts.join(' · ');
+    },
+    coe363: function () {
+      var p = get('calm-coe363-progress-v1'); if (!p) return '';
+      var lessons = count(p.lessons), solved = count(p.problems, 'correct'), all = total('coe363.lessons', 19), parts = [];
+      if (lessons) parts.push(Math.min(lessons, all) + ' of ' + all + ' lessons done');
+      if (solved) parts.push(solved + (solved === 1 ? ' problem' : ' problems') + ' solved');
+      return parts.join(' · ');
+    },
+    stat392: function () {
+      var p = get('calm-stat392-progress-v1'); if (!p) return '';
+      var lessons = count(p.lessons), solved = count(p.problems, 'correct'), all = total('stat392.lessons', 15), parts = [];
+      if (lessons) parts.push(Math.min(lessons, all) + ' of ' + all + ' lessons done');
+      if (solved) parts.push(solved + (solved === 1 ? ' problem' : ' problems') + ' solved');
+      return parts.join(' · ');
+    },
+    coe371: function () {
+      var p = get('calm-coe371-progress-v1'); if (!p) return '';
+      var lessons = count(p.lessons), solved = count(p.problems, 'correct'), all = total('coe371.lessons', 18), parts = [];
+      if (lessons) parts.push(Math.min(lessons, all) + ' of ' + all + ' lessons done');
+      if (solved) parts.push(solved + (solved === 1 ? ' problem' : ' problems') + ' solved');
+      return parts.join(' · ');
     }
   };
   var lines = document.querySelectorAll('[data-course]');

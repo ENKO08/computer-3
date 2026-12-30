@@ -1,5 +1,5 @@
 import { useEffect, useMemo } from 'react';
-import { LESSONS, PARTS } from '../lessons';
+import { LESSONS } from '../lessons';
 import { useStore } from '../store/createStore';
 import { progress } from '../store/progress';
 import { createSimStore } from '../store/sim';
@@ -8,6 +8,7 @@ import { ResponsePlot } from '../components/ResponsePlot';
 import { PROBLEMS } from '../lab/problems';
 import { CHALLENGES } from '../lab/challenges';
 import { Icon } from '../components/ui';
+import { Roadmap } from './Roadmap';
 
 /** Hero: a real simulation whose damping ratio sweeps slowly, so the poles orbit the ωn circle. */
 function HeroAnim() {
@@ -106,45 +107,7 @@ export function Home() {
         </div>
       </section>
 
-      <section id="course" className="mx-auto max-w-[1240px] px-5 py-14">
-        <div className="flex flex-wrap items-end justify-between gap-3">
-          <div>
-            <h2 className="font-serif text-[2rem] text-ink">The course</h2>
-            <p className="mt-1 text-ink-dim">{LESSONS.length} lessons in {PARTS.length} parts, in the order of your notes — starting with the foundations they take for granted.</p>
-          </div>
-          <div className="w-56">
-            <div className="h-1.5 overflow-hidden rounded-full bg-white/[0.07]"><div className="h-full rounded-full bg-mi transition-all" style={{ width: `${(doneLessons / LESSONS.length) * 100}%` }} /></div>
-            <div className="mt-1 text-right text-[11.5px] text-ink-mute">{doneLessons} of {LESSONS.length} complete</div>
-          </div>
-        </div>
-        <div className="mt-8 grid items-start gap-4 md:grid-cols-2 xl:grid-cols-3">
-          {PARTS.map((pt) => {
-            const ls = LESSONS.filter((l) => l.part === pt.n);
-            return (
-              <div key={pt.n} className="rounded-2xl border border-white/[0.08] bg-bg-panel p-5">
-                <div className="flex items-baseline gap-2">
-                  <span className="font-serif text-[1.6rem] text-au">{pt.n}</span>
-                  <h3 className="text-[1.05rem] font-semibold text-ink">{pt.title}</h3>
-                </div>
-                <p className="mt-1 text-[13px] text-ink-mute">{pt.blurb}</p>
-                <ol className="mt-4 space-y-1">
-                  {ls.map((l) => (
-                    <li key={l.id}>
-                      <a href={`#l-${l.id}`} className="group flex items-start gap-2.5 rounded-lg px-2 py-1.5 hover:bg-white/[0.04]">
-                        <span className={`mt-[3px] flex h-4 w-4 shrink-0 items-center justify-center rounded-full border ${prog.lessons[l.id] ? 'border-mi bg-mi/20 text-mi' : 'border-white/20 text-transparent'}`}>{Icon.check}</span>
-                        <span>
-                          <span className="block text-[13.5px] leading-snug text-ink group-hover:text-au">{l.title}</span>
-                          <span className="block text-[12px] leading-snug text-ink-mute">{l.short}</span>
-                        </span>
-                      </a>
-                    </li>
-                  ))}
-                </ol>
-              </div>
-            );
-          })}
-        </div>
-      </section>
+      <Roadmap />
 
       <section className="border-t border-white/[0.06] bg-bg-panel/40">
         <div className="mx-auto grid max-w-[1240px] gap-4 px-5 py-14 md:grid-cols-3">

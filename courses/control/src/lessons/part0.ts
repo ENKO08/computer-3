@@ -193,7 +193,7 @@ If all the roots are in the left half of the s-plane (all have negative real par
     id: 'f-de',
     part: 0,
     title: 'Exponentials and differential equations',
-    short: 'Why e^{−at} is the answer to almost everything, and what a time constant is.',
+    short: 'Why $e^{-at}$ is the answer to almost everything, and what a time constant is.',
     source: 'Lecture 2 · Mathematical Models; Lecture 4 · first-order response',
     minutes: 10,
     practice: 'foundations',

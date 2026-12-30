@@ -19,13 +19,13 @@
   --color-mute: #9da7b3;
 
   /* Meaning, not decoration */
-  --color-data: #58a6ff; /* x: the input signal, and values */
+  --color-data: #6e8bff; /* x: the input signal, and values */
   --color-addr: #d29922; /* h, time shifts, and warnings */
   --color-ctrl: #3fb950; /* y: the output, the ROC, and passes */
   --color-alert: #f85149; /* poles, failures, errors */
 
   /* Chart fills, checked for colour-blind separation on --color-card */
-  --color-c1: #388bfd;
+  --color-c1: #5a78f5;
   --color-c2: #bf8700;
   --color-c3: #a371f7;
   --color-c4: #2ea043;

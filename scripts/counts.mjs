@@ -21,12 +21,15 @@ const trainerQuestions = (source) => (source.match(/\bid: '\d+-\d+'/g) ?? []).le
 export function counts(root) {
   const c = join(root, 'courses');
   const tsx = join(c, 'control', 'node_modules', '.bin', 'tsx');
-  const control = JSON.parse(execFileSync(tsx, ['scripts/counts.ts'], { cwd: join(c, 'control'), encoding: 'utf8' }).trim().split('\n').pop());
+  const viaTsx = (name) => JSON.parse(execFileSync(tsx, ['scripts/counts.ts'], { cwd: join(c, name), encoding: 'utf8' }).trim().split('\n').pop());
+  const control = viaTsx('control');
+  const coe371 = viaTsx('coe371');
+  const studio = JSON.parse(execFileSync(join(c, 'studio', 'node_modules', '.bin', 'tsx'), ['scripts/counts.ts'], { cwd: join(c, 'studio'), encoding: 'utf8' }).trim().split('\n').pop());
 
   const math = vm.runInNewContext(read(c, 'math351', 'questions.js') + '\n;({ PAPERS, TOPICS })', {});
   const ids = new Set(math.PAPERS.flatMap((p) => p.qs.map((q) => q.id)));
 
-  return {
+  const base = {
     control,
     te385: {
       questions: trainerQuestions(read(c, 'te385', 'src', 'data', 'questions.ts')),
@@ -37,7 +40,11 @@ export function counts(root) {
       labs: arrayIds(read(c, 'coe381', 'src', 'labs', 'LabsPage.tsx'), 'LABS'),
     },
     math351: { papers: math.PAPERS.length, questions: ids.size, lectures: math.TOPICS.length },
+    coe371,
   };
+  // a course with both a trainer and studio lessons keeps both sets of numbers (different keys)
+  for (const [k, v] of Object.entries(studio)) base[k] = { ...(base[k] ?? {}), ...v };
+  return base;
 }
 
 /** Puts the numbers into every <span data-n="course.key">…</span> of the home page. */
