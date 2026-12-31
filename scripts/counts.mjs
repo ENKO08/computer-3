@@ -20,11 +20,12 @@ const trainerQuestions = (source) => (source.match(/\bid: '\d+-\d+'/g) ?? []).le
 
 export function counts(root) {
   const c = join(root, 'courses');
-  const tsx = join(c, 'control', 'node_modules', '.bin', 'tsx');
-  const viaTsx = (name) => JSON.parse(execFileSync(tsx, ['scripts/counts.ts'], { cwd: join(c, name), encoding: 'utf8' }).trim().split('\n').pop());
+  // run tsx through node: the node_modules/.bin/tsx shortcut can't be started directly on Windows
+  const tsx = (name) => join(c, name, 'node_modules', 'tsx', 'dist', 'cli.mjs');
+  const viaTsx = (name) => JSON.parse(execFileSync(process.execPath, [tsx('control'), 'scripts/counts.ts'], { cwd: join(c, name), encoding: 'utf8' }).trim().split('\n').pop());
   const control = viaTsx('control');
   const coe371 = viaTsx('coe371');
-  const studio = JSON.parse(execFileSync(join(c, 'studio', 'node_modules', '.bin', 'tsx'), ['scripts/counts.ts'], { cwd: join(c, 'studio'), encoding: 'utf8' }).trim().split('\n').pop());
+  const studio = JSON.parse(execFileSync(process.execPath, [tsx('studio'), 'scripts/counts.ts'], { cwd: join(c, 'studio'), encoding: 'utf8' }).trim().split('\n').pop());
 
   const math = vm.runInNewContext(read(c, 'math351', 'questions.js') + '\n;({ PAPERS, TOPICS })', {});
   const ids = new Set(math.PAPERS.flatMap((p) => p.qs.map((q) => q.id)));
