@@ -45,7 +45,7 @@ The question count, the timer, the topic totals and the review screen update by 
 - Left-sided sequences use u[−n−1], as in Lecture 13.
 - Partial fractions handle different real poles only, which is what the lectures cover.
 
-## In CALM
+## In CALMA
 
-On the CALM site this trainer is served at `te385/trainer/`, beside the TE 385 lessons, which are built
-from `courses/studio/`. Its header links back to the lessons and to the CALM home page.
+On the CALMA site this trainer is served at `te385/trainer/`, beside the TE 385 lessons, which are built
+from `courses/studio/`. Its header links back to the lessons and to the CALMA home page.

@@ -1,5 +1,5 @@
 /* Styles for the ported lesson text (.lx) and simulator drawings (.simbox).
-   The drawings colour themselves with these variables, mapped onto the CALM palette:
+   The drawings colour themselves with these variables, mapped onto the CALMA palette:
    --poly red (poles in control), --metal cyan (input), --diff green, --gold gold (output). */
 .lx, .simbox, .legacy-vars {
   --bg: #0E1117;

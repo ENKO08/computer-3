@@ -1,4 +1,4 @@
-# CALM · Microelectronics (COE 371)
+# CALMA · Linear Electronics (COE 371)
 
 Interactive lessons that follow the topics and notation of Sedra & Smith's *Microelectronic Circuits*:
 op amps, semiconductors and pn junctions, diodes, MOSFETs and short-channel effects, BJTs, small-signal
@@ -17,8 +17,8 @@ It uses the same framework and look as the Classical Control Systems course (Vit
 npm ci
 npm run dev        # http://localhost:5173
 npm test           # content checks and every practice answer recomputed
-npm run build      # into dist/, linking back to the CALM home page
-VITE_STANDALONE=1 npm run build   # the separate COE371 site, without CALM links
+npm run build      # into dist/, linking back to the CALMA home page
+VITE_STANDALONE=1 npm run build   # the separate COE371 site, without CALMA links
 ```
 
 ## Where things are

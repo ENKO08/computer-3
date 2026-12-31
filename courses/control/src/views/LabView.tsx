@@ -19,7 +19,7 @@ export function LabView({ topic, tab }: { topic?: string; tab: 'practice' | 'cha
   const prog = useStore(progress, (p) => p);
   const [t, setT] = useState<Topic | 'all'>((TOPICS.find((x) => x.id === topic)?.id as Topic) ?? 'all');
   useEffect(() => { setT((TOPICS.find((x) => x.id === topic)?.id as Topic) ?? 'all'); }, [topic]);
-  useEffect(() => { document.title = 'Mastery Lab · Classical Control · CALM'; }, []);
+  useEffect(() => { document.title = 'Mastery Lab · Classical Control · CALMA'; }, []);
   const list = PROBLEMS.filter((p) => t === 'all' || p.topic === t);
   const solved = (ps: Problem[]) => ps.filter((p) => prog.problems[p.id] === 'correct').length;
   return (

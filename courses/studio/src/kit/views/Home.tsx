@@ -20,7 +20,7 @@ export function Home() {
   const course = C();
   const { lessons: LESSONS, parts: PARTS, problems: PROBLEMS, topics: TOPICS } = course;
   const prog = useStore(progress, (p) => p);
-  useEffect(() => { document.title = `${course.name} · ${course.code} · CALM`; }, [course]);
+  useEffect(() => { document.title = `${course.name} · ${course.code} · CALMA`; }, [course]);
   const doneLessons = LESSONS.filter((l) => prog.lessons[l.id]).length;
   const solved = PROBLEMS.filter((p) => prog.problems[p.id] === 'correct').length;
   const quizzes = LESSONS.filter((l) => prog.quiz[l.id]).length;

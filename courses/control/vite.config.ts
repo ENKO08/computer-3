@@ -5,6 +5,9 @@ import react from '@vitejs/plugin-react';
 export default defineConfig({
   base: './',
   plugins: [react()],
+  // the shared MATLAB Lab lives in ../matlab: it uses this app's React
+  resolve: { dedupe: ['react', 'react-dom'] },
+  server: { fs: { allow: ['..'] } },
   build: {
     minify: false,
     cssMinify: false,

@@ -18,18 +18,18 @@ function Brand() {
       <a href="#home" className="flex items-center gap-2.5" title="Course map">
         <ChipMark />
         <span className="font-serif text-[1.35rem] leading-none text-ink">COE371</span>
-        <span className="hidden whitespace-nowrap text-[12.5px] text-ink-dim sm:inline">Microelectronics</span>
+        <span className="hidden whitespace-nowrap text-[12.5px] text-ink-dim sm:inline">Linear Electronics</span>
       </a>
     );
   }
   return (
     <>
-      <a href="../index.html" className="flex items-center gap-2.5" title="CALM home — all courses">
+      <a href="../index.html" className="flex items-center gap-2.5" title="CALMA home — all courses">
         <CalmMark />
-        <span className="hidden font-serif text-[1.35rem] leading-none text-ink min-[420px]:inline">CALM</span>
+        <span className="hidden font-serif text-[1.35rem] leading-none text-ink min-[420px]:inline">CALMA</span>
       </a>
       <span className="hidden text-white/20 sm:inline">/</span>
-      <a href="#home" className="hidden items-center gap-2 whitespace-nowrap text-[12.5px] text-ink-dim hover:text-ink sm:flex"><span className="h-2 w-2 shrink-0 rounded-full bg-ac shadow-[0_0_8px_#C297FF]" /><span className="font-semibold text-ink">Microelectronics</span><span className="hidden xl:inline">COE 371</span></a>
+      <a href="#home" className="hidden items-center gap-2 whitespace-nowrap text-[12.5px] text-ink-dim hover:text-ink sm:flex"><span className="h-2 w-2 shrink-0 rounded-full bg-ac shadow-[0_0_8px_#C297FF]" /><span className="font-semibold text-ink">Linear Electronics</span><span className="hidden xl:inline">COE 371</span></a>
     </>
   );
 }
@@ -75,7 +75,7 @@ export function App() {
       <Header route={route} />
       <main key={route.startsWith('l-') || route.startsWith('sim-') ? route : route.split('-')[0]}>{page}</main>
       <footer className="border-t border-white/[0.06] px-4 py-8 text-center text-[12px] text-ink-mute">
-        {COURSE.standalone ? 'COE371' : 'CALM'} · Microelectronics — interactive lessons that follow the topics and notation of Sedra &amp; Smith’s <i>Microelectronic Circuits</i>. Every plot is computed in your browser; progress is saved on this device only.
+        {COURSE.standalone ? 'COE371' : 'CALMA'} · Linear Electronics — interactive lessons that follow the topics and notation of Sedra &amp; Smith’s <i>Microelectronic Circuits</i>. Every plot is computed in your browser; progress is saved on this device only.
         {!COURSE.standalone && <> <a href="../index.html" className="text-ac hover:underline">All courses</a></>}
       </footer>
     </div>

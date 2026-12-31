@@ -71,7 +71,7 @@ export function Home() {
         <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_70%_20%,rgba(194,151,255,0.10),transparent_55%),radial-gradient(ellipse_at_10%_90%,rgba(240,198,116,0.07),transparent_50%)]" />
         <div className="relative mx-auto grid max-w-[1240px] items-center gap-10 px-5 py-14 lg:grid-cols-[1fr_1.05fr] lg:py-20">
           <div>
-            <div className="reveal text-[12px] font-semibold uppercase tracking-[0.18em] text-ac">{COURSE.standalone ? 'COE371 · Microelectronics' : 'Microelectronics'}</div>
+            <div className="reveal text-[12px] font-semibold uppercase tracking-[0.18em] text-ac">{COURSE.standalone ? 'COE371 · Linear Electronics' : 'Linear Electronics'}</div>
             <h1 className="reveal mt-4 font-serif text-[3.2rem] leading-[1.04] text-ink sm:text-[3.8rem]" style={{ animationDelay: '80ms' }}>
               See the channel.<br /><span className="text-au glow-text">Feel the gain.</span>
             </h1>

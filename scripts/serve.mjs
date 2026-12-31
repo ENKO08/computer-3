@@ -28,4 +28,4 @@ createServer((req, res) => {
   if (!existsSync(file)) { res.writeHead(404, { 'Content-Type': 'text/plain' }).end('Not found'); return; }
   res.writeHead(200, { 'Content-Type': TYPES[extname(file)] ?? 'application/octet-stream' });
   createReadStream(file).pipe(res);
-}).listen(port, () => console.log(`CALM preview: http://localhost:${port}/`));
+}).listen(port, () => console.log(`CALMA preview: http://localhost:${port}/`));

@@ -45,7 +45,7 @@ The question count, the timer, the topic totals and the review screen update by 
 - One transfer or one register operation is one microcycle. Decoding is shown but not counted.
 - The simulator uses 8085-style opcodes with 8-bit addresses, so it is a teaching machine and not an exact 8085.
 
-## In CALM
+## In CALMA
 
-On the CALM site this trainer is served at `coe381/trainer/`, beside the COE 381 lessons, which are built
-from `courses/studio/`. Its header links back to the lessons and to the CALM home page.
+On the CALMA site this trainer is served at `coe381/trainer/`, beside the COE 381 lessons, which are built
+from `courses/studio/`. Its header links back to the lessons and to the CALMA home page.

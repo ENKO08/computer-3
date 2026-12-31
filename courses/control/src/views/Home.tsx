@@ -40,7 +40,7 @@ function HeroAnim() {
 
 export function Home() {
   const prog = useStore(progress, (p) => p);
-  useEffect(() => { document.title = 'Classical Control Systems · CALM'; }, []);
+  useEffect(() => { document.title = 'Classical Control Systems · CALMA'; }, []);
   const doneLessons = LESSONS.filter((l) => prog.lessons[l.id]).length;
   const solved = Object.values(prog.problems).filter((v) => v === 'correct').length;
   const chDone = Object.keys(prog.challenges).length;

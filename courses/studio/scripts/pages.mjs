@@ -35,7 +35,7 @@ const esc = (s) => s.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g
 const rgb = (hex) => [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16)).join(' ');
 
 for (const p of PAGES) {
-  const title = `${p.name} · ${p.code} · CALM`;
+  const title = `${p.name} · ${p.code} · CALMA`;
   const html = `<!doctype html>
 <html lang="en">
   <head>
@@ -54,7 +54,7 @@ for (const p of PAGES) {
   <body>
     <div id="root">
       <div style="min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;background:#0E1117;color:#E6EDF3;font-family:system-ui,sans-serif;text-align:center;padding:24px">
-        <div style="font:400 40px Georgia,serif">CALM</div>
+        <div style="font:400 40px Georgia,serif">CALMA</div>
         <div style="color:#AAB4BF;font-size:15px"><span style="color:${p.accent}">${esc(p.name)}</span> — loading the lessons…</div>
       </div>
     </div>

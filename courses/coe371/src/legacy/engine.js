@@ -1,5 +1,5 @@
 // @ts-nocheck
-// Microelectronics simulators and lesson content, ported from the original COE371 site.
+// Linear Electronics simulators and lesson content, ported from the original COE371 site.
 // Each lesson L[id] = { t, sum, read, body, sim: { intro, P, ctl, html, run, mount? }, ex, quiz, beyond }.
 // The simulators draw into plain SVG/HTML inside a container the React app gives them.
 // ---------- COE371 core: constants, formatting, plots, controls, routing ----------

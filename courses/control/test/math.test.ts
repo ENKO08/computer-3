@@ -16,6 +16,7 @@ import { BD, WALKS } from '../src/lab/bdData';
 import { LESSONS } from '../src/lessons';
 import { VIDEOS } from '../src/lessons/videos';
 import { presetById } from '../src/presets';
+import { CONTROL_EXAMPLES } from '../../matlab/examples/control';
 const BDVARS = ['G1', 'G2', 'G3', 'H', 'H1', 'H2', 'H3'];
 
 let pass = 0, fail = 0;
@@ -396,6 +397,8 @@ console.log('   polyTeX', polyTeX([1, 4.2, 36]), '| factored', factoredTeX(roots
   for (const w of Object.values(WALKS)) for (const st of w) if (!bdKeys.has(st.bd)) { bad++; console.log(`   ✗ walk stage ${st.bd} missing`); }
   const ids = new Set(LESSONS.map((l) => l.id));
   for (const k of Object.keys(VIDEOS)) if (!ids.has(k)) { bad++; console.log(`   ✗ videos for unknown lesson ${k}`); }
+  // MATLAB Lab examples: each one names a real lesson, so its "Try it in MATLAB" card appears
+  for (const e of CONTROL_EXAMPLES) if (!ids.has(e.lesson)) { bad++; console.log(`   ✗ MATLAB example ${e.id}: unknown lesson ${e.lesson}`); }
   for (const l of LESSONS) {
     if (!VIDEOS[l.id]?.length) { bad++; console.log(`   ✗ no videos for ${l.id}`); }
     if (!l.plain) { bad++; console.log(`   ✗ no plain-words text for ${l.id}`); }

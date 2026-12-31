@@ -1,4 +1,4 @@
-// Course order (Sedra & Smith chapter order) and what the CALM pages add to each lesson.
+// Course order (Sedra & Smith chapter order) and what the CALMA pages add to each lesson.
 import type { LessonMeta } from './types';
 
 export const META: LessonMeta[] = [

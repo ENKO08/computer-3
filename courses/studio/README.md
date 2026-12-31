@@ -1,6 +1,6 @@
-# CALM studio courses
+# CALMA studio courses
 
-One Vite project that builds five CALM courses from a shared kit:
+One Vite project that builds five CALMA courses from a shared kit:
 
 | Page | Course | Source | Accent |
 | --- | --- | --- | --- |
@@ -20,7 +20,20 @@ npm run build      # type-checks, then builds dist/ (shared code and fonts in di
 npm test           # recomputes every Mastery Lab answer and checks every course's structure
 ```
 
-`npx tsx test/all.test.ts num` runs one course's tests (`dsa`, `ps`, `sig`, `mpu` or `num`).
+`npx tsx test/all.test.ts num` runs one course's tests (`dsa`, `ps`, `sig`, `mpu` or `num`), and
+`npx tsx test/all.test.ts matlab` runs the MATLAB Lab's checks.
+
+## MATLAB Lab
+
+TE 385 also has a MATLAB Lab (`te385/#matlab`). Its code is in `../matlab/` (see that README); a course turns
+it on with the `matlab` field of its `CourseDef`, as `src/courses/signals/index.ts` does:
+
+```ts
+matlab: { kind: 'signals', examples: SIGNAL_EXAMPLES },
+```
+
+That adds "MATLAB" to the course's menu and a "Try it in MATLAB" card to each lesson that has an example. The
+page is loaded only when it is opened, so the other courses do not download it.
 
 ## Where things are
 
@@ -59,4 +72,4 @@ answer is checked against the engine.
 2. Add `src/entries/<code>.tsx`, add the code to `PAGES` in `vite.config.ts` and to the table in
    `scripts/pages.mjs`, then run `node scripts/pages.mjs` to write `<code>/index.html`.
 3. Add it to `scripts/counts.ts`, and a test file to `test/all.test.ts`.
-4. In the CALM root, add its card to `hub/index.html`. The build picks the page up from `PAGES`.
+4. In the CALMA root, add its card to `hub/index.html`. The build picks the page up from `PAGES`.

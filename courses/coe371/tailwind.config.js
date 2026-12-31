@@ -11,7 +11,7 @@ export default {
         co: '#FC6255',   // poles
         mi: '#83C167',   // zeros
         pu: '#9A72AC',   // error / disturbance
-        ac: '#C297FF',   // the course accent (Microelectronics in CALM)
+        ac: '#C297FF',   // the course accent (Linear Electronics in CALMA)
       },
       fontFamily: {
         sans: ['Inter', 'system-ui', 'sans-serif'],

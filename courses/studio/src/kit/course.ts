@@ -11,4 +11,4 @@ export function C(): CourseDef {
 }
 
 export const lessonById = (id: string): Lesson | undefined => C().lessons.find((l) => l.id === id);
-export const site = () => `${C().short} · CALM`;
+export const site = () => `${C().short} · CALMA`;

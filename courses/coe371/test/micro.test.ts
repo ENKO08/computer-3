@@ -1,4 +1,4 @@
-/* Checks the Microelectronics course: lesson content, links, videos, and every practice answer.
+/* Checks the Linear Electronics course: lesson content, links, videos, and every practice answer.
    Numeric answers are recomputed here with the simulators' own device models or an independent method. Run: npm test */
 import * as E from '../src/legacy/engine';
 import { LESSONS, PARTS, lessonById } from '../src/lessons';

@@ -1,5 +1,5 @@
 // Works out how big each course is (lessons, labs, questions), straight from its source files,
-// so the numbers on the CALM home page never go stale when questions are added.
+// so the numbers on the CALMA home page never go stale when questions are added.
 import { execFileSync } from 'node:child_process';
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
@@ -29,9 +29,11 @@ export function counts(root) {
   const math = vm.runInNewContext(read(c, 'math351', 'questions.js') + '\n;({ PAPERS, TOPICS })', {});
   const ids = new Set(math.PAPERS.flatMap((p) => p.qs.map((q) => q.id)));
 
+  const examples = (file, name) => arrayIds(read(c, 'matlab', 'examples', file), name);
   const base = {
-    control,
+    control: { ...control, matlab: examples('control.ts', 'CONTROL_EXAMPLES') },
     te385: {
+      matlab: examples('signals.ts', 'SIGNAL_EXAMPLES'),
       questions: trainerQuestions(read(c, 'te385', 'src', 'data', 'questions.ts')),
       labs: arrayIds(read(c, 'te385', 'src', 'labs', 'LabsPage.tsx'), 'LABS'),
     },

@@ -3,7 +3,7 @@ import { Simulator } from '../components/Simulator';
 import { simStore } from '../store/sim';
 
 export function SimView() {
-  useEffect(() => { document.title = 'Simulator · Classical Control · CALM'; }, []);
+  useEffect(() => { document.title = 'Simulator · Classical Control · CALMA'; }, []);
   return (
     <div className="mx-auto max-w-[1500px] px-4 pb-20 pt-6 lg:px-6">
       <div className="mb-4 flex flex-wrap items-end justify-between gap-3">

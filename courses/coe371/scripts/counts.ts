@@ -1,4 +1,4 @@
-/* Prints the course's size as JSON, for the CALM home page. Run from this folder: npx tsx scripts/counts.ts */
+/* Prints the course's size as JSON, for the CALMA home page. Run from this folder: npx tsx scripts/counts.ts */
 import { LESSONS, PARTS } from '../src/lessons';
 import { PROBLEMS } from '../src/lab/problems';
 

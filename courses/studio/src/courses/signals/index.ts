@@ -9,6 +9,7 @@ import { VIDEOS } from './videos';
 import { WIDGETS } from './widgets';
 import { SigHero } from './widgets/Basics';
 import { createElement } from 'react';
+import { SIGNAL_EXAMPLES } from '../../../../matlab/examples/signals';
 
 export const SIG: CourseDef = {
   key: 'te385',
@@ -18,6 +19,7 @@ export const SIG: CourseDef = {
   accent: '#6E8BFF',
   accentRgb: '110 139 255',
   storageKey: 'calm-te385-progress-v1',
+  matlab: { kind: 'signals', examples: SIGNAL_EXAMPLES },
   tagline: ['Hear the harmonics.', 'Then transform them.'],
   intro: 'Interactive lessons for TE 385: classifying signals, periodicity, energy and power, the impulse, step and ramp, shifting and scaling, system properties, convolution, difference equations, Fourier series and transforms, and the Laplace and z-transforms with their regions of convergence. **Every lecture example, both past papers and the midsem paper** are worked in the Mastery Lab, step by step.',
   follows: 'the TE 385 lecture notes by Bright Yeboah-Akowuah (Lectures 1–7, 12 and 13), two past papers and the midsem paper',

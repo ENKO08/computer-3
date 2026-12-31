@@ -2,7 +2,7 @@
   "name": "calm",
   "private": true,
   "version": "1.0.0",
-  "description": "CALM: study tools for Classical Control Systems, TE 385, COE 381, MATH 351, COE 363, STAT 392 and Microelectronics (COE 371)",
+  "description": "CALMA: study tools for Classical Control Systems, TE 385, COE 381, MATH 351, COE 363, STAT 392 and Linear Electronics (COE 371)",
   "type": "module",
   "engines": {
     "node": "22.x"
