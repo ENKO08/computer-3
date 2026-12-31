@@ -65,18 +65,18 @@ export function VennLab() {
               <mask id="notB"><rect width={W} height={H} fill="white" /><circle cx={bx} cy={cy} r={rb} fill="black" /></mask>
               <mask id="notA"><rect width={W} height={H} fill="white" /><circle cx={ax} cy={cy} r={ra} fill="black" /></mask>
             </defs>
-            <rect x={2} y={2} width={W - 4} height={H - 4} rx={10} fill={reg === 'acomp' ? 'rgb(var(--accent) / 0.35)' : '#1A1F29'} stroke="rgba(255,255,255,0.15)" />
-            {reg === 'acomp' && <circle cx={ax} cy={cy} r={ra} fill="#1A1F29" />}
+            <rect x={2} y={2} width={W - 4} height={H - 4} rx={10} fill={reg === 'acomp' ? 'rgb(var(--accent) / 0.35)' : 'rgb(var(--t-raise))'} stroke="rgb(var(--t-ink) / 0.15)" />
+            {reg === 'acomp' && <circle cx={ax} cy={cy} r={ra} fill="rgb(var(--t-raise))" />}
             {fillA && <circle cx={ax} cy={cy} r={ra} fill={ACC} opacity={0.38} mask={reg === 'aonly' ? 'url(#notB)' : undefined} />}
             {fillB && <circle cx={bx} cy={cy} r={rb} fill={reg === 'cond' ? CY : ACC} opacity={reg === 'cond' ? 0.2 : 0.38} mask={reg === 'union' ? 'url(#notA)' : undefined} />}
             {reg === 'condB' && <circle cx={ax} cy={cy} r={ra} fill={CY} opacity={0.2} />}
             {fillAB && <g clipPath="url(#vA)"><circle cx={bx} cy={cy} r={rb} fill={ACC} opacity={0.8} /></g>}
-            {dimOutside && <rect x={2} y={2} width={W - 4} height={H - 4} rx={10} fill="#0E1117" opacity={0.72} mask={dimOutside === 'B' ? 'url(#notB)' : 'url(#notA)'} />}
-            <circle cx={ax} cy={cy} r={ra} fill="none" stroke="#E6EDF3" strokeWidth={1.6} />
+            {dimOutside && <rect x={2} y={2} width={W - 4} height={H - 4} rx={10} fill="rgb(var(--t-bg))" opacity={0.72} mask={dimOutside === 'B' ? 'url(#notB)' : 'url(#notA)'} />}
+            <circle cx={ax} cy={cy} r={ra} fill="none" stroke="rgb(var(--t-ink))" strokeWidth={1.6} />
             <circle cx={bx} cy={cy} r={rb} fill="none" stroke={CY} strokeWidth={1.6} />
-            <text x={ax - ra * 0.55} y={cy - ra * 0.55} fontSize="16" fill="#E6EDF3" fontWeight={600}>A</text>
-            <text x={bx + rb * 0.45} y={cy - rb * 0.55} fontSize="16" fill={CY} fontWeight={600}>B</text>
-            <text x={14} y={22} fontSize="13" fill="#7D8590">S</text>
+            <text x={ax - ra * 0.55} y={cy - ra * 0.55} fontSize="16" fill="rgb(var(--t-ink))" fontWeight={600}>A</text>
+            <text className="dark:fill-ink" x={bx + rb * 0.45} y={cy - rb * 0.55} fontSize="16" fill="rgb(var(--t-navy))" fontWeight={600}>B</text>
+            <text x={14} y={22} fontSize="13" fill="rgb(var(--t-mute))">S</text>
           </svg>
           <div className="flex flex-wrap gap-1.5">{REGIONS.map((r) => <Chip key={r.v} on={reg === r.v} onClick={() => setReg(r.v)}>{r.label}</Chip>)}</div>
         </div>
@@ -84,9 +84,9 @@ export function VennLab() {
           <Slider label="P(A)" value={pa} min={0.05} max={0.9} step={0.01} onChange={setPa} display={n4(pa)} />
           <Slider label="P(B)" value={pb} min={0.05} max={0.9} step={0.01} onChange={setPb} display={n4(pb)} accent="cy" />
           <Slider label="P(A∩B)" value={ab} min={lo} max={hi} step={0.005} onChange={setPab} display={n4(ab)} accent="mi" />
-          <div className="overflow-x-auto rounded-lg border border-white/[0.07] bg-bg/50 px-2 py-1.5 text-[12.5px]"><Tex>{sel.tex}</Tex></div>
+          <div className="overflow-x-auto rounded-lg border border-ink/[0.07] bg-bg/50 px-2 py-1.5 text-[12.5px]"><Tex>{sel.tex}</Tex></div>
           <Readout label={sel.label} value={Number.isFinite(val[reg]) ? both(val[reg]) : '—'} tone="ac" />
-          <div className={`rounded-lg px-3 py-2 text-[12.5px] ${indep ? 'bg-mi/[0.12] text-mi' : 'bg-white/[0.04] text-ink-dim'}`}>
+          <div className={`rounded-lg px-3 py-2 text-[12.5px] ${indep ? 'bg-mi/[0.12] text-mi' : 'bg-ink/[0.04] text-ink-dim'}`}>
             P(A)P(B) = {n4(pa * pb)} {indep ? '= P(A ∩ B): independent.' : `≠ P(A ∩ B) = ${n4(ab)}: dependent.`}
           </div>
           <Btn tone="quiet" onClick={() => setPab(pa * pb)}>Make them independent</Btn>
@@ -161,16 +161,16 @@ export function Chooser() {
       <div className="grid gap-4 lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)]">
         <div className="space-y-1.5">
           {SCEN.map((s, j) => (
-            <button key={j} onClick={() => { setI(j); setGuess(null); }} className={`block w-full rounded-lg border px-3 py-1.5 text-left text-[13px] leading-snug transition-colors ${j === i ? 'border-accent/60 bg-accent/[0.08] text-ink' : 'border-white/[0.07] text-ink-dim hover:border-white/20'}`}>{s.t}</button>
+            <button key={j} onClick={() => { setI(j); setGuess(null); }} className={`block w-full rounded-lg border px-3 py-1.5 text-left text-[13px] leading-snug transition-colors ${j === i ? 'border-accent/60 bg-accent/[0.08] text-ink' : 'border-ink/[0.07] text-ink-dim hover:border-ink/20'}`}>{s.t}</button>
           ))}
         </div>
         <div className="space-y-3">
-          <div className="rounded-xl border border-white/[0.08] bg-bg/50 p-3">
+          <div className="rounded-xl border border-ink/[0.08] bg-bg/50 p-3">
             {QS.map((q, j) => {
               const at = vis.indexOf(j);
               const on = at >= 0 && reveal;
               return (
-                <div key={j} className={`flex items-center justify-between gap-2 border-l-2 py-1 pl-3 text-[13px] ${on ? 'border-accent text-ink' : 'border-white/10 text-ink-mute'}`}>
+                <div key={j} className={`flex items-center justify-between gap-2 border-l-2 py-1 pl-3 text-[13px] ${on ? 'border-accent text-ink' : 'border-ink/10 text-ink-mute'}`}>
                   <span>{q}</span>
                   {on && <span className={`rounded px-1.5 py-0.5 font-mono text-[11px] ${ans[at] ? 'bg-mi/15 text-mi' : 'bg-co/15 text-co'}`}>{ans[at] ? 'yes' : 'no'}</span>}
                 </div>
@@ -207,16 +207,16 @@ export function PsHero() {
   }, []);
   const F = d.F!;
   return (
-    <div className="rounded-2xl border border-white/[0.08] bg-bg-panel/80 p-3 shadow-glow backdrop-blur">
-      <div className="mb-1 flex items-center justify-between px-1 text-[11px] uppercase tracking-[0.14em] text-ink-mute">
+    <div className="rounded-2xl border border-ink/[0.08] bg-bg-panel p-3 backdrop-blur">
+      <div className="mb-1 flex items-center justify-between px-1 text-[12.5px] text-ink-mute">
         <span>Daily rainfall · area = probability</span>
         <span className="font-mono normal-case tracking-normal text-accent">P(X ≤ {x.toFixed(2)}) = {F(x).toFixed(3)}</span>
       </div>
       <Plot xr={[-0.1, 2.1]} yr={[0, 0.85]} h={150} w={520} yl="f(x)" xstep={0.5} ystep={0.25}
         areas={[{ pts: sample(d.f, 0, x, 120), color: ACC, opacity: 0.45 }]}
-        series={[{ pts: sample(d.f, -0.1, 2.1, 200), color: '#E6EDF3', width: 2 }]} vlines={[{ v: x, color: CY }]} />
+        series={[{ pts: sample(d.f, -0.1, 2.1, 200), color: 'rgb(var(--t-ink))', width: 2 }]} vlines={[{ v: x, color: CY }]} />
       <Plot xr={[-0.1, 2.1]} yr={[0, 1.08]} h={130} w={520} yl="F(x)" xl="inches of rain" xstep={0.5} yticks={[0, 0.5, 1]}
-        series={[{ pts: sample(F, -0.1, 2.1, 200), color: 'rgba(255,255,255,0.18)', width: 1.5 }, { pts: sample(F, -0.1, x, 160), color: ACC, width: 2.6 }]}
+        series={[{ pts: sample(F, -0.1, 2.1, 200), color: 'rgb(var(--t-ink) / 0.18)', width: 1.5 }, { pts: sample(F, -0.1, x, 160), color: ACC, width: 2.6 }]}
         dots={[{ x, y: F(x), r: 5, color: CY }]} hlines={[{ v: F(x), color: CY }]} />
     </div>
   );

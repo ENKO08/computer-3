@@ -25,6 +25,15 @@ function parse(hash: string, old: Route): Route {
 }
 const toHash = (r: Route) => (r.tab === 'labs' ? `lab-${r.lab}` : r.tab);
 
+/** Icons for the tab bar on phones. */
+const icon = (d: React.ReactNode) => <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">{d}</svg>;
+const TAB_ICON: Record<Tab, React.ReactNode> = {
+  'simulator': icon(<><path d="M4 7h9M17 7h3M4 17h3M11 17h9" /><circle cx="15" cy="7" r="2" /><circle cx="9" cy="17" r="2" /></>),
+  'labs': icon(<><path d="M9 3h6M10 3v6l-5 9a2 2 0 0 0 2 3h10a2 2 0 0 0 2-3l-5-9V3M7.5 15h9" /></>),
+  'exam': icon(<><circle cx="12" cy="13" r="8" /><path d="M12 9v4l2.5 2M9.5 2h5" /></>),
+  'watch-outs': icon(<><path d="M12 4l9 16H3zM12 10v4M12 17v.01" /></>),
+};
+
 export function App() {
   const [route, setRoute] = useState<Route>(() => parse(location.hash, { tab: 'simulator', lab: 'alu' }));
   const [nonce, setNonce] = useState(0);
@@ -78,14 +87,14 @@ export function App() {
           <div className="flex shrink-0 items-center gap-2.5">
             <a href="../../index.html" className="flex min-h-11 items-center gap-2 font-head text-lg font-semibold" title="CALMA home: all courses" aria-label="CALMA home: all courses">
               <CalmMark className="h-7 w-7" />
-              <span className="hidden md:inline">CALMA</span>
+              <span className="phone-hide">CALM</span>
             </a>
-            <span className="hidden text-mute md:inline" aria-hidden="true">/</span>
-            <a href="../index.html" className="hidden font-head text-lg font-semibold hover:text-ctrl md:block" title="COE 381 lessons">COE 381</a>
-            <span className="hidden text-mute md:inline" aria-hidden="true">/</span>
-            <span className="hidden font-head text-lg font-semibold text-mute md:block">Trainer</span>
+            <span className="phone-hide text-mute" aria-hidden="true">/</span>
+            <a href="../index.html" className="font-head text-lg font-semibold hover:text-ctrl" title="COE 381 lessons">COE 381</a>
+            <span className="text-mute" aria-hidden="true">/</span>
+            <span className="font-head text-lg font-semibold text-mute">Trainer</span>
           </div>
-          <nav aria-label="Main" className="scroll-x flex flex-1 gap-1">
+          <nav aria-label="Main" className="phone-hide scroll-x flex flex-1 gap-1">
             <a href="../index.html" className="flex min-h-14 shrink-0 items-center border-b-2 border-transparent px-2.5 font-semibold text-mute hover:text-ink sm:px-4" title="Back to the COE 381 lessons">← Lessons</a>
             {tabs.map((t) => (
               <button
@@ -104,8 +113,17 @@ export function App() {
               {timed ? clock((timed - now) / 1000) : 'Resume'}
             </button>
           )}
+          <theme-toggle className="max-[860px]:ml-auto" />
         </div>
       </header>
+
+      {/* on phones; it gives way to the "What to watch" bar */}
+      {!(from && (route.tab === 'simulator' || route.tab === 'labs')) && (
+        <nav aria-label="Main" className="calm-tabs">
+          <a href="../index.html">{icon(<path d="M12 7c-2-1.8-4.5-2.3-8-2.3v13c3.5 0 6 .5 8 2.3 2-1.8 4.5-2.3 8-2.3v-13c-3.5 0-6 .5-8 2.3zM12 7v13" />)}Lessons</a>
+          {tabs.map((t) => <button key={t.id} type="button" aria-current={route.tab === t.id ? 'page' : undefined} onClick={() => go({ ...route, tab: t.id })}>{TAB_ICON[t.id]}{t.label}</button>)}
+        </nav>
+      )}
 
       <main className={cx('mx-auto max-w-[1240px] px-4 pt-6', from && route.tab !== 'exam' ? 'pb-40' : 'pb-16')}>
         {route.tab === 'simulator' && <CpuSimulator key={`cpu${nonce}`} />}

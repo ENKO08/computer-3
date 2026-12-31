@@ -1,17 +1,23 @@
 /** @type {import('tailwindcss').Config} */
 export default {
+  darkMode: ['selector', 'html[data-theme=dark]'],
   content: ['./index.html', './src/**/*.{ts,tsx}'],
   theme: {
     extend: {
       colors: {
-        ink: { DEFAULT: '#E6EDF3', dim: '#AAB4BF', mute: '#7D8590' },
-        bg: { DEFAULT: '#0E1117', panel: '#141820', raise: '#1A1F29', line: 'rgba(255,255,255,0.08)' },
-        cy: '#58C4DD',   // input R(s)
-        au: '#F0C674',   // output Y(s)
-        co: '#FC6255',   // poles
-        mi: '#83C167',   // zeros
-        pu: '#9A72AC',   // error / disturbance
-        ac: '#C297FF',   // the course accent (Linear Electronics in CALMA)
+        // the CALM logo colours: cyan leads, gold highlights, ink writes. Use `deep` for cyan text on light surfaces.
+        brand: { DEFAULT: 'rgb(var(--t-brand) / <alpha-value>)', hover: 'rgb(var(--t-brandhover) / <alpha-value>)', deep: 'rgb(var(--t-deep) / <alpha-value>)', tint: 'rgb(var(--t-tint) / <alpha-value>)' },
+        hero: { DEFAULT: 'rgb(var(--t-hero) / <alpha-value>)', button: 'rgb(var(--t-cta) / <alpha-value>)', label: 'rgb(var(--t-ctafg) / <alpha-value>)' },
+        on: 'rgb(var(--t-on) / <alpha-value>)', // text on solid cyan or gold
+        gold: { DEFAULT: 'rgb(var(--t-gold) / <alpha-value>)', tint: 'rgb(var(--t-goldtint) / <alpha-value>)' },
+        ink: { DEFAULT: 'rgb(var(--t-ink) / <alpha-value>)', dim: 'rgb(var(--t-dim) / <alpha-value>)', mute: 'rgb(var(--t-mute) / <alpha-value>)' },
+        bg: { DEFAULT: 'rgb(var(--t-bg) / <alpha-value>)', panel: 'rgb(var(--t-panel) / <alpha-value>)', raise: 'rgb(var(--t-raise) / <alpha-value>)', well: 'rgb(var(--t-well) / <alpha-value>)', over: 'rgb(var(--t-over) / <alpha-value>)', line: 'rgb(var(--t-ink) / 0.08)' },
+        cy: 'rgb(var(--t-blue) / <alpha-value>)',   // input R(s)
+        au: 'rgb(var(--t-au) / <alpha-value>)',   // output Y(s)
+        co: 'rgb(var(--t-co) / <alpha-value>)',   // poles
+        mi: 'rgb(var(--t-mi) / <alpha-value>)',   // zeros
+        pu: 'rgb(var(--t-pu) / <alpha-value>)',   // error / disturbance
+        ac: 'rgb(var(--t-deep) / <alpha-value>)',   // the course accent (Microelectronics in CALM)
       },
       fontFamily: {
         sans: ['Inter', 'system-ui', 'sans-serif'],
@@ -19,7 +25,7 @@ export default {
         serif: ['KaTeX_Main', 'Georgia', 'serif'],
       },
       boxShadow: {
-        glow: '0 0 0 1px rgba(255,255,255,0.06), 0 8px 30px rgba(0,0,0,0.35)',
+        glow: '0 1px 2px rgb(var(--t-shade) / 0.04), 0 10px 30px -12px rgb(var(--t-glow) / 0.18)',
       },
     },
   },

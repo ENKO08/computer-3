@@ -25,12 +25,12 @@ export function NumHero() {
   const err = Math.abs(I - F.exact);
 
   return (
-    <div className="mx-auto w-full max-w-[440px]">
+    <div className="mx-auto w-full max-w-[480px] rounded-2xl bg-bg-panel p-4">
       <svg viewBox={`0 0 ${W} ${H}`} className="w-full" role="img" aria-label="Trapezoids under the rocket velocity curve, getting narrower">
         <defs>
           <linearGradient id="numhero" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stopColor={ACC} stopOpacity="0.35" /><stop offset="1" stopColor={ACC} stopOpacity="0.06" /></linearGradient>
         </defs>
-        <line x1={L} x2={W - R} y1={sy(0)} y2={sy(0)} stroke="rgba(255,255,255,0.25)" />
+        <line x1={L} x2={W - R} y1={sy(0)} y2={sy(0)} stroke="rgb(var(--t-ink) / 0.25)" />
         {xs.slice(0, -1).map((x, i) => (
           <polygon key={`${n}-${i}`} points={`${sx(x)},${sy(0)} ${sx(x)},${sy(F.f(x))} ${sx(xs[i + 1])},${sy(F.f(xs[i + 1]))} ${sx(xs[i + 1])},${sy(0)}`}
             fill="url(#numhero)" stroke={ACC} strokeWidth={1.2} style={{ transition: 'all 0.5s ease' }} />

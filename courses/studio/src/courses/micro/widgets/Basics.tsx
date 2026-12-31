@@ -3,7 +3,7 @@
 import { useEffect, useState } from 'react';
 import { Panel } from '../../../kit/components/ui';
 import { useSteps, StepBar, Narration } from '../../../kit/components/Stepper';
-import { ACC, CY, AU, PU, CO, INK, MUTE, MONO } from './common';
+import { fade, ACC, CY, AU, PU, CO, INK, MUTE, MONO } from './common';
 
 type Block = 'cpu' | 'alu' | 'cu' | 'regs' | 'mem' | 'io' | 'abus' | 'dbus' | 'cbus';
 const BLOCK_INFO: Record<Block, { t: string; d: string; where: string }> = {
@@ -36,7 +36,7 @@ export function SystemLab() {
   const busCol = { abus: CY, dbus: AU, cbus: PU } as const;
   const box = (b: Block, x: number, y: number, w: number, h: number, label: string, sub?: string) => (
     <g onClick={() => setSel(b)} style={{ cursor: 'pointer' }}>
-      <rect x={x} y={y} width={w} height={h} rx={8} fill={on(b) ? 'rgba(63,185,80,0.16)' : sel === b ? 'rgba(255,255,255,0.08)' : 'rgba(255,255,255,0.03)'} stroke={on(b) ? ACC : sel === b ? INK : 'rgba(255,255,255,0.3)'} strokeWidth={on(b) || sel === b ? 1.8 : 1.1} />
+      <rect x={x} y={y} width={w} height={h} rx={8} fill={on(b) ? 'rgb(var(--t-deep) / 0.16)' : sel === b ? 'rgb(var(--t-ink) / 0.08)' : 'rgb(var(--t-ink) / 0.03)'} stroke={on(b) ? ACC : sel === b ? INK : 'rgb(var(--t-ink) / 0.3)'} strokeWidth={on(b) || sel === b ? 1.8 : 1.1} />
       <text x={x + w / 2} y={y + (sub ? h / 2 - 2 : h / 2 + 5)} textAnchor="middle" fontSize="13" fontWeight={600} fill={INK}>{label}</text>
       {sub && <text x={x + w / 2} y={y + h / 2 + 14} textAnchor="middle" fontSize="10.5" fill={MUTE}>{sub}</text>}
     </g>
@@ -44,7 +44,7 @@ export function SystemLab() {
   const flowTo = (bus: 'abus' | 'dbus' | 'cbus', to: 'mem' | 'io' | 'cpu') => J.flow?.some((f) => f.bus === bus && f.to === to);
   const stub = (bus: 'abus' | 'dbus' | 'cbus', x: number, yTop: number, yBot: number, dir: 'down' | 'up' | 'both', target: 'mem' | 'io' | 'cpu') => {
     const lit = flowTo(bus, target) || (target === 'cpu' && J.flow?.some((f) => f.bus === bus));
-    const col = lit ? busCol[bus] : 'rgba(255,255,255,0.25)';
+    const col = lit ? busCol[bus] : 'rgb(var(--t-ink) / 0.25)';
     return (
       <g>
         <line x1={x} x2={x} y1={yTop} y2={yBot} stroke={col} strokeWidth={lit ? 2.6 : 1.4} />
@@ -69,7 +69,7 @@ export function SystemLab() {
           {box('regs', 368, 38, 62, 46, 'Regs')}
           {(['abus', 'dbus', 'cbus'] as const).map((b) => (
             <g key={b} onClick={() => setSel(b)} style={{ cursor: 'pointer' }}>
-              <rect x={30} y={busY[b] - 5} width={600} height={10} rx={4} fill={on(b) ? `${busCol[b]}55` : 'rgba(255,255,255,0.05)'} stroke={on(b) ? busCol[b] : 'rgba(255,255,255,0.18)'} />
+              <rect x={30} y={busY[b] - 5} width={600} height={10} rx={4} fill={on(b) ? fade(busCol[b], 1 / 3) : 'rgb(var(--t-ink) / 0.05)'} stroke={on(b) ? busCol[b] : 'rgb(var(--t-ink) / 0.18)'} />
               <text x={36} y={busY[b] - 9} fontSize="10.5" fill={on(b) ? busCol[b] : MUTE}>{BLOCK_INFO[b].t}</text>
             </g>
           ))}
@@ -84,11 +84,11 @@ export function SystemLab() {
           {stub('cbus', 520, busY.cbus + 5, 236, 'both', 'io')}
           {box('mem', 90, 236, 180, 56, 'Memory', 'RAM · ROM')}
           {box('io', 390, 236, 180, 56, 'Input / output', 'keyboard · display')}
-          {s.i >= 1 && <text x={588} y={270} fontSize="20" fontFamily={MONO} fill={s.i === JOURNEY.length - 1 ? ACC : 'rgba(255,255,255,0.3)'}>A</text>}
+          {s.i >= 1 && <text x={588} y={270} fontSize="20" fontFamily={MONO} fill={s.i === JOURNEY.length - 1 ? ACC : 'rgb(var(--t-ink) / 0.3)'}>A</text>}
         </svg>
       </div>
       <div className="mt-2 grid gap-3 md:grid-cols-[minmax(0,1fr)_minmax(0,1.2fr)]">
-        <div className="rounded-xl border border-white/[0.08] bg-bg/60 p-3">
+        <div className="rounded-xl border border-ink/[0.08] bg-bg/60 p-3">
           <div className="text-[14.5px] font-semibold text-ink">{info.t}</div>
           <div className="mt-1 text-[13px] leading-relaxed text-ink-dim">{info.d}</div>
           <div className="mt-1.5 text-[12px] text-cy">More in {info.where}</div>
@@ -129,23 +129,23 @@ export function MpuHero() {
     <svg viewBox="0 0 320 260" className="mx-auto block w-full max-w-[380px]" role="img" aria-label="A microprocessor running the fetch, decode, execute cycle">
       {pins.map((i) => (
         <g key={i}>
-          <rect x={58 + i * 30} y={8} width={6} height={22} rx={2} fill={stage === 0 ? CY : 'rgba(255,255,255,0.25)'} opacity={stage === 0 ? 0.5 + 0.5 * ((i + t) % 2) : 1} />
-          <rect x={58 + i * 30} y={230} width={6} height={22} rx={2} fill={stage === 2 && i % 2 ? ACC : 'rgba(255,255,255,0.25)'} />
-          <rect x={8} y={58 + i * 22} width={22} height={6} rx={2} fill="rgba(255,255,255,0.25)" />
-          <rect x={290} y={58 + i * 22} width={22} height={6} rx={2} fill="rgba(255,255,255,0.25)" />
+          <rect x={58 + i * 30} y={8} width={6} height={22} rx={2} fill={stage === 0 ? CY : 'rgb(var(--t-ink) / 0.25)'} opacity={stage === 0 ? 0.5 + 0.5 * ((i + t) % 2) : 1} />
+          <rect x={58 + i * 30} y={230} width={6} height={22} rx={2} fill={stage === 2 && i % 2 ? ACC : 'rgb(var(--t-ink) / 0.25)'} />
+          <rect x={8} y={58 + i * 22} width={22} height={6} rx={2} fill="rgb(var(--t-ink) / 0.25)" />
+          <rect x={290} y={58 + i * 22} width={22} height={6} rx={2} fill="rgb(var(--t-ink) / 0.25)" />
         </g>
       ))}
-      <rect x={30} y={30} width={260} height={200} rx={16} fill="#12161E" stroke="rgba(255,255,255,0.25)" strokeWidth={1.5} />
-      <circle cx={cx} cy={cy} r={r} fill="none" stroke="rgba(255,255,255,0.12)" strokeWidth={10} />
+      <rect x={30} y={30} width={260} height={200} rx={16} fill="rgb(var(--t-well))" stroke="rgb(var(--t-ink) / 0.25)" strokeWidth={1.5} />
+      <circle cx={cx} cy={cy} r={r} fill="none" stroke="rgb(var(--t-ink) / 0.12)" strokeWidth={10} />
       {STAGE.map((name, i) => {
         const a = ((-90 + i * 120) * Math.PI) / 180;
         const lx = cx + (r + 0) * Math.cos(a), ly = cy + (r + 0) * Math.sin(a);
-        return <circle key={name} cx={lx} cy={ly} r={7} fill={i === stage ? STAGE_COL[i] : 'rgba(255,255,255,0.18)'} />;
+        return <circle key={name} cx={lx} cy={ly} r={7} fill={i === stage ? STAGE_COL[i] : 'rgb(var(--t-ink) / 0.18)'} />;
       })}
       <circle cx={dot.x} cy={dot.y} r={11} fill="none" stroke={STAGE_COL[stage]} strokeWidth={2} style={{ transition: 'cx 0.5s, cy 0.5s' }} />
       <text x={cx} y={cy - 6} textAnchor="middle" fontSize="16" fontWeight={700} fill={STAGE_COL[stage]} letterSpacing="1.5">{STAGE[stage]}</text>
       <text x={cx} y={cy + 14} textAnchor="middle" fontSize="11.5" fill={MUTE} fontFamily={MONO}>{stage === 0 ? `PC = ${ins.pc.toString(16).toUpperCase().padStart(2, '0')}h` : stage === 1 ? ins.ir : ins.ex}</text>
-      <text x={160} y={218} textAnchor="middle" fontSize="10" fill="rgba(255,255,255,0.35)" fontFamily={MONO}>COE 381 · {ins.ir}</text>
+      <text x={160} y={218} textAnchor="middle" fontSize="10" fill="rgb(var(--t-mute))" fontFamily={MONO}>COE 381 · {ins.ir}</text>
       <text x={252} y={52} textAnchor="end" fontSize="9" fill={CO} opacity={0.7} fontFamily={MONO}>CLK</text>
     </svg>
   );

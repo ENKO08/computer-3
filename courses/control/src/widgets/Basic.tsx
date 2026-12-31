@@ -52,12 +52,12 @@ export function ModeExplorer() {
       drawSeries(ctx, f, { t, y: up, color: COLORS.input, width: 1.2, dash: [4, 4], alpha: 0.7 });
       drawSeries(ctx, f, { t, y: dn, color: COLORS.input, width: 1.2, dash: [4, 4], alpha: 0.7 });
     }
-    drawSeries(ctx, f, { t, y, color: COLORS.output, width: 2.4, glow: 12 });
+    drawSeries(ctx, f, { t, y, color: COLORS.line, width: 2.4, glow: 12 });
     legend(ctx, { ...f, T: 6 } as any, om > 0 ? [{ label: 'e^σt · cos ωt', color: COLORS.output }, { label: '± e^σt envelope', color: COLORS.input, dash: true }] : [{ label: 'e^σt', color: COLORS.output }]);
-    if (sg > 1e-9) labelBox(ctx, 'grows: σ > 0', W - 10, 16, { align: 'right', color: '#fff', bg: 'rgba(252,98,85,0.6)', w: W, h: H });
+    if (sg > 1e-9) labelBox(ctx, 'grows: σ > 0', W - 10, 16, { align: 'right', color: 'rgb(var(--t-panel))', bg: 'rgb(var(--t-co) / 0.92)', w: W, h: H });
   };
   return (
-    <figure className="my-6 rounded-xl border border-white/[0.08] bg-bg-panel p-2.5">
+    <figure className="my-6 rounded-xl border border-ink/[0.08] bg-bg-panel p-2.5">
       <div className="grid gap-2 md:grid-cols-2">
         <SPlane store={store} height={250} compact />
         <Canvas draw={draw} subscribe={(d) => store.subscribe(d)} className="rounded-lg" style={{ height: 250 }} />
@@ -189,7 +189,7 @@ export function FirstOrderFit() {
     if (show) {
       const fin = 0.72, tau = 1 / 7.7;
       ctx.setLineDash([3, 4]);
-      ctx.strokeStyle = 'rgba(88,196,221,0.6)';
+      ctx.strokeStyle = 'rgb(var(--t-deep) / 0.6)';
       ctx.beginPath();
       ctx.moveTo(f.L, f.Y(fin)); ctx.lineTo(f.R, f.Y(fin));
       ctx.moveTo(f.L, f.Y(0.63 * fin)); ctx.lineTo(f.X(tau), f.Y(0.63 * fin)); ctx.lineTo(f.X(tau), f.B);
@@ -201,14 +201,14 @@ export function FirstOrderFit() {
     meas.t.forEach((t, i) => {
       ctx.beginPath();
       ctx.arc(f.X(t), f.Y(meas.y[i]), 3, 0, Math.PI * 2);
-      ctx.fillStyle = 'rgba(230,237,243,0.85)';
+      ctx.fillStyle = 'rgb(var(--t-ink) / 0.85)';
       ctx.fill();
     });
-    drawSeries(ctx, f, { t: model.t, y: model.y, color: COLORS.output, width: 2.4, glow: 10 });
-    legend(ctx, { ...f, T: 6 } as any, [{ label: 'measured', color: '#E6EDF3' }, { label: 'your model K/(s+a)', color: COLORS.output }]);
+    drawSeries(ctx, f, { t: model.t, y: model.y, color: COLORS.line, width: 2.4, glow: 10 });
+    legend(ctx, { ...f, T: 6 } as any, [{ label: 'measured', color: 'rgb(var(--t-ink))' }, { label: 'your model K/(s+a)', color: COLORS.output }]);
   };
   return (
-    <figure className="my-6 rounded-xl border border-white/[0.08] bg-bg-panel p-3">
+    <figure className="my-6 rounded-xl border border-ink/[0.08] bg-bg-panel p-3">
       <Canvas draw={draw} canvasRef={cv} className="rounded-lg" style={{ height: 270 }} />
       <Redraw cv={cv} deps={[K, a, show]} />
       <div className="mt-3 grid gap-x-6 gap-y-1 sm:grid-cols-2">
@@ -340,7 +340,7 @@ export function SensitivityWidget() {
   const F1 = F(K, a), F3 = F(K, 3 * a);
   const S = -a / (K + a);
   return (
-    <div className="my-6 rounded-xl border border-white/[0.08] bg-bg-panel p-4">
+    <div className="my-6 rounded-xl border border-ink/[0.08] bg-bg-panel p-4">
       <div className="grid gap-x-6 gap-y-1 sm:grid-cols-2">
         <Slider value={K} min={1} max={500} log onChange={setK} label={<span className="font-serif italic text-[15px]">K</span>} display={fmt(K, 3)} accent="au" />
         <Slider value={a} min={1} max={500} log onChange={setA} label={<span className="font-serif italic text-[15px]">a</span>} display={fmt(a, 3)} accent="pu" />
@@ -370,7 +370,7 @@ export function InputsWidget() {
   };
   const tex = { step: 'r(t)=u(t)\\;\\leftrightarrow\\;R(s)=\\tfrac{1}{s}', ramp: 'r(t)=t\\,u(t)\\;\\leftrightarrow\\;R(s)=\\tfrac{1}{s^2}', parabola: 'r(t)=\\tfrac12 t^2u(t)\\;\\leftrightarrow\\;R(s)=\\tfrac{1}{s^3}' }[k];
   return (
-    <div className="my-6 rounded-xl border border-white/[0.08] bg-bg-panel p-3">
+    <div className="my-6 rounded-xl border border-ink/[0.08] bg-bg-panel p-3">
       <div className="mb-2 flex flex-wrap items-center gap-3">
         <Seg value={k} onChange={setK} options={[{ v: 'step', label: 'Step' }, { v: 'ramp', label: 'Ramp' }, { v: 'parabola', label: 'Parabola' }]} />
         <Tex>{tex}</Tex>

@@ -6,13 +6,13 @@ import type { Scales } from '../../../kit/components/Plot';
 import { approx } from '../engine/frac';
 
 export const ACC = 'rgb(var(--accent))';
-export const CY = '#58C4DD';
-export const CO = '#FC6255';
-export const MI = '#83C167';
-export const PU = '#B48EDB';
-export const AU = '#F0C674';
-export const DIM = 'rgba(255,255,255,0.32)';
-export const INK = '#E6EDF3';
+export const CY = 'rgb(var(--t-blue))';
+export const CO = 'rgb(var(--t-co))';
+export const MI = 'rgb(var(--t-mi))';
+export const PU = 'rgb(var(--t-violet))';
+export const AU = 'rgb(var(--t-au))';
+export const DIM = 'rgb(var(--t-ink) / 0.32)';
+export const INK = 'rgb(var(--t-ink))';
 
 /** A compact drop-down for choosing an example from the notes. */
 export function Picker<T extends string>({ value, options, onChange, label = 'Example' }: { value: T; options: { v: T; label: string }[]; onChange: (v: T) => void; label?: string }) {
@@ -22,7 +22,7 @@ export function Picker<T extends string>({ value, options, onChange, label = 'Ex
       <select
         value={value}
         onChange={(e) => onChange(e.target.value as T)}
-        className="max-w-[16rem] rounded-lg border border-white/[0.12] bg-bg px-2 py-1 text-[12.5px] text-ink outline-none focus:border-accent/60"
+        className="max-w-[16rem] rounded-lg border border-ink/[0.12] bg-bg px-2 py-1 text-[12.5px] text-ink outline-none focus:border-accent/60"
       >
         {options.map((o) => <option key={o.v} value={o.v}>{o.label}</option>)}
       </select>
@@ -57,7 +57,7 @@ export const stems = (pts: { n: number; v: number }[], color: string, opts: { r?
     {pts.map(({ n, v }) => (
       <g key={`${n}`}>
         <line x1={S.x(n)} x2={S.x(n)} y1={S.y(0)} y2={S.y(v)} stroke={color} strokeWidth={opts.width ?? 1.8} />
-        <circle cx={S.x(n)} cy={S.y(v)} r={opts.r ?? 3.6} fill={opts.hollow ? '#141820' : color} stroke={color} strokeWidth={1.6} />
+        <circle cx={S.x(n)} cy={S.y(v)} r={opts.r ?? 3.6} fill={opts.hollow ? 'rgb(var(--t-panel))' : color} stroke={color} strokeWidth={1.6} />
         {opts.labels && Math.abs(v) > 1e-9 && <text x={S.x(n)} y={S.y(v) + (v >= 0 ? -8 : 15)} textAnchor="middle" fontSize="10.5" fill={INK} fontFamily="JetBrains Mono, monospace">{fmt(v, 3)}</text>}
       </g>
     ))}

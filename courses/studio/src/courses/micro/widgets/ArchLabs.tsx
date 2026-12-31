@@ -45,7 +45,7 @@ export function BusLab({ arg }: { arg: string }) {
           <ol className="space-y-1">
             {prog.map((p, i) => (
               <li key={i}>
-                <button onClick={() => toggle(i)} className={`flex w-full items-center gap-2 rounded-lg border px-2 py-1 text-left transition-colors ${p.data ? 'border-au/40 bg-au/[0.07]' : 'border-white/[0.08] bg-white/[0.02] hover:border-white/20'}`}>
+                <button onClick={() => toggle(i)} className={`flex w-full items-center gap-2 rounded-lg border px-2 py-1 text-left transition-colors ${p.data ? 'border-au/40 bg-au/[0.07]' : 'border-ink/[0.08] bg-ink/[0.02] hover:border-ink/20'}`}>
                   <span className="w-4 font-mono text-[11px] text-ink-mute">{i + 1}</span>
                   <span className="flex-1 font-mono text-[12.5px] text-ink">{p.text}</span>
                   <span className={`rounded px-1 font-mono text-[10.5px] ${p.data ? 'text-au' : 'text-ink-mute'}`}>{p.data ? 'F + D' : 'F'}</span>
@@ -69,7 +69,7 @@ export function BusLab({ arg }: { arg: string }) {
                       const lit = k <= t;
                       return (
                         <td key={k}>
-                          <span className={`inline-flex h-8 w-9 items-center justify-center rounded-md border font-mono text-[12px] transition-all ${!sl ? 'border-white/[0.05] text-transparent' : lit ? (sl.kind === 'F' ? 'border-cy/60 bg-cy/15 text-cy' : 'border-au/60 bg-au/15 text-au') : 'border-white/10 text-ink-mute'} ${k === t && sl ? 'ring-1 ring-white/60' : ''}`}>
+                          <span className={`inline-flex h-8 w-9 items-center justify-center rounded-md border font-mono text-[12px] transition-all ${!sl ? 'border-ink/[0.05] text-transparent' : lit ? (sl.kind === 'F' ? 'border-cy/60 bg-cy/15 text-cy' : 'border-au/60 bg-au/15 text-au') : 'border-ink/10 text-ink-mute'} ${k === t && sl ? 'ring-1 ring-ink/60' : ''}`}>
                             {sl ? `${sl.kind}${sl.i + 1}` : '·'}
                           </span>
                         </td>
@@ -116,12 +116,12 @@ function IsaCompare({ onTab }: { onTab: (t: 'compare' | 'classify') => void }) {
     { k: 'bytes', label: 'Program size', unit: ' bytes' },
   ];
   const col = (title: string, sub: string, lines: typeof task.cisc, tone: string, who: string) => (
-    <div className="rounded-xl border border-white/[0.08] bg-bg/50 p-3">
+    <div className="rounded-xl border border-ink/[0.08] bg-bg/50 p-3">
       <div className="text-[13.5px] font-semibold" style={{ color: tone }}>{title}</div>
       <div className="mb-2 text-[11.5px] text-ink-mute">{sub}</div>
       <div className="space-y-1">
         {lines.map((l, i) => (
-          <button key={i} onClick={() => setOpen(open === `${who}${i}` ? null : `${who}${i}`)} className="block w-full rounded-lg border border-white/[0.07] bg-white/[0.02] px-2 py-1.5 text-left hover:border-white/20">
+          <button key={i} onClick={() => setOpen(open === `${who}${i}` ? null : `${who}${i}`)} className="block w-full rounded-lg border border-ink/[0.07] bg-ink/[0.02] px-2 py-1.5 text-left hover:border-ink/20">
             <div className="flex items-center gap-2">
               <span className="flex-1 font-mono text-[13px] text-ink">{l.text}</span>
               <span className="font-mono text-[11px] text-ink-mute">{l.cycles} cyc · {l.bytes} B</span>
@@ -153,7 +153,7 @@ function IsaCompare({ onTab }: { onTab: (t: 'compare' | 'classify') => void }) {
               {[{ v: c[m.k], col: AU, who: 'CISC' }, { v: r[m.k], col: CY, who: 'RISC' }].map((b) => (
                 <div key={b.who} className="flex items-center gap-2">
                   <span className="w-10 text-[11px] text-ink-mute">{b.who}</span>
-                  <div className="h-3 flex-1 rounded bg-white/[0.04]"><div className="h-3 rounded transition-all" style={{ width: `${(100 * b.v) / max}%`, background: b.col, opacity: 0.8 }} /></div>
+                  <div className="h-3 flex-1 rounded bg-ink/[0.04]"><div className="h-3 rounded transition-all" style={{ width: `${(100 * b.v) / max}%`, background: b.col, opacity: 0.8 }} /></div>
                   <span className="w-20 text-right font-mono text-[12px] text-ink">{b.v}{m.unit}</span>
                 </div>
               ))}
@@ -161,7 +161,7 @@ function IsaCompare({ onTab }: { onTab: (t: 'compare' | 'classify') => void }) {
           );
         })}
       </div>
-      <div className="mt-3 rounded-lg border border-white/[0.08] bg-bg/60 px-3 py-2 text-[13px] text-ink-dim">
+      <div className="mt-3 rounded-lg border border-ink/[0.08] bg-bg/60 px-3 py-2 text-[13px] text-ink-dim">
         <Tex>{`\\text{CPU time} = \\text{instructions} \\times \\text{cycles per instruction} \\times \\text{clock period}`}</Tex>
         <div className="mt-1">At 1 GHz (1 ns per cycle): CISC <span className="font-mono text-au">{c.cycles} ns</span>, RISC <span className="font-mono text-cy">{r.cycles} ns</span>. CISC wins on program size; RISC wins on cycles — and its uniform one-cycle instructions are easy to pipeline.</div>
       </div>
@@ -187,14 +187,14 @@ function Classify({ onTab }: { onTab: (t: 'compare' | 'classify') => void }) {
           const a = reveal ? x.cls : ans[i];
           const right = a !== undefined && a === x.cls;
           return (
-            <div key={i} className="flex flex-wrap items-center gap-2 rounded-lg border border-white/[0.07] bg-white/[0.02] px-2 py-1.5">
+            <div key={i} className="flex flex-wrap items-center gap-2 rounded-lg border border-ink/[0.07] bg-ink/[0.02] px-2 py-1.5">
               <span className="w-36 font-mono text-[13px] text-ink">{x.text}</span>
               <div className="flex flex-wrap gap-1">
                 {classes.map((cl) => {
                   const chosen = a === cl;
                   return (
                     <button key={cl} onClick={() => { setReveal(false); setAns({ ...ans, [i]: cl }); }}
-                      className={`rounded-md border px-2 py-0.5 text-[11.5px] transition-colors ${chosen ? (right ? 'border-accent/60 bg-accent/15 text-accent' : 'border-co/60 bg-co/10 text-co') : 'border-white/10 text-ink-mute hover:text-ink'}`}>
+                      className={`rounded-md border px-2 py-0.5 text-[11.5px] transition-colors ${chosen ? (right ? 'border-accent/60 bg-accent/15 text-accent' : 'border-co/60 bg-co/10 text-co') : 'border-ink/10 text-ink-mute hover:text-ink'}`}>
                       {CLASS_LABEL[cl]}
                     </button>
                   );
@@ -230,7 +230,7 @@ export function PerfLab() {
   const serialT = me.oneCore * (1 - par), parT = (me.oneCore * par) / cores;
   const scale = Math.max(base.oneCore, me.oneCore) * 1.02;
   const bar = (parts: { v: number; c: string; label: string }[]) => (
-    <div className="flex h-5 w-full overflow-hidden rounded bg-white/[0.04]">
+    <div className="flex h-5 w-full overflow-hidden rounded bg-ink/[0.04]">
       {parts.map((p, i) => <div key={i} title={`${p.label}: ${timeText(p.v)}`} style={{ width: `${(100 * p.v) / scale}%`, background: p.c, opacity: 0.85 }} className="h-5 transition-all" />)}
     </div>
   );
@@ -257,7 +257,7 @@ export function PerfLab() {
         </div>
         <div>
           <div className="mb-1 flex justify-between text-[12px] text-ink-dim"><span>Baseline: 3.0 GHz, 1 core, 1 MB cache</span><span className="font-mono text-ink">{timeText(base.oneCore)}</span></div>
-          {bar([{ v: base.oneCore, c: 'rgba(255,255,255,0.35)', label: 'baseline' }])}
+          {bar([{ v: base.oneCore, c: 'rgb(var(--t-ink) / 0.35)', label: 'baseline' }])}
         </div>
       </div>
       <div className="mt-3 grid grid-cols-2 gap-2 sm:grid-cols-4">

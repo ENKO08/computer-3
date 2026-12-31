@@ -6,11 +6,11 @@ import { SimPanel } from '../components/SimPanel';
 import { Icon } from '../components/ui';
 import { COURSE } from '../course';
 
-const ACCENT = ['', 'text-cy', 'text-au', 'text-co', 'text-mi', 'text-[#C9A6DA]'];
+const ACCENT = ['', 'text-cy', 'text-au', 'text-co', 'text-mi', 'text-pu'];
 
 /** All eighteen simulators, grouped like the course map. */
 export function SimsView() {
-  useEffect(() => { document.title = `Simulators · Linear Electronics · ${COURSE.site}`; }, []);
+  useEffect(() => { document.title = `Simulators | Microelectronics | ${COURSE.site}`; }, []);
   return (
     <div className="mx-auto max-w-[1240px] px-4 pb-24 pt-8 lg:px-6">
       <h1 className="font-serif text-[2.2rem] text-ink">Simulators</h1>
@@ -23,8 +23,8 @@ export function SimsView() {
           </div>
           <div className="mt-3 grid gap-3 sm:grid-cols-2 xl:grid-cols-3">
             {LESSONS.filter((l) => l.part === pt.n).map((l) => (
-              <a key={l.id} href={`#sim-${l.id}`} className="group flex gap-3 rounded-2xl border border-white/[0.08] bg-bg-panel p-4 transition-colors hover:border-ac/40">
-                <span className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-white/10 bg-bg ${ACCENT[pt.n]}`}>{Icon.sim}</span>
+              <a key={l.id} href={`#sim-${l.id}`} className="group flex gap-3 rounded-2xl border border-ink/[0.08] bg-bg-panel p-4 transition-colors hover:border-ac/40">
+                <span className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-ink/10 bg-bg dark:bg-bg-raise ${ACCENT[pt.n]}`}>{Icon.sim}</span>
                 <span className="min-w-0">
                   <span className="block text-[15px] font-semibold text-ink group-hover:text-ac">{l.simTitle}</span>
                   <span className="mt-1 block text-[13px] leading-snug text-ink-dim"><Inline text={l.simBlurb} /></span>
@@ -42,7 +42,7 @@ export function SimsView() {
 /** One simulator on a page of its own, with room for the plots. */
 export function SimPage({ id }: { id: string }) {
   const lesson = lessonById(id);
-  useEffect(() => { document.title = lesson ? `${lesson.simTitle} · Simulators · ${COURSE.site}` : COURSE.site; }, [lesson]);
+  useEffect(() => { document.title = lesson ? `${lesson.simTitle} | Simulators | ${COURSE.site}` : COURSE.site; }, [lesson]);
   if (!lesson) return <div className="mx-auto max-w-3xl px-5 py-20 text-ink-dim">Simulator not found. <a className="text-ac" href="#sims">All simulators</a></div>;
   const idx = LESSONS.findIndex((l) => l.id === id);
   const prev = LESSONS[idx - 1], next = LESSONS[idx + 1];
@@ -52,8 +52,8 @@ export function SimPage({ id }: { id: string }) {
         <a href="#sims" className="inline-flex items-center gap-1 text-ink-dim hover:text-ink">{Icon.back}All simulators</a>
         <span className="font-mono text-[11px] text-ink-mute">SIMULATOR {idx + 1} OF {LESSONS.length}</span>
         <span className="ml-auto flex gap-3">
-          {prev && <a href={`#sim-${prev.id}`} className="text-ink-dim hover:text-ink">← {prev.simTitle}</a>}
-          {next && <a href={`#sim-${next.id}`} className="text-ink-dim hover:text-ink">{next.simTitle} →</a>}
+          {prev && <a href={`#sim-${prev.id}`} className="text-ink-dim hover:text-ink">{prev.simTitle}</a>}
+          {next && <a href={`#sim-${next.id}`} className="text-ink-dim hover:text-ink">{next.simTitle}</a>}
         </span>
       </div>
       <div className="mb-5 flex flex-wrap items-end justify-between gap-3">

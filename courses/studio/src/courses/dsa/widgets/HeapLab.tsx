@@ -96,7 +96,7 @@ export function HeapLab({ arg = '' }: { arg?: string }) {
         <Btn tone={op === 'insert-build' ? 'primary' : 'ghost'} onClick={() => doBuild('insert-build')}>Build by inserting</Btn>
         <Btn tone={op === 'heapify' ? 'primary' : 'ghost'} onClick={() => doBuild('heapify')}>Build bottom-up</Btn>
         {Object.entries(HEAP_PRESETS).map(([k, p]) => (
-          <button key={k} onClick={() => { setSeq(p.keys.join(', ')); apply('insert-build', H.traceBuildByInsert(p.keys, kind), []); }} className="rounded-full border border-white/10 px-2.5 py-0.5 text-[11.5px] text-ink-dim hover:border-accent/50 hover:text-accent">{p.label}</button>
+          <button key={k} onClick={() => { setSeq(p.keys.join(', ')); apply('insert-build', H.traceBuildByInsert(p.keys, kind), []); }} className="rounded-full border border-ink/10 px-2.5 py-0.5 text-[11.5px] text-ink-dim hover:border-accent/50 hover:text-accent">{p.label}</button>
         ))}
       </div>
       <div className="mt-2 flex flex-wrap items-end gap-2">
@@ -110,10 +110,10 @@ export function HeapLab({ arg = '' }: { arg?: string }) {
 
       <div className="mt-4 grid gap-4 lg:grid-cols-[minmax(0,1.3fr)_minmax(0,1fr)]">
         <div className="min-w-0">
-          <div className="rounded-xl border border-white/[0.06] bg-bg/50 p-2">
+          <div className="rounded-xl border border-ink/[0.06] bg-bg/50 p-2">
             {nodes.length ? <TreeView nodes={nodes} colW={44} rowH={64} label={`${kind}-heap as a tree`} /> : <div className="py-14 text-center text-[13px] text-ink-mute">Empty heap</div>}
           </div>
-          <div className="mt-3 rounded-xl border border-white/[0.06] bg-bg/50 px-2 pt-3">
+          <div className="mt-3 rounded-xl border border-ink/[0.06] bg-bg/50 px-2 pt-3">
             <ArrayView values={st.a} tones={tones} cell={40} />
           </div>
           <div className="mt-3"><StepBar s={s} /></div>
@@ -129,15 +129,15 @@ export function HeapLab({ arg = '' }: { arg?: string }) {
             <Readout label="taken out" value={st.out ?? '–'} />
           </div>
           {focus !== undefined && focus < n && (
-            <div className="rounded-lg border border-white/[0.07] bg-bg/60 p-3 font-mono text-[12.5px] leading-relaxed text-ink-dim">
-              <div className="mb-1 font-sans text-[10.5px] uppercase tracking-[0.1em] text-ink-mute">Index arithmetic for i = {focus}</div>
+            <div className="rounded-lg border border-ink/[0.07] bg-bg/60 p-3 font-mono text-[12.5px] leading-relaxed text-ink-dim">
+              <div className="mb-1 font-sans text-[12.5px] text-ink-mute">Index arithmetic for i = {focus}</div>
               <div>parent = ⌊({focus}−1)/2⌋ = <span className="text-ink">{focus ? H.parent(focus) : '— (root)'}</span></div>
               <div>left = 2·{focus}+1 = <span className="text-ink">{2 * focus + 1}</span>{2 * focus + 1 >= size && ' (none)'}</div>
               <div>right = 2·{focus}+2 = <span className="text-ink">{2 * focus + 2}</span>{2 * focus + 2 >= size && ' (none)'}</div>
             </div>
           )}
-          <div className="rounded-lg border border-white/[0.07] bg-bg/60 p-3 text-[12.5px]">
-            <div className="mb-1.5 text-[10.5px] uppercase tracking-[0.1em] text-ink-mute">Before → after this operation</div>
+          <div className="rounded-lg border border-ink/[0.07] bg-bg/60 p-3 text-[12.5px]">
+            <div className="mb-1.5 text-[12.5px] text-ink-mute">Before → after this operation</div>
             <div className="font-mono text-ink-dim">before: <span className="text-ink">[{before.join(', ')}]</span></div>
             <div className="mt-1 font-mono text-ink-dim">after: <span className="text-mi">[{after.join(', ')}]</span></div>
           </div>

@@ -19,7 +19,7 @@ function Ctl({ d, v, set, uid }: { d: Control; v: Params[string]; set: (k: strin
           id={id}
           value={String(v)}
           onChange={(e) => { const x = e.target.value; set(d.k, Number.isNaN(+x) ? x : +x); }}
-          className="w-full rounded-lg border border-white/10 bg-bg px-2.5 py-2 text-[13px] text-ink outline-none focus:border-ac/60"
+          className="w-full rounded-lg border border-ink/10 bg-bg px-2.5 py-2 text-[13px] text-ink outline-none focus:border-ac/60"
         >
           {d.opt.map(([val, t]) => <option key={String(val)} value={String(val)}>{textOf(t)}</option>)}
         </select>
@@ -29,7 +29,7 @@ function Ctl({ d, v, set, uid }: { d: Control; v: Params[string]; set: (k: strin
   if (d.check) {
     return (
       <label htmlFor={id} className="flex min-h-[2.25rem] cursor-pointer items-center gap-2.5 text-[12.5px] leading-snug text-ink-dim">
-        <input id={id} type="checkbox" checked={!!v} onChange={(e) => set(d.k, e.target.checked)} className="h-4 w-4 shrink-0 accent-[#C297FF]" />
+        <input id={id} type="checkbox" checked={!!v} onChange={(e) => set(d.k, e.target.checked)} className="h-4 w-4 shrink-0 accent-[rgb(var(--t-deep))]" />
         <span dangerouslySetInnerHTML={{ __html: d.l }} />
       </label>
     );
@@ -80,16 +80,16 @@ export function SimPanel({ id, wide = false }: { id: string; wide?: boolean }) {
   const reset = () => { resetParams(id); bump(); draw(); };
   return (
     <div className={`grid items-start gap-4 ${wide ? 'lg:grid-cols-[300px_minmax(0,1fr)]' : 'md:grid-cols-[250px_minmax(0,1fr)]'}`} data-sim={id}>
-      <div className={`order-2 rounded-xl border border-white/[0.08] bg-bg-panel ${wide ? 'lg:order-1 lg:sticky lg:top-20' : 'md:order-1 md:sticky md:top-20'}`}>
-        <div className="flex items-center justify-between gap-2 border-b border-white/[0.06] px-3.5 py-2">
-          <div className="text-[11px] font-semibold uppercase tracking-[0.12em] text-ink-mute">Controls</div>
-          <button onClick={reset} className="rounded-md px-2 py-0.5 text-[12px] text-ink-dim hover:bg-white/5 hover:text-ink">Reset</button>
+      <div className={`order-2 rounded-xl border border-ink/[0.08] bg-bg-panel ${wide ? 'lg:order-1 lg:sticky lg:top-20' : 'md:order-1 md:sticky md:top-20'}`}>
+        <div className="flex items-center justify-between gap-2 border-b border-ink/[0.06] px-3.5 py-2">
+          <div className="text-[12.5px] font-semibold text-ink-mute">Controls</div>
+          <button onClick={reset} className="rounded-md px-2 py-0.5 text-[12px] text-ink-dim hover:bg-ink/5 hover:text-ink">Reset</button>
         </div>
         <div className="space-y-3 p-3.5">
           {sim.ctl.map((d) => <Ctl key={d.k} d={d} v={P[d.k]} set={set} uid={id} />)}
         </div>
       </div>
-      <div className={`order-1 min-w-0 rounded-xl border border-white/[0.08] bg-bg-panel p-3 ${wide ? 'lg:order-2' : 'md:order-2'}`}>
+      <div className={`order-1 min-w-0 rounded-xl border border-ink/[0.08] bg-bg-panel p-3 ${wide ? 'lg:order-2' : 'md:order-2'}`}>
         <div ref={box} className="simbox" />
       </div>
     </div>

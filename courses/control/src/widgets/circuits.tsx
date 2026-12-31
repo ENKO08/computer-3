@@ -8,8 +8,8 @@ import { SPlane } from '../components/SPlane';
 import { ResponsePlot } from '../components/ResponsePlot';
 import { fmt, fmtTeX } from '../math/format';
 
-const INK = 'rgba(230,237,243,0.82)';
-const GOLD = '#F0C674';
+const INK = 'rgb(var(--t-ink) / 0.82)';
+const GOLD = 'rgb(var(--t-au))';
 type Pt = [number, number];
 
 const line = (pts: Pt[], color = INK, w = 1.5, key?: string) => (
@@ -60,9 +60,9 @@ function VSrc({ x, y1, y2 }: { x: number; y1: number; y2: number }) {
   return (
     <g>
       {line([[x, y1], [x, m - 14]])}
-      <circle cx={x} cy={m} r={14} fill="#0E1117" stroke="#58C4DD" strokeWidth={1.6} />
-      <text x={x - 3.5} y={m - 3} fill="#58C4DD" fontSize={11} fontWeight={700}>+</text>
-      <text x={x - 3} y={m + 10} fill="#58C4DD" fontSize={12} fontWeight={700}>−</text>
+      <circle cx={x} cy={m} r={14} fill="rgb(var(--t-bg))" stroke="rgb(var(--t-deep))" strokeWidth={1.6} />
+      <text x={x - 3.5} y={m - 3} fill="rgb(var(--t-deep))" fontSize={11} fontWeight={700}>+</text>
+      <text x={x - 3} y={m + 10} fill="rgb(var(--t-deep))" fontSize={12} fontWeight={700}>−</text>
       {line([[x, m + 14], [x, y2]])}
     </g>
   );
@@ -72,9 +72,9 @@ function ISrc({ x, y1, y2 }: { x: number; y1: number; y2: number }) {
   return (
     <g>
       {line([[x, y1], [x, m - 14]])}
-      <circle cx={x} cy={m} r={14} fill="#0E1117" stroke="#58C4DD" strokeWidth={1.6} />
-      {line([[x, m + 8], [x, m - 7]], '#58C4DD', 1.6)}
-      <path d={`M${x - 4} ${m - 3}L${x} ${m - 9}L${x + 4} ${m - 3}`} fill="none" stroke="#58C4DD" strokeWidth={1.6} />
+      <circle cx={x} cy={m} r={14} fill="rgb(var(--t-bg))" stroke="rgb(var(--t-deep))" strokeWidth={1.6} />
+      {line([[x, m + 8], [x, m - 7]], 'rgb(var(--t-deep))', 1.6)}
+      <path d={`M${x - 4} ${m - 3}L${x} ${m - 9}L${x + 4} ${m - 3}`} fill="none" stroke="rgb(var(--t-deep))" strokeWidth={1.6} />
       {line([[x, m + 14], [x, y2]])}
     </g>
   );
@@ -98,7 +98,7 @@ function IArrow({ x1, x2, y, tex }: { x1: number; x2: number; y: number; tex: st
     </g>
   );
 }
-const lab = (x: number, y: number, tex: string, key: string, color = '#E6EDF3') => <TexLabel key={key} x={x} y={y} tex={tex} w={70} h={22} size={12.5} color={color} />;
+const lab = (x: number, y: number, tex: string, key: string, color = 'rgb(var(--t-ink))') => <TexLabel key={key} x={x} y={y} tex={tex} w={70} h={22} size={12.5} color={color} />;
 
 export type CircuitName = 'series' | 'rc' | 'rl' | 'parallel' | 'l-rc' | 'two-rc';
 export type SeriesOut = 'vc' | 'vr' | 'vl' | 'i';
@@ -152,17 +152,17 @@ export function Circuit({ name, out = 'vc', sdom = false }: { name: CircuitName;
     g.push(<VSrc key="v" x={40} y1={T} y2={Bt} />);
     g.push(line([[40, T], [80, T]], INK, 1.5, 'w1'), <ResH key="r1" x1={80} x2={140} y={T} />, lab(110, T - 18, 'R_1', 'r1l'));
     g.push(line([[140, T], [210, T]], INK, 1.5, 'w2'), <CapV key="c1" x={180} y1={T} y2={Bt} />, lab(sdom ? 150 : 158, 90, sdom ? '\\tfrac{1}{C_1s}' : 'C_1', 'c1l'));
-    g.push(<circle key="na" cx={180} cy={T} r={2.6} fill={INK} />, lab(180, T - 18, 'V_A', 'nal', 'rgba(230,237,243,0.6)'));
+    g.push(<circle key="na" cx={180} cy={T} r={2.6} fill={INK} />, lab(180, T - 18, 'V_A', 'nal', 'rgb(var(--t-ink) / 0.6)'));
     g.push(<ResH key="r2" x1={210} x2={270} y={T} />, lab(240, T - 18, 'R_2', 'r2l'), line([[270, T], [330, T]], INK, 1.5, 'w3'));
     g.push(<CapV key="c2" x={330} y1={T} y2={Bt} hl />, lab(sdom ? 300 : 308, 90, sdom ? '\\tfrac{1}{C_2s}' : 'C_2', 'c2l'), line([[330, Bt], [40, Bt]], INK, 1.5, 'w4'));
     g.push(<VMark key="o" x={350} yTop={T + 26} yBot={Bt - 14} tex={sdom ? 'V_2(s)' : 'v_2'} lx={372} />);
   }
   return (
-    <figure className="my-4 rounded-xl border border-white/[0.08] bg-bg px-2 py-1">
+    <figure className="my-4 rounded-xl border border-ink/[0.08] bg-bg px-2 py-1">
       <div className="mx-auto" style={{ maxWidth: (w + 16) * 1.3 }}>
         <svg viewBox={`0 0 ${w + 16} 160`} className="h-auto w-full" role="img" aria-label={`${name} circuit`}>
           <g transform="translate(16,0)">{g}</g>
-          {lab(18, 90, name === 'parallel' ? (sdom ? 'I(s)' : 'i(t)') : src, 'src', '#58C4DD')}
+          {lab(18, 90, name === 'parallel' ? (sdom ? 'I(s)' : 'i(t)') : src, 'src', 'rgb(var(--t-deep))')}
         </svg>
       </div>
     </figure>
@@ -211,7 +211,7 @@ export function RLCWorkbench() {
     i: 'The current rises and dies away to 0 — the capacitor blocks steady (DC) current.',
   };
   return (
-    <figure className="not-prose my-6 rounded-xl border border-white/[0.08] bg-bg-panel p-3">
+    <figure className="not-prose my-6 rounded-xl border border-ink/[0.08] bg-bg-panel p-3">
       <div className="flex flex-wrap items-center gap-2 text-[12.5px] text-ink-dim">
         <span>Output:</span>
         <Seg value={out} onChange={setOut} options={OUTS.map((o) => ({ v: o.v, label: <Tex>{o.label}</Tex> }))} size="sm" />
@@ -222,7 +222,7 @@ export function RLCWorkbench() {
         <Slider value={L} min={0.1} max={4} step={0.01} onChange={setL} label={<span className="font-serif italic text-[14px]">L</span>} display={`${fmt(L, 3)} H`} accent="cy" />
         <Slider value={C} min={0.02} max={1} step={0.005} onChange={setC} label={<span className="font-serif italic text-[14px]">C</span>} display={`${fmt(C, 3)} F`} accent="mi" />
       </div>
-      <div className="mt-2 space-y-0.5 overflow-x-auto rounded-lg border border-white/[0.06] bg-bg px-3 py-2 text-[14px]">
+      <div className="mt-2 space-y-0.5 overflow-x-auto rounded-lg border border-ink/[0.06] bg-bg px-3 py-2 text-[14px]">
         <div className="text-[12px] text-ink-mute">Total impedance <Tex>{'Z(s)=R+Ls+\\tfrac{1}{Cs}'}</Tex>. Voltage divider: output impedance over total.</div>
         {steps[out].map((x, i) => <div key={i} className="py-0.5"><Tex>{`\\displaystyle ${x}`}</Tex></div>)}
       </div>

@@ -37,7 +37,7 @@ function ErrPlot({ series }: { series: { rows: { k: number; maxErr: number }[]; 
     <Plot xr={[0, kmax]} yr={[lo, hi]} h={210} xl="iteration k" yl="largest error" yticks={yt} xstep={kmax > 12 ? 5 : 1}
       series={series.map((s) => ({ pts: pts(s.rows), color: s.color, width: 2.2, label: s.label }))}
       dots={series.flatMap((s) => pts(s.rows).map(([x, y]) => ({ x, y, color: s.color, r: 2.6 })))}
-      hlines={[{ v: 2, color: 'rgba(255,255,255,0.25)', dash: '4 4', label: '100 %' }]}
+      hlines={[{ v: 2, color: 'rgb(var(--t-ink) / 0.25)', dash: '4 4', label: '100 %' }]}
     />
   );
 }
@@ -72,7 +72,7 @@ export function JacobiLab({ arg }: { arg: string }) {
         <div className="min-w-0"><ErrPlot series={[{ rows: rows.slice(0, iters + 1), color: ACC, label: 'Jacobi' }]} /></div>
       </div>
       <div className="mt-3"><IterTable rows={rows} names={NAMES.slice(0, n)} upto={iters} highlight={iters} /></div>
-      <div className="mt-3 flex flex-wrap items-center gap-3 overflow-x-auto rounded-lg border border-white/[0.07] bg-bg/50 p-3">
+      <div className="mt-3 flex flex-wrap items-center gap-3 overflow-x-auto rounded-lg border border-ink/[0.07] bg-bg/50 p-3">
         <MatrixView label={<Inline text="$T_J = -D^{-1}(L+U)$ =" />} A={T} sig={4} dimZero={false} size="sm" />
         <VecView label={<Inline text="$c_J = D^{-1}b$ =" />} v={c} />
         <div className={`font-mono text-[13px] ${rho < 1 ? 'text-mi' : 'text-co'}`}>ρ(T<sub>J</sub>) = {fmt(rho, 4)} {rho < 1 ? '< 1: converges' : '> 1: diverges'}</div>
@@ -126,8 +126,8 @@ export function SeidelLab({ arg }: { arg: string }) {
         <div className="min-w-0">
           <ErrPlot series={[{ rows: J, color: CY, label: 'Jacobi' }, { rows: G, color: ACC, label: 'Gauss–Seidel' }]} />
           <div className="mt-2 grid grid-cols-2 gap-2">
-            <div className="rounded-lg border border-white/[0.07] bg-bg/60 px-2.5 py-1.5 text-[12px]"><span className="text-cy">Jacobi</span>: {kJ ? `${kJ} sweeps to ${tol} %` : 'does not converge'} · ρ = {fmt(rJ, 3)}</div>
-            <div className="rounded-lg border border-white/[0.07] bg-bg/60 px-2.5 py-1.5 text-[12px]"><span className="text-accent">Gauss–Seidel</span>: {kG ? `${kG} sweeps to ${tol} %` : 'does not converge'} · ρ = {fmt(rG, 3)}</div>
+            <div className="rounded-lg border border-ink/[0.07] bg-bg/60 px-2.5 py-1.5 text-[12px]"><span className="text-cy">Jacobi</span>: {kJ ? `${kJ} sweeps to ${tol} %` : 'does not converge'} · ρ = {fmt(rJ, 3)}</div>
+            <div className="rounded-lg border border-ink/[0.07] bg-bg/60 px-2.5 py-1.5 text-[12px]"><span className="text-accent">Gauss–Seidel</span>: {kG ? `${kG} sweeps to ${tol} %` : 'does not converge'} · ρ = {fmt(rG, 3)}</div>
           </div>
         </div>
       </div>
@@ -169,7 +169,7 @@ export function SORLab({ arg }: { arg: string }) {
         <div className="min-w-0">
           <Sub>Spectral radius of the SOR matrix against ω</Sub>
           <Plot xr={[0, 2]} yr={[0, Math.max(1.2, Math.min(3, Math.max(...rhos.map((p) => p[1]))))]} h={200} xl="ω" xstep={0.25}
-            series={[{ pts: rhos, color: ACC, width: 2.2 }]} hlines={[{ v: 1, color: 'rgba(252,98,85,0.6)', dash: '4 4', label: 'ρ = 1' }]}
+            series={[{ pts: rhos, color: ACC, width: 2.2 }]} hlines={[{ v: 1, color: 'rgb(var(--t-co) / 0.6)', dash: '4 4', label: 'ρ = 1' }]}
             vlines={[{ v: w, color: AU, label: `ω = ${fmt(w, 3)}` }]} />
         </div>
         <div className="min-w-0">

@@ -12,6 +12,9 @@ export interface Scales { x: (v: number) => number; y: (v: number) => number; ix
 
 const ACC = 'rgb(var(--accent))';
 
+/** A rule can be faint, but its label has to be readable: drop the alpha (faint ink becomes the dim text colour). */
+const labelColor = (c?: string) => (!c || c.startsWith('rgb(var(--t-ink) /') ? 'rgb(var(--t-dim))' : c.replace(/^rgb\((var\([\w-]+\)) \/.*$/, 'rgb($1)'));
+
 export function niceStep(range: number, target = 5) {
   const raw = range / target;
   const mag = Math.pow(10, Math.floor(Math.log10(raw)));
@@ -91,14 +94,14 @@ export function Plot(props: {
       <defs>
         <clipPath id={cid}><rect x={box.l} y={box.t - 2} width={W - box.l - box.r} height={H - box.t - box.b + 4} /></clipPath>
       </defs>
-      {grid && XT.map((t) => <line key={`gx${t.v}`} x1={sx(t.v)} x2={sx(t.v)} y1={box.t} y2={H - box.b} stroke="rgba(255,255,255,0.055)" />)}
-      {grid && YT.map((t) => <line key={`gy${t.v}`} x1={box.l} x2={W - box.r} y1={sy(t.v)} y2={sy(t.v)} stroke="rgba(255,255,255,0.055)" />)}
-      <line x1={box.l} x2={W - box.r} y1={y0} y2={y0} stroke="rgba(255,255,255,0.28)" />
-      <line x1={x0} x2={x0} y1={box.t} y2={H - box.b} stroke="rgba(255,255,255,0.18)" />
-      {XT.map((t) => <text key={`tx${t.v}`} x={sx(t.v)} y={H - box.b + 15} textAnchor="middle" fontSize="11" fill="#7D8590" fontFamily="JetBrains Mono, monospace">{t.label}</text>)}
-      {YT.map((t) => <text key={`ty${t.v}`} x={box.l - 7} y={sy(t.v) + 3.5} textAnchor="end" fontSize="11" fill="#7D8590" fontFamily="JetBrains Mono, monospace">{t.label}</text>)}
-      {props.xl && <text x={(box.l + W - box.r) / 2} y={H - 6} textAnchor="middle" fontSize="12" fill="#AAB4BF">{props.xl}</text>}
-      {props.yl && <text x={13} y={(box.t + H - box.b) / 2} textAnchor="middle" fontSize="12" fill="#AAB4BF" transform={`rotate(-90 13 ${(box.t + H - box.b) / 2})`}>{props.yl}</text>}
+      {grid && XT.map((t) => <line key={`gx${t.v}`} x1={sx(t.v)} x2={sx(t.v)} y1={box.t} y2={H - box.b} stroke="rgb(var(--t-ink) / 0.055)" />)}
+      {grid && YT.map((t) => <line key={`gy${t.v}`} x1={box.l} x2={W - box.r} y1={sy(t.v)} y2={sy(t.v)} stroke="rgb(var(--t-ink) / 0.055)" />)}
+      <line x1={box.l} x2={W - box.r} y1={y0} y2={y0} stroke="rgb(var(--t-ink) / 0.28)" />
+      <line x1={x0} x2={x0} y1={box.t} y2={H - box.b} stroke="rgb(var(--t-ink) / 0.18)" />
+      {XT.map((t) => <text key={`tx${t.v}`} x={sx(t.v)} y={H - box.b + 15} textAnchor="middle" fontSize="11" fill="rgb(var(--t-mute))" fontFamily="JetBrains Mono, monospace">{t.label}</text>)}
+      {YT.map((t) => <text key={`ty${t.v}`} x={box.l - 7} y={sy(t.v) + 3.5} textAnchor="end" fontSize="11" fill="rgb(var(--t-mute))" fontFamily="JetBrains Mono, monospace">{t.label}</text>)}
+      {props.xl && <text x={(box.l + W - box.r) / 2} y={H - 6} textAnchor="middle" fontSize="12" fill="rgb(var(--t-dim))">{props.xl}</text>}
+      {props.yl && <text x={13} y={(box.t + H - box.b) / 2} textAnchor="middle" fontSize="12" fill="rgb(var(--t-dim))" transform={`rotate(-90 13 ${(box.t + H - box.b) / 2})`}>{props.yl}</text>}
       <g clipPath={`url(#${cid})`}>
         {props.under?.(S)}
         {props.areas?.map((a, i) => {
@@ -113,7 +116,7 @@ export function Plot(props: {
           return (
             <g key={`b${i}`}>
               <rect x={sx(b.x - bw / 2)} y={Math.min(y1, yb)} width={Math.max(1, sx(b.x + bw / 2) - sx(b.x - bw / 2))} height={Math.abs(yb - y1)} rx={2} fill={b.color ?? ACC} opacity={b.opacity ?? 0.8} />
-              {b.label && <text x={sx(b.x)} y={y1 - 5} textAnchor="middle" fontSize="10.5" fill="#E6EDF3" fontFamily="JetBrains Mono, monospace">{b.label}</text>}
+              {b.label && <text x={sx(b.x)} y={y1 - 5} textAnchor="middle" fontSize="10.5" fill="rgb(var(--t-ink))" fontFamily="JetBrains Mono, monospace">{b.label}</text>}
             </g>
           );
         })}
@@ -127,19 +130,19 @@ export function Plot(props: {
                 const xn = j + 1 < pts.length ? pts[j + 1][0] : xr[1];
                 return <line key={j} x1={sx(x)} x2={sx(xn)} y1={sy(y)} y2={sy(y)} stroke={s.color ?? ACC} strokeWidth={s.width ?? 2.2} />;
               })}
-              {pts.map(([x, y], j) => j > 0 && <circle key={`o${j}`} cx={sx(x)} cy={sy(pts[j - 1][1])} r={3.2} fill="#141820" stroke={s.color ?? ACC} strokeWidth={1.5} />)}
+              {pts.map(([x, y], j) => j > 0 && <circle key={`o${j}`} cx={sx(x)} cy={sy(pts[j - 1][1])} r={3.2} fill="rgb(var(--t-panel))" stroke={s.color ?? ACC} strokeWidth={1.5} />)}
               {pts.map(([x, y], j) => j > 0 && <circle key={`f${j}`} cx={sx(x)} cy={sy(y)} r={3.2} fill={s.color ?? ACC} />)}
             </g>
           );
         })}
-        {props.vlines?.map((r, i) => <line key={`v${i}`} x1={sx(r.v)} x2={sx(r.v)} y1={box.t} y2={H - box.b} stroke={r.color ?? 'rgba(255,255,255,0.45)'} strokeDasharray={r.dash ?? '4 4'} />)}
-        {props.hlines?.map((r, i) => <line key={`h${i}`} x1={box.l} x2={W - box.r} y1={sy(r.v)} y2={sy(r.v)} stroke={r.color ?? 'rgba(255,255,255,0.45)'} strokeDasharray={r.dash ?? '4 4'} />)}
-        {props.dots?.map((p, i) => <circle key={`d${i}`} cx={sx(p.x)} cy={sy(p.y)} r={p.r ?? 4.5} fill={p.hollow ? '#141820' : p.color ?? ACC} stroke={p.color ?? ACC} strokeWidth={p.hollow ? 1.8 : 0} />)}
+        {props.vlines?.map((r, i) => <line key={`v${i}`} x1={sx(r.v)} x2={sx(r.v)} y1={box.t} y2={H - box.b} stroke={r.color ?? 'rgb(var(--t-ink) / 0.45)'} strokeDasharray={r.dash ?? '4 4'} />)}
+        {props.hlines?.map((r, i) => <line key={`h${i}`} x1={box.l} x2={W - box.r} y1={sy(r.v)} y2={sy(r.v)} stroke={r.color ?? 'rgb(var(--t-ink) / 0.45)'} strokeDasharray={r.dash ?? '4 4'} />)}
+        {props.dots?.map((p, i) => <circle key={`d${i}`} cx={sx(p.x)} cy={sy(p.y)} r={p.r ?? 4.5} fill={p.hollow ? 'rgb(var(--t-panel))' : p.color ?? ACC} stroke={p.color ?? ACC} strokeWidth={p.hollow ? 1.8 : 0} />)}
         {props.extra?.(S)}
       </g>
-      {props.vlines?.map((r, i) => r.label && <text key={`vl${i}`} x={sx(r.v) + 4} y={box.t + 11} fontSize="11" fill={r.color ?? '#AAB4BF'}>{r.label}</text>)}
-      {props.hlines?.map((r, i) => r.label && <text key={`hl${i}`} x={W - box.r - 4} y={sy(r.v) - 5} textAnchor="end" fontSize="11" fill={r.color ?? '#AAB4BF'}>{r.label}</text>)}
-      {props.dots?.map((p, i) => p.label && <text key={`dl${i}`} x={sx(p.x) + 7} y={sy(p.y) - 7} fontSize="11" fill={p.color ?? '#E6EDF3'} fontFamily="JetBrains Mono, monospace">{p.label}</text>)}
+      {props.vlines?.map((r, i) => r.label && <text key={`vl${i}`} x={sx(r.v) + 4} y={box.t + 11} fontSize="11" fill={labelColor(r.color)}>{r.label}</text>)}
+      {props.hlines?.map((r, i) => r.label && <text key={`hl${i}`} x={W - box.r - 4} y={sy(r.v) - 5} textAnchor="end" fontSize="11" fill={labelColor(r.color)}>{r.label}</text>)}
+      {props.dots?.map((p, i) => p.label && <text key={`dl${i}`} x={sx(p.x) + 7} y={sy(p.y) - 7} fontSize="11" fill={p.color ?? 'rgb(var(--t-ink))'} fontFamily="JetBrains Mono, monospace">{p.label}</text>)}
       {props.series?.map((s, i) => {
         if (!s.label || !s.pts.length) return null;
         const k = Math.min(s.pts.length - 1, Math.max(0, Math.round((s.labelAt ?? 0.85) * (s.pts.length - 1))));

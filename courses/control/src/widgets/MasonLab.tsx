@@ -87,14 +87,14 @@ export function MasonLab({ initial = 'fig333' }: { initial?: string }) {
   const hl = new Set<number>();
   const hlNodes = new Set<string>();
   const add = (p: PathInfo) => { p.branches.forEach((b) => hl.add(b)); p.nodes.forEach((n) => hlNodes.add(n)); };
-  let hlColor = '#F0C674';
+  let hlColor = 'rgb(var(--t-au))';
   if (sel?.kind === 'path' && m.paths[sel.i]) add(m.paths[sel.i]);
-  if (sel?.kind === 'loop' && m.loops[sel.i]) { add(m.loops[sel.i]); hlColor = '#C9A6DA'; }
-  if (sel?.kind === 'pair') { sel.set.forEach((i) => add(m.loops[i])); hlColor = '#83C167'; }
+  if (sel?.kind === 'loop' && m.loops[sel.i]) { add(m.loops[sel.i]); hlColor = 'rgb(var(--t-pu))'; }
+  if (sel?.kind === 'pair') { sel.set.forEach((i) => add(m.loops[i])); hlColor = 'rgb(var(--t-mi))'; }
   const pairs = m.combos.slice(2).flat();
 
   return (
-    <div className="my-6 rounded-xl border border-white/[0.08] bg-bg-panel p-3">
+    <div className="my-6 rounded-xl border border-ink/[0.08] bg-bg-panel p-3">
       <div className="mb-2 flex flex-wrap items-center gap-2">
         <Seg value={gid} onChange={(v) => { setGid(v); setSel({ kind: 'path', i: 0 }); }} options={Object.entries(GRAPHS).map(([k, g]) => ({ v: k, label: g.label }))} />
       </div>
@@ -107,41 +107,41 @@ export function MasonLab({ initial = 'fig333' }: { initial?: string }) {
           const on = hlNodes.has(n);
           return (
             <g key={n}>
-              <circle cx={x} cy={y} r={5} fill={on ? hlColor : '#0E1117'} stroke={on ? hlColor : 'rgba(230,237,243,0.8)'} strokeWidth={1.5} />
-              <TexLabel x={x} y={y + 18} tex={G.nodeTex[n]} w={30} h={16} size={12} color={on ? hlColor : 'rgba(230,237,243,0.75)'} />
+              <circle cx={x} cy={y} r={5} fill={on ? hlColor : 'rgb(var(--t-bg))'} stroke={on ? hlColor : 'rgb(var(--t-ink) / 0.8)'} strokeWidth={1.5} />
+              <TexLabel x={x} y={y + 18} tex={G.nodeTex[n]} w={30} h={16} size={12} color={on ? hlColor : 'rgb(var(--t-ink) / 0.75)'} />
             </g>
           );
         })}
       </svg>
       <div className="mt-2 grid gap-3 md:grid-cols-3">
         <div>
-          <div className="mb-1 text-[11px] font-semibold uppercase tracking-[0.12em] text-ink-mute">Forward paths</div>
+          <div className="mb-1 text-[12.5px] font-semibold text-ink-mute">Forward paths</div>
           {m.paths.map((p, i) => (
-            <button key={i} onClick={() => setSel({ kind: 'path', i })} className={`mb-1 flex w-full items-center justify-between rounded-md border px-2 py-1 text-left text-[13px] ${sel?.kind === 'path' && sel.i === i ? 'border-au/50 bg-au/10' : 'border-white/[0.06] hover:bg-white/5'}`}>
+            <button key={i} onClick={() => setSel({ kind: 'path', i })} className={`mb-1 flex w-full items-center justify-between rounded-md border px-2 py-1 text-left text-[13px] ${sel?.kind === 'path' && sel.i === i ? 'border-au/50 bg-au/10' : 'border-ink/[0.06] hover:bg-ink/5'}`}>
               <span><Tex>{`P_${i + 1}=${monoToTeX(p.gain)}`}</Tex></span>
               <span className="text-ink-mute"><Tex>{`\\Delta_${i + 1}=${symTeX(m.pathDeltas[i])}`}</Tex></span>
             </button>
           ))}
         </div>
         <div>
-          <div className="mb-1 text-[11px] font-semibold uppercase tracking-[0.12em] text-ink-mute">Loops</div>
+          <div className="mb-1 text-[12.5px] font-semibold text-ink-mute">Loops</div>
           {m.loops.map((l, i) => (
-            <button key={i} onClick={() => setSel({ kind: 'loop', i })} className={`mb-1 flex w-full items-center rounded-md border px-2 py-1 text-left text-[13px] ${sel?.kind === 'loop' && sel.i === i ? 'border-pu/60 bg-pu/15' : 'border-white/[0.06] hover:bg-white/5'}`}>
+            <button key={i} onClick={() => setSel({ kind: 'loop', i })} className={`mb-1 flex w-full items-center rounded-md border px-2 py-1 text-left text-[13px] ${sel?.kind === 'loop' && sel.i === i ? 'border-pu/60 bg-pu/15' : 'border-ink/[0.06] hover:bg-ink/5'}`}>
               <Tex>{`L_${i + 1}=${monoToTeX(l.gain)}`}</Tex>
             </button>
           ))}
         </div>
         <div>
-          <div className="mb-1 text-[11px] font-semibold uppercase tracking-[0.12em] text-ink-mute">Non-touching groups</div>
+          <div className="mb-1 text-[12.5px] font-semibold text-ink-mute">Non-touching groups</div>
           {pairs.length === 0 && <p className="text-[12.5px] text-ink-mute">None — every loop shares a node with every other loop.</p>}
           {pairs.map((set, k) => (
-            <button key={k} onClick={() => setSel({ kind: 'pair', set })} className={`mb-1 flex w-full items-center rounded-md border px-2 py-1 text-left text-[13px] ${sel?.kind === 'pair' && sel.set.join() === set.join() ? 'border-mi/50 bg-mi/10' : 'border-white/[0.06] hover:bg-white/5'}`}>
+            <button key={k} onClick={() => setSel({ kind: 'pair', set })} className={`mb-1 flex w-full items-center rounded-md border px-2 py-1 text-left text-[13px] ${sel?.kind === 'pair' && sel.set.join() === set.join() ? 'border-mi/50 bg-mi/10' : 'border-ink/[0.06] hover:bg-ink/5'}`}>
               <Tex>{set.map((i) => `L_${i + 1}`).join('')}</Tex>
             </button>
           ))}
         </div>
       </div>
-      <div className="mt-2 overflow-x-auto rounded-lg border border-white/[0.06] bg-bg px-3 py-1 text-[14px]">
+      <div className="mt-2 overflow-x-auto rounded-lg border border-ink/[0.06] bg-bg px-3 py-1 text-[14px]">
         <Tex display>{`\\Delta=1-\\sum L_i+\\sum L_iL_j-\\cdots=${symTeX(m.Delta)}`}</Tex>
         <Tex display>{`${G.outTex}=\\frac{\\sum_k P_k\\Delta_k}{\\Delta}=\\frac{${symTeX(m.numerator)}}{\\Delta}`}</Tex>
       </div>
@@ -154,7 +154,7 @@ function BranchPath({ g, i, on, color }: { g: GraphDef; i: number; on: boolean; 
   const b = g.sfg.branches[i];
   const [x1, y1] = g.pos[b.from];
   const [x2, y2] = g.pos[b.to];
-  const stroke = on ? color : 'rgba(230,237,243,0.55)';
+  const stroke = on ? color : 'rgb(var(--t-ink) / 0.55)';
   const width = on ? 2.2 : 1.3;
   if (b.from === b.to) {
     const d = `M${x1 - 4} ${y1 - 5} C ${x1 - 26} ${y1 - 52}, ${x1 + 26} ${y1 - 52}, ${x1 + 4} ${y1 - 5}`;
@@ -162,7 +162,7 @@ function BranchPath({ g, i, on, color }: { g: GraphDef; i: number; on: boolean; 
       <g>
         <path d={d} fill="none" stroke={stroke} strokeWidth={width} className={on ? 'flow' : ''} filter={on ? 'url(#glow)' : undefined} />
         <polygon points={`${x1 - 4},${y1 - 41} ${x1 + 4},${y1 - 37} ${x1 - 4},${y1 - 33}`} fill={stroke} transform={`translate(0 0)`} />
-        <TexLabel x={x1} y={y1 - 54} tex={b.gain} w={44} h={16} size={11.5} color={on ? color : 'rgba(230,237,243,0.85)'} />
+        <TexLabel x={x1} y={y1 - 54} tex={b.gain} w={44} h={16} size={11.5} color={on ? color : 'rgb(var(--t-ink) / 0.85)'} />
       </g>
     );
   }
@@ -178,7 +178,7 @@ function BranchPath({ g, i, on, color }: { g: GraphDef; i: number; on: boolean; 
     <g>
       <path d={d} fill="none" stroke={stroke} strokeWidth={width} className={on ? 'flow' : ''} filter={on ? 'url(#glow)' : undefined} />
       <polygon points="-5,-4 5,0 -5,4" fill={stroke} transform={`translate(${px} ${py}) rotate(${ang})`} />
-      <TexLabel x={px} y={ly} tex={b.gain} w={50} h={16} size={11.5} color={on ? color : 'rgba(230,237,243,0.85)'} />
+      <TexLabel x={px} y={ly} tex={b.gain} w={50} h={16} size={11.5} color={on ? color : 'rgb(var(--t-ink) / 0.85)'} />
     </g>
   );
 }

@@ -5,7 +5,7 @@ import { Panel, Seg, Readout } from '../../../kit/components/ui';
 import { useSteps, StepBar, Narration } from '../../../kit/components/Stepper';
 import { triState, resolveWire, BUFFER_LABEL, isEnabled, type BufferType, type Level } from '../engine/signals';
 import { assemble, boot, tick, nameByte, opDef, type CpuState } from '../engine/cpu';
-import { Picker, Note, Row, Sub, hex, bin, ACC, CY, AU, CO, INK, MUTE, MONO } from './common';
+import { fade, Picker, Note, Row, Sub, hex, bin, ACC, CY, AU, CO, INK, MUTE, MONO } from './common';
 
 // ================================================================================================ the datapath
 type Part = 'CR' | 'MAR' | 'MDR' | 'IR' | 'CL' | 'B' | 'C' | 'D' | 'E' | 'PC' | 'DP' | 'SP' | 'A' | 'TMP' | 'ALU' | 'PSW';
@@ -44,12 +44,12 @@ export function DatapathLab() {
   const hot = (p: Part) => T.parts.includes(p);
   const box = (p: Part, x: number, y: number, w: number, h: number, label = INFO[p].name) => (
     <g key={p} onClick={() => setSel(p)} style={{ cursor: 'pointer' }}>
-      <rect x={x} y={y} width={w} height={h} rx={5} fill={hot(p) ? 'rgba(63,185,80,0.22)' : sel === p ? 'rgba(255,255,255,0.10)' : 'rgba(255,255,255,0.035)'} stroke={hot(p) ? ACC : sel === p ? INK : 'rgba(255,255,255,0.35)'} strokeWidth={hot(p) || sel === p ? 1.8 : 1.1} />
+      <rect x={x} y={y} width={w} height={h} rx={5} fill={hot(p) ? 'rgb(var(--t-deep) / 0.22)' : sel === p ? 'rgb(var(--t-ink) / 0.10)' : 'rgb(var(--t-ink) / 0.035)'} stroke={hot(p) ? ACC : sel === p ? INK : 'rgb(var(--t-ink) / 0.35)'} strokeWidth={hot(p) || sel === p ? 1.8 : 1.1} />
       <text x={x + w / 2} y={y + h / 2 + 4.5} textAnchor="middle" fontSize={label.length > 6 ? 11.5 : 13} fill={INK} fontFamily={label.length > 4 ? 'Inter, sans-serif' : MONO} fontWeight={600}>{label}</text>
     </g>
   );
   const internalHot = T.parts.length > 1 || tr === 'ex';
-  const busCol = (k: 'address' | 'data' | 'control') => ((tr === 'f3' && (k === 'address' || k === 'data' || k === 'control')) ? ACC : 'rgba(255,255,255,0.28)');
+  const busCol = (k: 'address' | 'data' | 'control') => ((tr === 'f3' && (k === 'address' || k === 'data' || k === 'control')) ? ACC : 'rgb(var(--t-ink) / 0.28)');
   const info = INFO[sel];
   return (
     <Panel
@@ -62,23 +62,23 @@ export function DatapathLab() {
         <svg viewBox="0 0 660 360" className="mx-auto block w-full min-w-[520px] max-w-[720px]">
           {([['control', 26, 'Control bus'], ['address', 58, 'Address bus'], ['data', 90, 'Data bus']] as const).map(([k, x, lab]) => (
             <g key={k}>
-              <rect x={x - 7} y={24} width={14} height={310} rx={3} fill={busCol(k) === ACC ? 'rgba(63,185,80,0.25)' : 'rgba(255,255,255,0.05)'} stroke={busCol(k)} />
+              <rect x={x - 7} y={24} width={14} height={310} rx={3} fill={busCol(k) === ACC ? 'rgb(var(--t-deep) / 0.25)' : 'rgb(var(--t-ink) / 0.05)'} stroke={busCol(k)} />
               <text x={x + 4} y={300} transform={`rotate(-90 ${x + 4} 300)`} fontSize="10.5" fill={MUTE}>{lab}</text>
             </g>
           ))}
           <line x1={33} x2={130} y1={44} y2={44} stroke={busCol('control')} strokeWidth={1.4} />
           <line x1={65} x2={130} y1={124} y2={124} stroke={busCol('address')} strokeWidth={1.4} />
           <line x1={97} x2={130} y1={184} y2={184} stroke={busCol('data')} strokeWidth={1.4} />
-          <rect x={118} y={226} width={500} height={9} rx={3} fill={internalHot ? 'rgba(63,185,80,0.35)' : 'rgba(255,255,255,0.10)'} stroke={internalHot ? ACC : 'rgba(255,255,255,0.3)'} />
+          <rect x={118} y={226} width={500} height={9} rx={3} fill={internalHot ? 'rgb(var(--t-deep) / 0.35)' : 'rgb(var(--t-ink) / 0.10)'} stroke={internalHot ? ACC : 'rgb(var(--t-ink) / 0.3)'} />
           <text x={330} y={222} textAnchor="middle" fontSize="11" fill={MUTE}>internal bus</text>
-          {[[160, 138], [160, 198], [245, 98]].map(([x, y], i) => <line key={i} x1={x} x2={x} y1={y} y2={226} stroke="rgba(255,255,255,0.3)" />)}
-          <line x1={300} x2={300} y1={235} y2={262} stroke="rgba(255,255,255,0.3)" />
-          <line x1={455} x2={455} y1={235} y2={262} stroke="rgba(255,255,255,0.3)" />
-          <line x1={530} x2={530} y1={235} y2={262} stroke="rgba(255,255,255,0.3)" />
-          <path d="M600 316 L600 235" stroke={tr === 'ex' ? ACC : 'rgba(255,255,255,0.3)'} strokeWidth={1.4} />
-          <line x1={455} x2={470} y1={286} y2={300} stroke="rgba(255,255,255,0.3)" />
-          <line x1={530} x2={515} y1={286} y2={300} stroke="rgba(255,255,255,0.3)" />
-          <line x1={330} x2={300} y1={50} y2={70} stroke="rgba(255,255,255,0.2)" strokeDasharray="3 3" />
+          {[[160, 138], [160, 198], [245, 98]].map(([x, y], i) => <line key={i} x1={x} x2={x} y1={y} y2={226} stroke="rgb(var(--t-ink) / 0.3)" />)}
+          <line x1={300} x2={300} y1={235} y2={262} stroke="rgb(var(--t-ink) / 0.3)" />
+          <line x1={455} x2={455} y1={235} y2={262} stroke="rgb(var(--t-ink) / 0.3)" />
+          <line x1={530} x2={530} y1={235} y2={262} stroke="rgb(var(--t-ink) / 0.3)" />
+          <path d="M600 316 L600 235" stroke={tr === 'ex' ? ACC : 'rgb(var(--t-ink) / 0.3)'} strokeWidth={1.4} />
+          <line x1={455} x2={470} y1={286} y2={300} stroke="rgb(var(--t-ink) / 0.3)" />
+          <line x1={530} x2={515} y1={286} y2={300} stroke="rgb(var(--t-ink) / 0.3)" />
+          <line x1={330} x2={300} y1={50} y2={70} stroke="rgb(var(--t-ink) / 0.2)" strokeDasharray="3 3" />
           <text x={196} y={60} fontSize="10" fill={CO} opacity={0.8}>control lines</text>
           {box('CR', 130, 30, 60, 28)}
           {box('MAR', 130, 110, 60, 28)}
@@ -91,16 +91,16 @@ export function DatapathLab() {
           {box('A', 430, 262, 50, 24)}
           {box('TMP', 500, 262, 60, 24, 'TmpR')}
           <g onClick={() => setSel('ALU')} style={{ cursor: 'pointer' }}>
-            <path d="M440 300 L590 300 L565 336 L465 336 Z" fill={hot('ALU') ? 'rgba(63,185,80,0.22)' : sel === 'ALU' ? 'rgba(255,255,255,0.10)' : 'rgba(255,255,255,0.035)'} stroke={hot('ALU') ? ACC : sel === 'ALU' ? INK : 'rgba(255,255,255,0.35)'} strokeWidth={hot('ALU') || sel === 'ALU' ? 1.8 : 1.1} />
+            <path d="M440 300 L590 300 L565 336 L465 336 Z" fill={hot('ALU') ? 'rgb(var(--t-deep) / 0.22)' : sel === 'ALU' ? 'rgb(var(--t-ink) / 0.10)' : 'rgb(var(--t-ink) / 0.035)'} stroke={hot('ALU') ? ACC : sel === 'ALU' ? INK : 'rgb(var(--t-ink) / 0.35)'} strokeWidth={hot('ALU') || sel === 'ALU' ? 1.8 : 1.1} />
             <text x={515} y={323} textAnchor="middle" fontSize="13" fill={INK} fontWeight={600} fontFamily={MONO}>ALU</text>
           </g>
-          <line x1={565} x2={600} y1={318} y2={318} stroke={tr === 'ex' ? ACC : 'rgba(255,255,255,0.3)'} />
+          <line x1={565} x2={600} y1={318} y2={318} stroke={tr === 'ex' ? ACC : 'rgb(var(--t-ink) / 0.3)'} />
           {box('PSW', 380, 306, 46, 24)}
-          <line x1={426} x2={452} y1={318} y2={318} stroke="rgba(255,255,255,0.3)" />
+          <line x1={426} x2={452} y1={318} y2={318} stroke="rgb(var(--t-ink) / 0.3)" />
         </svg>
       </div>
       <div className="mt-2 grid gap-3 md:grid-cols-[minmax(0,1fr)_minmax(0,1fr)]">
-        <div className="rounded-xl border border-white/[0.08] bg-bg/60 p-3">
+        <div className="rounded-xl border border-ink/[0.08] bg-bg/60 p-3">
           <div className="text-[15px] font-semibold text-ink">{info.name} <span className="text-[13px] font-normal text-ink-mute">· {info.full}</span></div>
           <div className="mt-1 text-[13.5px] leading-relaxed text-ink-dim">{info.role}</div>
           <div className="mt-1.5 text-[12.5px] text-cy">{info.bus}</div>
@@ -124,7 +124,7 @@ export function TriStateLab({ arg }: { arg: string }) {
   const out = triState(type, inp, en);
   const low = type.startsWith('low');
   const inv = type.endsWith('inv');
-  const wire = (l: Level) => (l === 'Z' ? 'rgba(255,255,255,0.3)' : l === 1 ? ACC : l === 'X' ? CO : '#8B949E');
+  const wire = (l: Level) => (l === 'Z' ? 'rgb(var(--t-ink) / 0.3)' : l === 1 ? ACC : l === 'X' ? CO : 'rgb(var(--t-mute))');
   const busBits = useMemo(() => Array.from({ length: 8 }, (_, k) => {
     const bit = 7 - k;
     return resolveWire(SOURCES.map((src, i) => (ens[i] === 0 ? (((src.value >> bit) & 1) as 0 | 1) : 'Z')));
@@ -148,12 +148,12 @@ export function TriStateLab({ arg }: { arg: string }) {
             <svg viewBox="0 0 300 150" className="block w-full max-w-[380px]">
               <line x1={20} x2={90} y1={80} y2={80} stroke={wire(inp)} strokeWidth={3} />
               <text x={20} y={70} fontSize="12" fill={MUTE}>IN = {inp}</text>
-              <path d="M90 45 L90 115 L165 80 Z" fill="rgba(255,255,255,0.04)" stroke={INK} strokeWidth={1.6} />
-              {inv && <circle cx={170} cy={80} r={5} fill="#141820" stroke={INK} strokeWidth={1.6} />}
+              <path d="M90 45 L90 115 L165 80 Z" fill="rgb(var(--t-ink) / 0.04)" stroke={INK} strokeWidth={1.6} />
+              {inv && <circle cx={170} cy={80} r={5} fill="rgb(var(--t-panel))" stroke={INK} strokeWidth={1.6} />}
               <line x1={inv ? 175 : 165} x2={280} y1={80} y2={80} stroke={wire(out)} strokeWidth={3} strokeDasharray={out === 'Z' ? '6 5' : undefined} />
               <text x={215} y={70} fontSize="12" fill={out === 'Z' ? MUTE : INK} fontWeight={600}>OUT = {out === 'Z' ? 'Hi-Z' : out}</text>
               <line x1={127} x2={127} y1={14} y2={low ? 51 : 63} stroke={wire(en)} strokeWidth={2.4} />
-              {low && <circle cx={127} cy={57} r={5} fill="#141820" stroke={INK} strokeWidth={1.6} />}
+              {low && <circle cx={127} cy={57} r={5} fill="rgb(var(--t-panel))" stroke={INK} strokeWidth={1.6} />}
               <text x={136} y={24} fontSize="12" fill={MUTE}>{low ? 'EN̄' : 'EN'} = {en}</text>
               <text x={20} y={140} fontSize="11.5" fill={isEnabled(type, en) ? ACC : MUTE}>{isEnabled(type, en) ? `enabled: the input ${inv ? 'is inverted and ' : ''}passes through` : 'disabled: output disconnected (high impedance)'}</text>
             </svg>
@@ -170,7 +170,7 @@ export function TriStateLab({ arg }: { arg: string }) {
                 {([0, 1] as const).flatMap((e) => ([0, 1] as const).map((i) => {
                   const o = triState(type, i, e);
                   const on = e === en && i === inp;
-                  return <tr key={`${e}${i}`} className={`border-t border-white/[0.06] ${on ? 'bg-accent/10' : ''}`}><td className="py-1">{e}</td><td>{i}</td><td className={o === 'Z' ? 'text-ink-mute' : 'text-ink'}>{o === 'Z' ? 'Z' : o}</td></tr>;
+                  return <tr key={`${e}${i}`} className={`border-t border-ink/[0.06] ${on ? 'bg-accent/10' : ''}`}><td className="py-1">{e}</td><td>{i}</td><td className={o === 'Z' ? 'text-ink-mute' : 'text-ink'}>{o === 'Z' ? 'Z' : o}</td></tr>;
                 }))}
               </tbody>
             </table>
@@ -180,7 +180,7 @@ export function TriStateLab({ arg }: { arg: string }) {
         <div>
           <div className="grid gap-2 sm:grid-cols-3">
             {SOURCES.map((src, i) => (
-              <div key={src.name} className={`rounded-xl border p-2.5 ${ens[i] === 0 ? 'border-accent/45 bg-accent/[0.06]' : 'border-white/[0.08] bg-bg/50'}`}>
+              <div key={src.name} className={`rounded-xl border p-2.5 ${ens[i] === 0 ? 'border-accent/45 bg-accent/[0.06]' : 'border-ink/[0.08] bg-bg/50'}`}>
                 <div className="flex items-center justify-between"><span className="font-mono text-[14px] font-semibold text-ink">Register {src.name}</span><span className="font-mono text-[12px] text-ink-mute">{hex(src.value)}h</span></div>
                 <div className="mt-1 font-mono text-[13px] tracking-[0.18em] text-ink-dim">{bin(src.value, 8)}</div>
                 <div className="mt-2 flex items-center gap-2 text-[12px] text-ink-dim">EN̄
@@ -193,7 +193,7 @@ export function TriStateLab({ arg }: { arg: string }) {
             <Sub>The 8 bus wires</Sub>
             <div className="inline-flex gap-1.5">
               {busBits.map((b, k) => (
-                <span key={k} className={`inline-flex h-10 w-9 items-center justify-center rounded-md border font-mono text-[16px] ${b === 'X' ? 'border-co/60 bg-co/15 text-co' : b === 'Z' ? 'border-white/10 text-ink-mute' : 'border-accent/50 bg-accent/10 text-accent'}`}>{b}</span>
+                <span key={k} className={`inline-flex h-10 w-9 items-center justify-center rounded-md border font-mono text-[16px] ${b === 'X' ? 'border-co/60 bg-co/15 text-co' : b === 'Z' ? 'border-ink/10 text-ink-mute' : 'border-accent/50 bg-accent/10 text-accent'}`}>{b}</span>
               ))}
             </div>
             <div className="mt-1 font-mono text-[10.5px] text-ink-mute">D7 … D0</div>
@@ -264,7 +264,7 @@ export function FdeLab({ arg }: { arg: string }) {
   const touched = last && last.address !== null ? last.address : null;
   const changed = new Set(last?.changed ?? []);
   const reg = (k: 'PC' | 'MAR' | 'MDR' | 'IR' | 'A' | 'TMP', label: string, extra?: string) => (
-    <div className={`rounded-lg border px-2.5 py-1.5 ${changed.has(k) ? 'border-accent/60 bg-accent/10' : 'border-white/[0.08] bg-bg/60'}`}>
+    <div className={`rounded-lg border px-2.5 py-1.5 ${changed.has(k) ? 'border-accent/60 bg-accent/10' : 'border-ink/[0.08] bg-bg/60'}`}>
       <div className="text-[11px] text-ink-mute">{label}</div>
       <div className={`font-mono text-[15px] ${changed.has(k) ? 'text-accent' : 'text-ink'}`}>{hex(st.regs[k])}h</div>
       {extra && <div className="truncate font-mono text-[10.5px] text-ink-mute">{extra}</div>}
@@ -284,7 +284,7 @@ export function FdeLab({ arg }: { arg: string }) {
       <div className="grid gap-4 lg:grid-cols-[13rem_minmax(0,1fr)]">
         <div>
           <Sub>Memory</Sub>
-          <div className="max-h-[19rem] overflow-y-auto rounded-lg border border-white/[0.08]">
+          <div className="max-h-[19rem] overflow-y-auto rounded-lg border border-ink/[0.08]">
             <table className="w-full font-mono text-[12.5px]">
               <tbody>
                 {rows.map((a, i) => {
@@ -293,7 +293,7 @@ export function FdeLab({ arg }: { arg: string }) {
                   const dataLabel = P.data.find((d) => d.addr === a)?.label;
                   const gap = i > 0 && rows[i - 1] + 1 !== a;
                   return (
-                    <tr key={`${a}-${i}`} className={`${gap ? 'border-t-4 border-white/[0.06]' : 'border-t border-white/[0.04]'} ${isMar ? 'bg-au/15' : isPc ? 'bg-cy/10' : ''}`}>
+                    <tr key={`${a}-${i}`} className={`${gap ? 'border-t-4 border-ink/[0.06]' : 'border-t border-ink/[0.04]'} ${isMar ? 'bg-au/15' : isPc ? 'bg-cy/10' : ''}`}>
                       <td className="px-2 py-0.5 text-ink-mute">{hex(a)}</td>
                       <td className={`px-1 ${isMar ? 'text-au' : 'text-ink'}`}>{hex(st.mem[a])}</td>
                       <td className="truncate px-1 text-[11px] text-ink-mute">{dataLabel ? dataLabel : instrAddrs.has(a) ? nameByte(st.mem[a]) : a < progEnd ? 'operand' : ''}</td>
@@ -310,9 +310,9 @@ export function FdeLab({ arg }: { arg: string }) {
             {reg('PC', 'PC')}{reg('MAR', 'MAR')}{reg('MDR', 'MDR')}
             {reg('IR', 'IR', nameByte(st.regs.IR) || undefined)}{reg('A', 'A')}{reg('TMP', 'TmpR')}
           </div>
-          <div className="mt-3 rounded-xl border p-3" style={{ borderColor: `${phaseCol}66`, background: 'rgba(255,255,255,0.02)' }}>
+          <div className="mt-3 rounded-xl border p-3" style={{ borderColor: fade(phaseCol, 0.4), background: 'rgb(var(--t-ink) / 0.02)' }}>
             <div className="flex flex-wrap items-center gap-2">
-              <span className="rounded px-1.5 py-0.5 text-[11px] font-semibold uppercase tracking-wider" style={{ color: phaseCol, background: `${phaseCol}1f` }}>{s.i === 0 ? 'ready' : phase}</span>
+              <span className="rounded px-1.5 py-0.5 text-[12.5px] font-semibold first-letter:uppercase" style={{ color: phaseCol, background: fade(phaseCol, 0.1216) }}>{s.i === 0 ? 'ready' : phase}</span>
               {last?.stage && <span className="text-[12px] text-ink-mute">{last.stage} of the seven</span>}
               <span className="ml-auto font-mono text-[11.5px] text-ink-mute">{st.current || '—'}</span>
             </div>
@@ -321,7 +321,7 @@ export function FdeLab({ arg }: { arg: string }) {
           </div>
           <div className="mt-3 flex flex-wrap gap-1.5">
             {STAGES.map((t, i) => (
-              <span key={i} className={`rounded-md border px-1.5 py-0.5 text-[11px] ${lit.includes(i) ? 'border-cy/60 bg-cy/10 text-cy' : 'border-white/[0.08] text-ink-mute'}`}>{i + 1}. {t}</span>
+              <span key={i} className={`rounded-md border px-1.5 py-0.5 text-[11px] ${lit.includes(i) ? 'border-cy/60 bg-cy/10 text-cy' : 'border-ink/[0.08] text-ink-mute'}`}>{i + 1}. {t}</span>
             ))}
           </div>
           <div className="mt-3 grid grid-cols-3 gap-2">

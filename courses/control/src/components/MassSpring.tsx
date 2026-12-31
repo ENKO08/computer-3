@@ -4,7 +4,6 @@ import { SimStore } from '../store/sim';
 import { getPlay, tickPlay } from '../store/playback';
 import { interp } from './ResponsePlot';
 import { fmt } from '../math/format';
-import { poleZetaWn } from '../math/controlMath';
 
 /**
  * A mass–spring–damper whose displacement is the output y(t) at the shared playhead.
@@ -31,15 +30,14 @@ export function MassSpring({ store, height = 150 }: { store: SimStore; height?: 
     if (pure2) {
       const p = sys.poles[0], q = sys.poles[1];
       const b = -(p.re + q.re), k = p.re * q.re - p.im * q.im;
-      const { zeta, wn } = Math.abs(p.im) > 1e-9 ? poleZetaWn(p) : { zeta: b / (2 * Math.sqrt(Math.max(1e-12, k))), wn: Math.sqrt(Math.max(0, k)) };
-      params = `m = 1   b = 2ζωn = ${fmt(b, 3)}   k = ωn² = ${fmt(k, 3)}   (ζ = ${fmt(zeta, 3)}, ωn = ${fmt(wn, 3)})`;
+      params = `m = 1     b = ${fmt(b, 3)}     k = ${fmt(k, 3)}`;
     } else {
-      params = `mass position = y(t)   (equivalent motion for this ${sys.poles.length}-pole system)`;
+      params = 'The mass follows y(t)';
     }
 
     const groundY = h - 26;
     const wallX = 30;
-    const massW = Math.min(78, w * 0.16), massH = Math.min(52, h * 0.38);
+    const massW = Math.min(92, w * 0.17), massH = Math.min(60, h * 0.38);
     const rest = wallX + Math.max(110, w * 0.26);       // mass left face at y = 0
     const unit = Math.min((w - rest - massW - 70) / 1.7, w * 0.3);   // pixels per unit displacement
     const refY = s.input === 'step' ? 1 : s.input === 'impulse' ? 0 : NaN;
@@ -55,17 +53,17 @@ export function MassSpring({ store, height = 150 }: { store: SimStore; height?: 
     const midY = groundY - massH / 2;
 
     // ground and wall
-    ctx.strokeStyle = 'rgba(255,255,255,0.25)';
+    ctx.strokeStyle = 'rgb(var(--t-ink) / 0.25)';
     ctx.lineWidth = 1.2;
     ctx.beginPath(); ctx.moveTo(wallX, groundY + 0.5); ctx.lineTo(w - 8, groundY + 0.5); ctx.stroke();
     ctx.beginPath(); ctx.moveTo(wallX + 0.5, groundY); ctx.lineTo(wallX + 0.5, groundY - massH - 26); ctx.stroke();
-    ctx.strokeStyle = 'rgba(255,255,255,0.12)';
+    ctx.strokeStyle = 'rgb(var(--t-ink) / 0.12)';
     for (let yy = groundY - massH - 22; yy < groundY; yy += 7) { ctx.beginPath(); ctx.moveTo(wallX, yy); ctx.lineTo(wallX - 8, yy + 7); ctx.stroke(); }
     for (let xx = wallX; xx < w - 8; xx += 9) { ctx.beginPath(); ctx.moveTo(xx, groundY + 1); ctx.lineTo(xx - 6, groundY + 7); ctx.stroke(); }
 
     // rest and target markers
     ctx.setLineDash([3, 4]);
-    ctx.strokeStyle = 'rgba(255,255,255,0.18)';
+    ctx.strokeStyle = 'rgb(var(--t-ink) / 0.18)';
     ctx.beginPath(); ctx.moveTo(rest, groundY - massH - 18); ctx.lineTo(rest, groundY + 10); ctx.stroke();
     if (Number.isFinite(refY)) {
       const tx = rest + refY * unit;
@@ -73,9 +71,9 @@ export function MassSpring({ store, height = 150 }: { store: SimStore; height?: 
       ctx.beginPath(); ctx.moveTo(tx, groundY - massH - 18); ctx.lineTo(tx, groundY + 10); ctx.stroke();
       ctx.setLineDash([]);
       ctx.font = FONT.uiSmall;
-      ctx.fillStyle = rgba(COLORS.input, 0.85);
+      ctx.fillStyle = COLORS.input;
       ctx.textAlign = 'center';
-      ctx.fillText(s.input === 'step' ? 'r = 1' : 'rest', tx, groundY - massH - 22);
+      ctx.fillText(s.input === 'step' ? 'target' : 'rest', tx, groundY - massH - 22);
     }
     ctx.setLineDash([]);
     ctx.font = FONT.uiSmall;
@@ -87,7 +85,7 @@ export function MassSpring({ store, height = 150 }: { store: SimStore; height?: 
     const springY = midY - massH * 0.22, damperY = midY + massH * 0.24;
     const x1 = wallX, x2 = mx;
     const len = x2 - x1;
-    const coils = 9, amp = Math.min(9, massH * 0.17);
+    const coils = 11, amp = Math.min(9, massH * 0.17);
     const lead = Math.min(14, len * 0.12);
     ctx.beginPath();
     ctx.moveTo(x1, springY);
@@ -100,41 +98,38 @@ export function MassSpring({ store, height = 150 }: { store: SimStore; height?: 
     }
     ctx.lineTo(x2, springY);
     const stretch = Math.max(-1, Math.min(1, y / 1.5));
-    const springColor = stretch >= 0 ? `rgba(230,237,243,${0.55 + 0.35 * stretch})` : `rgba(88,196,221,${0.55 - 0.35 * stretch})`;
+    const springColor = stretch >= 0 ? `rgb(var(--t-ink) / ${0.55 + 0.35 * stretch})` : `rgb(var(--t-deep) / ${0.55 - 0.35 * stretch})`;
     glowStroke(ctx, springColor, 1.6, 6, 1);
     // damper (dashpot): a cup fixed to the wall, a piston plate driven by the mass
-    const cupL = x1 + 26, cupR = x1 + 70;
+    const cupL = x1 + 26, cupR = x1 + Math.max(70, (rest - x1) * 0.6);
     const dh = 9;
-    ctx.strokeStyle = 'rgba(230,237,243,0.62)';
+    ctx.strokeStyle = 'rgb(var(--t-ink) / 0.62)';
     ctx.lineWidth = 1.5;
     ctx.beginPath();
     ctx.moveTo(x1, damperY); ctx.lineTo(cupL, damperY);                 // rod from the wall
     ctx.moveTo(cupR, damperY - dh); ctx.lineTo(cupL, damperY - dh);       // cup: open to the right
     ctx.lineTo(cupL, damperY + dh); ctx.lineTo(cupR, damperY + dh);
     ctx.stroke();
-    const plate = Math.max(cupL + 5, Math.min(cupR + 40, (cupL + cupR) / 2 + (mx - rest) * 0.3));
-    ctx.fillStyle = 'rgba(154,114,172,0.22)';
+    const plate = Math.max(cupL + 6, Math.min(cupR - 6, (cupL + cupR) / 2 + ((mx - rest) / unit) * ((cupR - cupL) / 2 - 6) / 1.7));
+    ctx.fillStyle = 'rgb(var(--t-brand) / 0.35)';
     ctx.fillRect(cupL + 1, damperY - dh + 1, Math.max(0, Math.min(cupR, plate) - cupL - 2), 2 * dh - 2);
-    ctx.strokeStyle = 'rgba(230,237,243,0.8)';
+    ctx.strokeStyle = 'rgb(var(--t-ink) / 0.8)';
     ctx.lineWidth = 2;
     ctx.beginPath(); ctx.moveTo(plate, damperY - dh + 3); ctx.lineTo(plate, damperY + dh - 3); ctx.stroke();
     ctx.lineWidth = 1.5;
     ctx.beginPath(); ctx.moveTo(plate, damperY); ctx.lineTo(mx, damperY); ctx.stroke();
     ctx.font = FONT.mathSmall;
-    ctx.fillStyle = 'rgba(201,166,218,0.8)';
+    ctx.fillStyle = COLORS.dim;
     ctx.textAlign = 'center';
     ctx.fillText('b', (cupL + cupR) / 2, damperY + dh + 13);
-    ctx.fillStyle = 'rgba(230,237,243,0.55)';
-    ctx.fillText('k', x1 + lead + body / 2, springY - amp - 5);
+    ctx.fillText('k', (cupL + cupR) / 2, springY - amp - 7);
 
     // mass
     ctx.save();
-    roundRect(ctx, mx, groundY - massH - 1, massW, massH, 7);
-    ctx.fillStyle = 'rgba(240,198,116,0.10)';
+    roundRect(ctx, mx, groundY - massH - 1, massW, massH, 10);
+    ctx.fillStyle = unstable ? 'rgb(var(--t-nobg))' : 'rgb(var(--t-mass))';
     ctx.fill();
-    ctx.shadowColor = unstable ? COLORS.pole : COLORS.output;
-    ctx.shadowBlur = 16;
-    ctx.strokeStyle = unstable ? COLORS.pole : COLORS.output;
+    ctx.strokeStyle = unstable ? COLORS.pole : COLORS.line;
     ctx.lineWidth = 2;
     ctx.stroke();
     ctx.restore();
@@ -145,7 +140,7 @@ export function MassSpring({ store, height = 150 }: { store: SimStore; height?: 
     // wheels
     for (const k of [0.25, 0.75]) {
       ctx.beginPath(); ctx.arc(mx + massW * k, groundY - 2.5, 2.5, 0, Math.PI * 2);
-      ctx.fillStyle = 'rgba(230,237,243,0.5)'; ctx.fill();
+      ctx.fillStyle = 'rgb(var(--t-ink) / 0.5)'; ctx.fill();
     }
     // input force
     if (s.input === 'step' && t > 0) {
@@ -154,19 +149,19 @@ export function MassSpring({ store, height = 150 }: { store: SimStore; height?: 
       ctx.lineWidth = 2;
       ctx.beginPath(); ctx.moveTo(fx, fy); ctx.lineTo(fx + 34, fy); ctx.stroke();
       arrowHead(ctx, fx + 36, fy, 0, 6, COLORS.input);
-      ctx.font = FONT.mathSmall;
+      ctx.font = FONT.uiSmall;
       ctx.fillStyle = COLORS.input;
       ctx.textAlign = 'left';
-      ctx.fillText('f = k·r(t)', fx + 2, fy - 9);
+      ctx.fillText('push', fx + 2, fy - 9);
     }
     // displacement readout
     const narrow = w < 620;
-    labelBox(ctx, `t = ${fmt(t, 3)} s   y = ${Number.isFinite(y) ? fmt(off ? NaN : interp(resp.t, resp.y, t), 3) : '—'}`, w - 10, narrow ? 32 : 14, { align: 'right', color: COLORS.dim, w, h });
-    ctx.font = FONT.uiSmall;
-    ctx.fillStyle = COLORS.mute;
+    labelBox(ctx, `t = ${t.toFixed(2)} s     y = ${Number.isFinite(y) ? fmt(off ? NaN : interp(resp.t, resp.y, t), 3) : '—'}`, w - 4, narrow ? 32 : 12, { align: 'right', font: FONT.ui, color: COLORS.text, w, h });
+    ctx.font = FONT.ui;
+    ctx.fillStyle = COLORS.dim;
     ctx.textAlign = 'left';
-    ctx.fillText(narrow ? params.replace(/\s+\(ζ.*\)$/, '') : params, 10, 14);
-    if (off && unstable) labelBox(ctx, 'off the scale — the motion grows without bound', w / 2, h / 2 - 30, { color: '#fff', bg: rgba(COLORS.pole, 0.5), w, h });
+    ctx.fillText(params, 8, 16);
+    if (off && unstable) labelBox(ctx, 'Off the scale: the motion keeps growing', w / 2, h / 2 - 30, { color: 'rgb(var(--t-panel))', bg: rgba(COLORS.pole, 0.92), w, h });
     return play.playing || unstable;
   };
 

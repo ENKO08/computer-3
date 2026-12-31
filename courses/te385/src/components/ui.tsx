@@ -21,7 +21,7 @@ export function Button({ kind = 'plain', className, ...p }: { kind?: 'plain' | '
       {...p}
       className={cx(
         'inline-flex min-h-11 items-center justify-center gap-2 rounded-md px-4 font-semibold transition-colors disabled:opacity-45',
-        kind === 'main' && 'bg-ctrl text-bg enabled:hover:bg-[#56d364]',
+        kind === 'main' && 'bg-brand text-ink enabled:hover:bg-[rgb(var(--t-brandhover))]',
         kind === 'plain' && 'border border-line bg-raise text-ink enabled:hover:border-mute',
         kind === 'quiet' && 'text-data enabled:hover:bg-raise',
         kind === 'danger' && 'border border-alert text-alert enabled:hover:bg-alert enabled:hover:text-bg',

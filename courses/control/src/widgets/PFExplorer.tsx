@@ -18,7 +18,7 @@ const EXAMPLES: Record<string, { label: string; num: number[]; den: number[]; no
   imp: { label: 'Improper', num: [1, 2, 6, 7], den: [1, 1, 5], note: 'Divide first: (s³+2s²+6s+7)/(s²+s+5)' },
 };
 
-const TERM_COLORS = ['#58C4DD', '#83C167', '#9A72AC', '#FC6255', '#E6EDF3', '#58C4DD'];
+const TERM_COLORS = ['rgb(var(--t-deep))', 'rgb(var(--t-mi))', 'rgb(var(--t-pu))', 'rgb(var(--t-co))', 'rgb(var(--t-ink))', 'rgb(var(--t-deep))'];
 
 export function PFExplorer({ initial = 'c3' }: { initial?: string }) {
   const [ex, setEx] = useState(initial in EXAMPLES ? initial : 'c3');
@@ -54,12 +54,12 @@ export function PFExplorer({ initial = 'c3' }: { initial?: string }) {
     const f = frame(W, H, { x0: 0, x1: T, y0: lo - span * 0.08, y1: hi + span * 0.12 }, { l: 44, r: 12, t: 14, b: 26 });
     drawAxes(ctx, f, { xLabel: 't (s)' });
     parts.forEach((p, i) => { if (i < shown) drawSeries(ctx, f, { t, y: p, color: TERM_COLORS[i % TERM_COLORS.length], width: 1.3, dash: [5, 4], alpha: 0.85 }); });
-    drawSeries(ctx, f, { t, y: total, color: COLORS.output, width: 2.6, glow: 12 });
+    drawSeries(ctx, f, { t, y: total, color: COLORS.line, width: 2.6, glow: 12 });
     if (trim(pf.direct).some((c) => c !== 0)) labelBox(ctx, 'plus impulse terms at t = 0 (not drawn)', f.L + 8, f.T + 10, { align: 'left', color: COLORS.dim, w: W, h: H });
   };
 
   return (
-    <figure className="my-6 rounded-xl border border-white/[0.08] bg-bg-panel p-3">
+    <figure className="my-6 rounded-xl border border-ink/[0.08] bg-bg-panel p-3">
       <div className="mb-3 flex flex-wrap items-center gap-2">
         <Seg value={custom ? 'custom' : ex} onChange={(v) => { if (v !== 'custom') { setCustom(null); setEx(v); setShown(99); } }} options={[...Object.entries(EXAMPLES).map(([k, v]) => ({ v: k, label: v.label })), ...(custom ? [{ v: 'custom', label: 'Yours' }] : [])]} />
       </div>
@@ -74,11 +74,11 @@ export function PFExplorer({ initial = 'c3' }: { initial?: string }) {
         <span>Dashed: each term of the expansion. Gold: their sum, f(t).</span>
         <Btn tone="quiet" onClick={() => setShown((x) => (x >= terms.length ? 0 : x + 1))}>{shown >= terms.length ? 'Hide terms' : `Show term ${shown + 1}`}</Btn>
       </div>
-      <details className="mt-3 rounded-lg border border-white/[0.06] px-3 py-2">
+      <details className="mt-3 rounded-lg border border-ink/[0.06] px-3 py-2">
         <summary className="cursor-pointer text-[13px] text-ink-dim">Try your own F(s)</summary>
         <div className="mt-2 grid gap-2 sm:grid-cols-[1fr_1fr_auto]">
-          <input value={numS} onChange={(e) => setNumS(e.target.value)} placeholder="numerator, e.g. 2" className="rounded-md border border-white/10 bg-bg px-2 py-1.5 font-mono text-[13px] outline-none focus:border-cy/50" />
-          <input value={denS} onChange={(e) => setDenS(e.target.value)} placeholder="denominator, e.g. 1, 3, 2" className="rounded-md border border-white/10 bg-bg px-2 py-1.5 font-mono text-[13px] outline-none focus:border-cy/50" />
+          <input value={numS} onChange={(e) => setNumS(e.target.value)} placeholder="numerator, e.g. 2" className="rounded-md border border-ink/10 bg-bg px-2 py-1.5 font-mono text-[13px] outline-none focus:border-cy/50" />
+          <input value={denS} onChange={(e) => setDenS(e.target.value)} placeholder="denominator, e.g. 1, 3, 2" className="rounded-md border border-ink/10 bg-bg px-2 py-1.5 font-mono text-[13px] outline-none focus:border-cy/50" />
           <Btn tone="primary" onClick={apply}>Expand</Btn>
         </div>
         <p className="mt-1.5 text-[12px] text-ink-mute">{err || 'Coefficients, highest power first. 1, 3, 2 means s² + 3s + 2.'}</p>

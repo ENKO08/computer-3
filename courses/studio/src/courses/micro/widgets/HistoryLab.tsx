@@ -38,7 +38,7 @@ export function TimelineLab() {
         <svg viewBox={`0 0 ${W} ${H}`} className="mx-auto block w-full min-w-[540px] max-w-[760px]" role="img" aria-label="Transistor count of microprocessors against year">
           {GENERATIONS.map((g, i) => (
             <g key={g.gen}>
-              <rect x={sx(g.from)} y={T} width={sx(Math.min(g.to + 1, Y1)) - sx(g.from)} height={H - T - B} fill={i % 2 ? 'rgba(255,255,255,0.035)' : 'rgba(255,255,255,0.015)'} />
+              <rect x={sx(g.from)} y={T} width={sx(Math.min(g.to + 1, Y1)) - sx(g.from)} height={H - T - B} fill={i % 2 ? 'rgb(var(--t-ink) / 0.035)' : 'rgb(var(--t-ink) / 0.015)'} />
               {/* two short lines, so the narrow early bands (three or four years each) do not collide */}
               <text x={(sx(g.from) + sx(Math.min(g.to + 1, Y1))) / 2} y={T - 18} textAnchor="middle" fontSize="10" fill={INK} opacity={0.7}>{['1st', '2nd', '3rd', '4th gen', '5th gen'][i]}</text>
               <text x={(sx(g.from) + sx(Math.min(g.to + 1, Y1))) / 2} y={T - 6} textAnchor="middle" fontSize="9" fill={MUTE}>{g.tech}</text>
@@ -46,25 +46,25 @@ export function TimelineLab() {
           ))}
           {Array.from({ length: E1 - E0 + 1 }, (_, k) => E0 + k).map((e) => (
             <g key={e}>
-              <line x1={L} x2={W - R} y1={sy(10 ** e)} y2={sy(10 ** e)} stroke="rgba(255,255,255,0.07)" />
+              <line x1={L} x2={W - R} y1={sy(10 ** e)} y2={sy(10 ** e)} stroke="rgb(var(--t-ink) / 0.07)" />
               <text x={L - 6} y={sy(10 ** e) + 3.5} textAnchor="end" fontSize="9.5" fill={MUTE} fontFamily={MONO}>{EXP_LABEL[e]}</text>
             </g>
           ))}
           {[1970, 1980, 1990, 2000, 2010, 2020].map((y) => (
             <text key={y} x={sx(y)} y={H - B + 16} textAnchor="middle" fontSize="10.5" fill={MUTE} fontFamily={MONO}>{y}</text>
           ))}
-          <path d={moore} fill="none" stroke="rgba(255,255,255,0.28)" strokeDasharray="5 5" strokeWidth={1.3} />
-          <text x={sx(2001)} y={sy(2300 * Math.pow(2, 15)) - 8} fontSize="10" fill="rgba(255,255,255,0.45)" transform={`rotate(-28 ${sx(2001)} ${sy(2300 * Math.pow(2, 15)) - 8})`}>doubling every 2 years (Moore’s law)</text>
+          <path d={moore} fill="none" stroke="rgb(var(--t-ink) / 0.28)" strokeDasharray="5 5" strokeWidth={1.3} />
+          <text className="dark:fill-ink-dim" x={sx(2001)} y={sy(2300 * Math.pow(2, 15)) - 8} fontSize="10" fill="rgb(var(--t-ink) / 0.45)" transform={`rotate(-28 ${sx(2001)} ${sy(2300 * Math.pow(2, 15)) - 8})`}>doubling every 2 years (Moore’s law)</text>
           {CHIPS.map((c) => {
             const on = c.year <= upTo;
             const picked = c.name === chip.name;
             return (
               <g key={c.name} onClick={() => setSel(c.name)} style={{ cursor: 'pointer' }} opacity={on ? 1 : 0.12}>
                 {picked && <circle cx={sx(c.year)} cy={sy(c.transistors)} r={11} fill="none" stroke={INK} strokeWidth={1.5} />}
-                <circle cx={sx(c.year)} cy={sy(c.transistors)} r={picked ? 7 : 5.5} fill={BITS_COLOUR[c.bits]} stroke="#0E1117" strokeWidth={1.2}>
+                <circle cx={sx(c.year)} cy={sy(c.transistors)} r={picked ? 7 : 5.5} fill={BITS_COLOUR[c.bits]} stroke="rgb(var(--t-bg))" strokeWidth={1.2}>
                   <title>{`${c.name} (${c.year}): ${c.bits}-bit, ${group3(c.transistors)} transistors`}</title>
                 </circle>
-                {picked && <text x={sx(c.year) + (c.year > 2010 ? -14 : 14)} y={sy(c.transistors) + 4} textAnchor={c.year > 2010 ? 'end' : 'start'} fontSize="11.5" fill={INK} fontWeight={600} stroke="#0E1117" strokeWidth={3.5} paintOrder="stroke" strokeLinejoin="round">{c.name}</text>}
+                {picked && <text x={sx(c.year) + (c.year > 2010 ? -14 : 14)} y={sy(c.transistors) + 4} textAnchor={c.year > 2010 ? 'end' : 'start'} fontSize="11.5" fill={INK} fontWeight={600} stroke="rgb(var(--t-bg))" strokeWidth={3.5} paintOrder="stroke" strokeLinejoin="round">{c.name}</text>}
               </g>
             );
           })}
@@ -79,15 +79,15 @@ export function TimelineLab() {
           <span className="w-10 font-mono text-ink">{upTo}</span>
         </label>
       </Row>
-      <div className="mt-3 grid gap-3 rounded-xl border border-white/[0.08] bg-bg/60 p-3 sm:grid-cols-[minmax(0,1fr)_auto]">
+      <div className="mt-3 grid gap-3 rounded-xl border border-ink/[0.08] bg-bg/60 p-3 sm:grid-cols-[minmax(0,1fr)_auto]">
         <div>
           <div className="text-[15px] font-semibold text-ink">{chip.name} <span className="font-normal text-ink-mute">· {chip.year} · {chip.maker}</span></div>
           <div className="mt-1 text-[13.5px] leading-relaxed text-ink-dim">{chip.note}</div>
         </div>
         <div className="flex gap-2 sm:flex-col">
-          <span className="rounded-md border border-white/10 px-2 py-1 font-mono text-[12.5px]" style={{ color: BITS_COLOUR[chip.bits] }}>{chip.bits}-bit</span>
-          <span className="rounded-md border border-white/10 px-2 py-1 font-mono text-[12.5px] text-ink">{group3(chip.transistors)} transistors</span>
-          <span className="rounded-md border border-white/10 px-2 py-1 text-[12.5px] text-ink-mute">generation {chip.gen}</span>
+          <span className="rounded-md border border-ink/10 px-2 py-1 font-mono text-[12.5px]" style={{ color: BITS_COLOUR[chip.bits] }}>{chip.bits}-bit</span>
+          <span className="rounded-md border border-ink/10 px-2 py-1 font-mono text-[12.5px] text-ink">{group3(chip.transistors)} transistors</span>
+          <span className="rounded-md border border-ink/10 px-2 py-1 text-[12.5px] text-ink-mute">generation {chip.gen}</span>
         </div>
       </div>
       <div className="mt-2 text-[12px] text-ink-mute">{visible.length} of {CHIPS.length} chips shown.</div>

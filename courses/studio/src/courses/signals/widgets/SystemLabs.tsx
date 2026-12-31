@@ -119,8 +119,8 @@ export function DConvLab({ arg = '' }: { arg?: string }) {
         <div>
           <div className="mb-0.5 text-[11.5px] tracking-[0.02em] text-ink-mute">output y[n]</div>
           <Plot xr={[nLo - 0.5, nHi + 0.5]} yr={[Math.min(0, ...y.values) * 1.25 - 0.3, Math.max(0.5, ...y.values) * 1.25]} h={150} xl="n" xticks={Array.from({ length: nHi - nLo + 1 }, (_, i) => nLo + i)}
-            extra={(S) => <g>{stems(steps.filter((q) => q.n > n).map((q) => ({ n: q.n, v: q.y })), 'rgba(255,255,255,0.18)')(S)}{stems(steps.filter((q) => q.n <= n).map((q) => ({ n: q.n, v: q.y })), PU, { labels: true })(S)}</g>}
-            vlines={[{ v: n, color: 'rgba(255,255,255,0.35)' }]} />
+            extra={(S) => <g>{stems(steps.filter((q) => q.n > n).map((q) => ({ n: q.n, v: q.y })), 'rgb(var(--t-ink) / 0.18)')(S)}{stems(steps.filter((q) => q.n <= n).map((q) => ({ n: q.n, v: q.y })), PU, { labels: true })(S)}</g>}
+            vlines={[{ v: n, color: 'rgb(var(--t-ink) / 0.35)' }]} />
         </div>
         <Legend items={[{ c: ACC, label: 'x[k]', dot: true }, { c: CY, label: 'h[n − k], flipped and slid', dot: true }, { c: MI, label: 'products', dot: true }, { c: PU, label: 'y[n] so far', dot: true }]} />
       </div>
@@ -165,11 +165,11 @@ export function CConvLab({ arg = '' }: { arg?: string }) {
             { pts: sample((u) => shapeAt(p.x, u), tauR[0], tauR[1], 700), color: ACC, width: 2.4 },
             { pts: sample((u) => shapeAt(p.h, tt - u), tauR[0], tauR[1], 700), color: CY, width: 2.2 },
           ]}
-          vlines={[{ v: tt, color: 'rgba(255,255,255,0.4)', label: 't' }]} />
+          vlines={[{ v: tt, color: 'rgb(var(--t-ink) / 0.4)', label: 't' }]} />
         <Legend items={[{ c: ACC, label: 'x(τ)' }, { c: CY, label: 'h(t − τ): flipped, then slid to t' }, { c: MI, label: 'product: its area is y(t)', box: true }]} />
         <Slider label="t" value={tt} min={tMin - 1} max={tMax + 0.5} step={0.02} onChange={setT} display={fmt(tt, 3)} />
         <Plot xr={[tMin - 1, tMax + 0.5]} yr={[0, ymax]} h={150} xl="t" yl="y(t)"
-          series={[{ pts: yCurve, color: 'rgba(255,255,255,0.25)', width: 1.6 }, { pts: yCurve.filter((q) => q[0] <= tt), color: PU, width: 2.6 }]}
+          series={[{ pts: yCurve, color: 'rgb(var(--t-ink) / 0.25)', width: 1.6 }, { pts: yCurve.filter((q) => q[0] <= tt), color: PU, width: 2.6 }]}
           dots={[{ x: tt, y: cur.y, color: PU, r: 5 }]} />
         <div className="grid grid-cols-3 gap-2">
           <Readout label="overlap from" value={cur.to > cur.from ? fmt(cur.from, 3) : '—'} />
@@ -183,7 +183,7 @@ export function CConvLab({ arg = '' }: { arg?: string }) {
               {cs.map((c, i) => {
                 const on = tt >= c.from && tt < c.to;
                 return (
-                  <tr key={i} className={`border-t border-white/[0.06] ${on ? 'text-accent' : 'text-ink'}`}>
+                  <tr key={i} className={`border-t border-ink/[0.06] ${on ? 'text-accent' : 'text-ink'}`}>
                     <td className="py-1 pr-3 font-mono">{c.from === -Infinity ? '−∞' : fmt(c.from)} &lt; t &lt; {c.to === Infinity ? '∞' : fmt(c.to)}</td>
                     <td className="py-1"><Inline text={c.lower === null ? '$0$ (no overlap)' : `$\\displaystyle\\int_{${c.lower}}^{${c.upper}} x(\\tau)\\,h(t-\\tau)\\,d\\tau$`} /></td>
                   </tr>
@@ -226,19 +226,19 @@ function BlockDiagram({ f, v }: { f: Filter; v: { x: number; w: number; w1: numb
   const N1 = { x: 270, y: 135 }, N2 = { x: 270, y: 215 };
   const tri = (cx: number, cy: number, label: string, dir: 'left' | 'right' | 'up' = 'right', col = AU) => {
     const pts = dir === 'right' ? `${cx - 11},${cy - 12} ${cx - 11},${cy + 12} ${cx + 13},${cy}` : dir === 'left' ? `${cx + 11},${cy - 12} ${cx + 11},${cy + 12} ${cx - 13},${cy}` : `${cx - 12},${cy + 11} ${cx + 12},${cy + 11} ${cx},${cy - 13}`;
-    return <g><polygon points={pts} fill="#141820" stroke={col} strokeWidth={1.6} /><text x={cx} y={cy + (dir === 'up' ? 30 : -17)} textAnchor="middle" fontSize="12" fill={col} fontFamily="JetBrains Mono, monospace">{label}</text></g>;
+    return <g><polygon points={pts} fill="rgb(var(--t-panel))" stroke={col} strokeWidth={1.6} /><text x={cx} y={cy + (dir === 'up' ? 30 : -17)} textAnchor="middle" fontSize="12" fill={col} fontFamily="JetBrains Mono, monospace">{label}</text></g>;
   };
-  const sum = (c: { x: number; y: number }) => <g><circle cx={c.x} cy={c.y} r={14} fill="#141820" stroke={INK} strokeWidth={1.5} /><text x={c.x} y={c.y + 5} textAnchor="middle" fontSize="15" fill={INK}>Σ</text></g>;
-  const delay = (cx: number, cy: number) => <g><rect x={cx - 26} y={cy - 15} width={52} height={30} rx={5} fill="#141820" stroke={CY} strokeWidth={1.5} /><text x={cx} y={cy + 5} textAnchor="middle" fontSize="13" fill={CY} fontFamily="JetBrains Mono, monospace">z⁻¹</text></g>;
+  const sum = (c: { x: number; y: number }) => <g><circle cx={c.x} cy={c.y} r={14} fill="rgb(var(--t-panel))" stroke={INK} strokeWidth={1.5} /><text x={c.x} y={c.y + 5} textAnchor="middle" fontSize="15" fill={INK}>Σ</text></g>;
+  const delay = (cx: number, cy: number) => <g><rect x={cx - 26} y={cy - 15} width={52} height={30} rx={5} fill="rgb(var(--t-panel))" stroke={CY} strokeWidth={1.5} /><text x={cx} y={cy + 5} textAnchor="middle" fontSize="13" fill={CY} fontFamily="JetBrains Mono, monospace">z⁻¹</text></g>;
   const val = (x: number, y: number, t: string, col = ACC, anchor: 'start' | 'middle' | 'end' = 'start') => <text x={x} y={y} textAnchor={anchor} fontSize="12" fill={col} fontFamily="JetBrains Mono, monospace">{t}</text>;
-  const line = (pts: [number, number][], col = 'rgba(255,255,255,0.55)', arrow = true) => <polyline points={pts.map((p) => p.join(',')).join(' ')} fill="none" stroke={col} strokeWidth={1.5} markerEnd={arrow ? 'url(#arr)' : undefined} />;
+  const line = (pts: [number, number][], col = 'rgb(var(--t-ink) / 0.55)', arrow = true) => <polyline points={pts.map((p) => p.join(',')).join(' ')} fill="none" stroke={col} strokeWidth={1.5} markerEnd={arrow ? 'url(#arr)' : undefined} />;
   return (
     <svg viewBox={`0 0 ${W} ${H}`} className="block w-full select-none" role="img" aria-label="Block diagram of the difference equation">
-      <defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="rgba(255,255,255,0.7)" /></marker></defs>
+      <defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="rgb(var(--t-ink) / 0.7)" /></marker></defs>
       {line([[20, S1.y], [S1.x - 15, S1.y]])}
       {val(22, S1.y - 10, 'x[n]', INK)}
-      {line([[S1.x + 14, S1.y], [N0.x, N0.y]], 'rgba(255,255,255,0.55)', false)}
-      {line([[N0.x, N0.y], [N0.x + 55, N0.y]], 'rgba(255,255,255,0.55)', false)}
+      {line([[S1.x + 14, S1.y], [N0.x, N0.y]], 'rgb(var(--t-ink) / 0.55)', false)}
+      {line([[N0.x, N0.y], [N0.x + 55, N0.y]], 'rgb(var(--t-ink) / 0.55)', false)}
       {f.b[0] !== 0 && <>{tri(N0.x + 75, N0.y, `b₀=${fmt(f.b[0], 3)}`)}{line([[N0.x + 88, N0.y], [S2.x - 15, S2.y]])}</>}
       {line([[S2.x + 14, S2.y], [W - 20, S2.y]])}
       {val(W - 22, S2.y - 10, 'y[n]', INK, 'end')}
@@ -246,19 +246,19 @@ function BlockDiagram({ f, v }: { f: Filter; v: { x: number; w: number; w1: numb
       {val(N0.x - 4, N0.y - 12, 'w[n]', PU, 'end')}
       {line([[N0.x, N0.y], [N0.x, N1.y - 55]])}
       {delay(N0.x, N1.y - 40)}
-      {line([[N0.x, N1.y - 25], [N0.x, N1.y]], 'rgba(255,255,255,0.55)', false)}
+      {line([[N0.x, N1.y - 25], [N0.x, N1.y]], 'rgb(var(--t-ink) / 0.55)', false)}
       <circle cx={N1.x} cy={N1.y} r={3.5} fill={INK} />
       {val(N1.x + 8, N1.y + 18, 'w[n−1]', PU)}
-      {f.a[0] !== 0 && <>{line([[N1.x, N1.y], [S1.x + 35, N1.y]], 'rgba(255,255,255,0.55)', false)}{tri(S1.x + 22, N1.y, `a₁=${fmt(f.a[0], 3)}`, 'left')}{line([[S1.x + 9, N1.y], [S1.x, N1.y], [S1.x, S1.y + 15]])}</>}
-      {f.b[1] !== 0 && <>{line([[N1.x, N1.y], [S2.x - 35, N1.y]], 'rgba(255,255,255,0.55)', false)}{tri(S2.x - 22, N1.y, `b₁=${fmt(f.b[1], 3)}`)}{line([[S2.x - 9, N1.y], [S2.x, N1.y], [S2.x, S2.y + 15]])}</>}
+      {f.a[0] !== 0 && <>{line([[N1.x, N1.y], [S1.x + 35, N1.y]], 'rgb(var(--t-ink) / 0.55)', false)}{tri(S1.x + 22, N1.y, `a₁=${fmt(f.a[0], 3)}`, 'left')}{line([[S1.x + 9, N1.y], [S1.x, N1.y], [S1.x, S1.y + 15]])}</>}
+      {f.b[1] !== 0 && <>{line([[N1.x, N1.y], [S2.x - 35, N1.y]], 'rgb(var(--t-ink) / 0.55)', false)}{tri(S2.x - 22, N1.y, `b₁=${fmt(f.b[1], 3)}`)}{line([[S2.x - 9, N1.y], [S2.x, N1.y], [S2.x, S2.y + 15]])}</>}
       {two && <>
         {line([[N1.x, N1.y], [N1.x, N2.y - 55]])}
         {delay(N1.x, N2.y - 40)}
-        {line([[N1.x, N2.y - 25], [N1.x, N2.y]], 'rgba(255,255,255,0.55)', false)}
+        {line([[N1.x, N2.y - 25], [N1.x, N2.y]], 'rgb(var(--t-ink) / 0.55)', false)}
         <circle cx={N2.x} cy={N2.y} r={3.5} fill={INK} />
         {val(N2.x + 8, N2.y + 18, 'w[n−2]', PU)}
-        {f.a[1] !== 0 && <>{line([[N2.x, N2.y], [S1.x - 25 + 60, N2.y]], 'rgba(255,255,255,0.55)', false)}{tri(S1.x + 22, N2.y, `a₂=${fmt(f.a[1], 3)}`, 'left')}{line([[S1.x + 9, N2.y], [S1.x - 6, N2.y], [S1.x - 6, S1.y + 14]])}</>}
-        {f.b[2] !== 0 && <>{line([[N2.x, N2.y], [S2.x - 35, N2.y]], 'rgba(255,255,255,0.55)', false)}{tri(S2.x - 22, N2.y, `b₂=${fmt(f.b[2], 3)}`)}{line([[S2.x - 9, N2.y], [S2.x + 6, N2.y], [S2.x + 6, S2.y + 14]])}</>}
+        {f.a[1] !== 0 && <>{line([[N2.x, N2.y], [S1.x - 25 + 60, N2.y]], 'rgb(var(--t-ink) / 0.55)', false)}{tri(S1.x + 22, N2.y, `a₂=${fmt(f.a[1], 3)}`, 'left')}{line([[S1.x + 9, N2.y], [S1.x - 6, N2.y], [S1.x - 6, S1.y + 14]])}</>}
+        {f.b[2] !== 0 && <>{line([[N2.x, N2.y], [S2.x - 35, N2.y]], 'rgb(var(--t-ink) / 0.55)', false)}{tri(S2.x - 22, N2.y, `b₂=${fmt(f.b[2], 3)}`)}{line([[S2.x - 9, N2.y], [S2.x + 6, N2.y], [S2.x + 6, S2.y + 14]])}</>}
       </>}
       {sum(S1)}{sum(S2)}
       {v && <>

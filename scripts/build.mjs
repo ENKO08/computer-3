@@ -16,6 +16,7 @@ import { cpSync, existsSync, mkdirSync, readFileSync, readdirSync, rmSync, write
 import { basename, dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { counts, fillHub } from './counts.mjs';
+import { addTheme } from '../theme/inline.mjs';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const out = join(root, 'dist');
@@ -44,6 +45,8 @@ for (const name of BUILT) {
 for (const [name, skip] of Object.entries(COPIED)) {
   const dir = join(root, 'courses', name);
   cpSync(dir, home(name), { recursive: true, filter: (src) => !(dirname(src) === dir && skip.includes(basename(src))) });
+  const page = join(home(name), 'index.html');
+  writeFileSync(page, addTheme(readFileSync(page, 'utf8')));
 }
 
 if (!existsSync(join(STUDIO, 'node_modules'))) run('npm ci --no-audit --no-fund', STUDIO);
@@ -55,6 +58,6 @@ for (const p of PAGES) cpSync(join(STUDIO, 'dist', p), join(out, p), { recursive
 const n = counts(root);
 console.log('\nCourse sizes:', JSON.stringify(n));
 cpSync(join(root, 'hub'), out, { recursive: true });
-writeFileSync(join(out, 'index.html'), fillHub(readFileSync(join(root, 'hub', 'index.html'), 'utf8'), n));
+writeFileSync(join(out, 'index.html'), addTheme(fillHub(readFileSync(join(root, 'hub', 'index.html'), 'utf8'), n)));
 
 console.log(`\nCALMA is ready in ${out}`);

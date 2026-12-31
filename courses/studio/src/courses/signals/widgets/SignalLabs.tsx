@@ -79,7 +79,7 @@ function PeriodCT({ arg, setMode }: { arg: string; setMode: (m: 'ct' | 'dt') => 
               <Chip on={c.p1} onClick={() => setC({ ...c, p1: !c.p1 })} color="cy">× π</Chip>
             </div>
             <div className="space-y-1">
-              <div className="text-[12px] tracking-[0.02em] text-[#C9A6DA]">sin term: ω₂ = n/d {c.p2 ? '× π' : ''}</div>
+              <div className="text-[12px] tracking-[0.02em] text-pu">sin term: ω₂ = n/d {c.p2 ? '× π' : ''}</div>
               <Slider label="n" value={c.n2} min={1} max={12} step={1} onChange={(v) => setC({ ...c, n2: v })} display={c.n2} accent="pu" />
               <Slider label="d" value={c.d2} min={1} max={8} step={1} onChange={(v) => setC({ ...c, d2: v })} display={c.d2} accent="pu" />
               <Chip on={c.p2} onClick={() => setC({ ...c, p2: !c.p2 })} color="pu">× π</Chip>
@@ -92,7 +92,7 @@ function PeriodCT({ arg, setMode }: { arg: string; setMode: (m: 'ct' | 'dt') => 
             ...(irr ? [{ pts: sample((u) => irr.amp * Math.sin(irr.w * u), 0, span, 600), color: PU, width: 1.2, opacity: 0.45 }] : []),
             { pts: sample(x, 0, span, 1400), color: ACC, width: 2.2 },
           ]}
-          vlines={T0 ? tick(T0).slice(1).map((v) => ({ v, color: 'rgba(255,255,255,0.5)' })) : []}
+          vlines={T0 ? tick(T0).slice(1).map((v) => ({ v, color: 'rgb(var(--t-ink) / 0.5)' })) : []}
           extra={(S) => (
             <g>
               {tick(T1).map((v) => <line key={`a${v}`} x1={S.x(v)} x2={S.x(v)} y1={S.y(top * 1.2)} y2={S.y(top * 1.06)} stroke={CY} strokeWidth={2} />)}
@@ -100,7 +100,7 @@ function PeriodCT({ arg, setMode }: { arg: string; setMode: (m: 'ct' | 'dt') => 
             </g>
           )}
         />
-        <Legend items={[{ c: CY, label: <>ticks every T₁</> }, ...(T2 !== undefined ? [{ c: PU, label: <>ticks every T₂</> }] : []), { c: ACC, label: 'the sum x(t)' }, ...(T0 ? [{ c: 'rgba(255,255,255,0.6)', label: 'multiples of T₀', dash: true }] : [])]} />
+        <Legend items={[{ c: CY, label: <>ticks every T₁</> }, ...(T2 !== undefined ? [{ c: PU, label: <>ticks every T₂</> }] : []), { c: ACC, label: 'the sum x(t)' }, ...(T0 ? [{ c: 'rgb(var(--t-ink) / 0.6)', label: 'multiples of T₀', dash: true }] : [])]} />
         <div className="grid grid-cols-2 gap-2 sm:grid-cols-5">
           <Readout label="T₁" value={<Inline text={`$${texT(0)}$`} />} tone="cy" />
           {T2 !== undefined ? <Readout label="T₂" value={<Inline text={`$${texT(1)}$`} />} /> : <Readout label="T₂" value="—" />}
@@ -145,10 +145,10 @@ function PeriodDT({ arg, setMode }: { arg: string; setMode: (m: 'ct' | 'dt') => 
         </div>
         <Plot xr={[-0.5, span + 0.5]} yr={[-1.35, 1.35]} h={230} xl="n" yl="x[n]"
           series={[{ pts: sample((t) => Math.cos(W * t), 0, span, 900), color: DIM, width: 1.3 }]}
-          vlines={N ? Array.from({ length: Math.floor(span / N) }, (_, i) => ({ v: (i + 1) * N, color: 'rgba(255,255,255,0.5)' })) : []}
+          vlines={N ? Array.from({ length: Math.floor(span / N) }, (_, i) => ({ v: (i + 1) * N, color: 'rgb(var(--t-ink) / 0.5)' })) : []}
           extra={stems(pts, ACC, { r: 3.2 })}
         />
-        <Legend items={[{ c: ACC, label: 'samples x[n]', dot: true }, { c: DIM, label: 'the continuous cosine they come from' }, ...(N ? [{ c: 'rgba(255,255,255,0.6)', label: 'every N samples', dash: true }] : [])]} />
+        <Legend items={[{ c: ACC, label: 'samples x[n]', dot: true }, { c: DIM, label: 'the continuous cosine they come from' }, ...(N ? [{ c: 'rgb(var(--t-ink) / 0.6)', label: 'every N samples', dash: true }] : [])]} />
         <div className="grid grid-cols-2 gap-2 sm:grid-cols-4">
           <Readout label="Ω₀ (rad/sample)" value={fmt(W)} />
           <Readout label="period of cos Ω₀t" value={fmt(Tct)} tone="cy" />
@@ -207,7 +207,7 @@ export function EvenOddLab({ arg = '' }: { arg?: string }) {
                 {show.x && stems(ns.map((n) => ({ n: n + off * 1.5, v: xf(n) })), ACC, { r: 3.4 })(S)}
               </g>
             )}
-            vlines={[{ v: tt, color: 'rgba(255,255,255,0.35)' }]}
+            vlines={[{ v: tt, color: 'rgb(var(--t-ink) / 0.35)' }]}
           />
         ) : (
           <Plot xr={p.xr} yr={p.yr} h={250} xl="t"
@@ -217,7 +217,7 @@ export function EvenOddLab({ arg = '' }: { arg?: string }) {
               ...(show.o ? [{ pts: sample(od, p.xr[0], p.xr[1], 800), color: CO, width: 2 }] : []),
               ...(show.x ? [{ pts: sample(xf, p.xr[0], p.xr[1], 800), color: ACC, width: 2.6 }] : []),
             ]}
-            vlines={[{ v: tt, color: 'rgba(255,255,255,0.35)' }, { v: -tt, color: 'rgba(255,255,255,0.18)' }]}
+            vlines={[{ v: tt, color: 'rgb(var(--t-ink) / 0.35)' }, { v: -tt, color: 'rgb(var(--t-ink) / 0.18)' }]}
           />
         )}
         <Slider label={p.dt ? 'n' : 't'} value={t} min={p.xr[0] + 0.5} max={p.xr[1] - 0.5} step={p.dt ? 1 : 0.05} onChange={setT} display={fmt(tt, 3)} />
@@ -270,7 +270,7 @@ export function EnergyLab({ arg = '' }: { arg?: string }) {
         <Formula tex={p.tex} />
         <Plot xr={[-view, view]} yr={[0, ymax]} h={200} xl="t" yl="|x(t)|²"
           areas={[{ pts: sample((t) => p.x(t) ** 2, -T, T, 900), color: ACC, opacity: 0.35 }]}
-          series={[{ pts: sample((t) => p.x(t) ** 2, -view, view, 1200), color: '#E6EDF3', width: 1.8 }]}
+          series={[{ pts: sample((t) => p.x(t) ** 2, -view, view, 1200), color: 'rgb(var(--t-ink))', width: 1.8 }]}
           vlines={[{ v: -T, color: CY, label: '−T' }, { v: T, color: CY, label: 'T' }]} />
         <Slider label="window T" value={T} min={0.25} max={40} log onChange={setT} display={fmt(T, 3)} />
         <div className="grid gap-3 sm:grid-cols-2">

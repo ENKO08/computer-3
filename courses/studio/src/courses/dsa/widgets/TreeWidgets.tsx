@@ -37,13 +37,13 @@ export function TreeTerms() {
   return (
     <Panel title="Tree vocabulary explorer" sub="The tree from the notes. Tap a node to see its relatives and measurements." foot={<>Gold = ancestors, green = descendants, accent ring = siblings. Height counts edges down to the deepest leaf below; depth counts edges up to the root. Leaves: {L(leaves)}.</>}>
       <div className="grid gap-4 md:grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)]">
-        <div className="rounded-xl border border-white/[0.06] bg-bg/50 p-2">
+        <div className="rounded-xl border border-ink/[0.06] bg-bg/50 p-2">
           <div className="relative">
             <TreeView nodes={nodes} colW={46} rowH={62} label="the notes' tree" />
           </div>
           <div className="mt-2 flex flex-wrap justify-center gap-1.5">
             {Object.keys(t).map(Number).map((k) => (
-              <button key={k} onClick={() => setSel(k)} className={`h-8 w-8 rounded-full border font-mono text-[13px] ${k === sel ? 'border-accent bg-accent/20 text-accent' : 'border-white/15 text-ink-dim hover:border-accent/50'}`}>{t[k]}</button>
+              <button key={k} onClick={() => setSel(k)} className={`h-8 w-8 rounded-full border font-mono text-[13px] ${k === sel ? 'border-accent bg-accent/20 text-accent' : 'border-ink/15 text-ink-dim hover:border-accent/50'}`}>{t[k]}</button>
             ))}
           </div>
         </div>
@@ -108,7 +108,7 @@ export function TreeTypes() {
   const px = (k: number) => { const d = depthOf(k), pos = k - 2 ** d, span = 2 ** (levels - 1 - d); return 23 + (pos * span + (span - 1) / 2) * 46; };
   const py = (k: number) => 27 + depthOf(k) * 58;
   const Flag = ({ on, label, why }: { on: boolean; label: string; why: string }) => (
-    <div className={`rounded-lg border px-3 py-2 ${on ? 'border-mi/45 bg-mi/[0.07]' : 'border-white/[0.08] bg-bg/50'}`}>
+    <div className={`rounded-lg border px-3 py-2 ${on ? 'border-mi/45 bg-mi/[0.07]' : 'border-ink/[0.08] bg-bg/50'}`}>
       <div className={`text-[13px] font-semibold ${on ? 'text-mi' : 'text-ink-mute'}`}>{on ? '✓' : '✗'} {label}</div>
       <div className="text-[11.5px] leading-snug text-ink-mute">{why}</div>
     </div>
@@ -116,20 +116,20 @@ export function TreeTypes() {
   return (
     <Panel title="Binary tree shapes" sub="Tap a node to remove it (and everything under it); tap a dashed spot to add a node there." right={<div className="flex flex-wrap gap-1">{Object.entries(SHAPES).map(([k, s]) => <Btn key={k} tone="quiet" onClick={() => setT(s.t)}>{s.label}</Btn>)}</div>}>
       <div className="grid gap-4 md:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)]">
-        <div className="rounded-xl border border-white/[0.06] bg-bg/50 p-2">
+        <div className="rounded-xl border border-ink/[0.06] bg-bg/50 p-2">
           <svg viewBox={`0 0 ${W} ${4 * 58 + 10}`} className="mx-auto block w-full max-w-[460px]" role="img" aria-label="editable binary tree">
-            {nodes.map((nd) => nd.parent ? <line key={`e${nd.id}`} x1={px(nd.parent as number)} y1={py(nd.parent as number)} x2={px(nd.id as number)} y2={py(nd.id as number)} stroke="rgba(255,255,255,0.25)" strokeWidth={1.6} /> : null)}
+            {nodes.map((nd) => nd.parent ? <line key={`e${nd.id}`} x1={px(nd.parent as number)} y1={py(nd.parent as number)} x2={px(nd.id as number)} y2={py(nd.id as number)} stroke="rgb(var(--t-ink) / 0.25)" strokeWidth={1.6} /> : null)}
             {spots.map((k) => (
               <g key={`s${k}`} onClick={() => toggle(k)} className="cursor-pointer">
-                <line x1={px(Math.floor(k / 2))} y1={py(Math.floor(k / 2))} x2={px(k)} y2={py(k)} stroke="rgba(255,255,255,0.1)" strokeDasharray="3 4" />
+                <line x1={px(Math.floor(k / 2))} y1={py(Math.floor(k / 2))} x2={px(k)} y2={py(k)} stroke="rgb(var(--t-ink) / 0.1)" strokeDasharray="3 4" />
                 <circle cx={px(k)} cy={py(k)} r={14} fill="transparent" stroke="rgb(var(--accent) / 0.45)" strokeDasharray="3 3" />
                 <text x={px(k)} y={py(k) + 4} textAnchor="middle" fontSize="13" fill="rgb(var(--accent) / 0.7)">+</text>
               </g>
             ))}
             {nodes.map((nd) => (
               <g key={`n${nd.id}`} onClick={() => toggle(nd.id as number)} className="cursor-pointer">
-                <circle cx={px(nd.id as number)} cy={py(nd.id as number)} r={16} fill="#1A1F29" stroke="rgb(var(--accent))" strokeWidth={1.8} />
-                <text x={px(nd.id as number)} y={py(nd.id as number) + 4.5} textAnchor="middle" fontSize="13" fontWeight={600} fill="#E6EDF3" fontFamily="JetBrains Mono, monospace">{nd.label}</text>
+                <circle cx={px(nd.id as number)} cy={py(nd.id as number)} r={16} fill="rgb(var(--t-raise))" stroke="rgb(var(--accent))" strokeWidth={1.8} />
+                <text x={px(nd.id as number)} y={py(nd.id as number) + 4.5} textAnchor="middle" fontSize="13" fontWeight={600} fill="rgb(var(--t-ink))" fontFamily="JetBrains Mono, monospace">{nd.label}</text>
               </g>
             ))}
           </svg>
@@ -146,7 +146,7 @@ export function TreeTypes() {
             <Readout label="height h" value={c.h} />
             <Readout label="leaves" value={c.leaves} />
           </div>
-          <div className="rounded-lg border border-white/[0.07] bg-bg/60 px-3 py-2 text-[12.5px] leading-relaxed text-ink-dim">
+          <div className="rounded-lg border border-ink/[0.07] bg-bg/60 px-3 py-2 text-[12.5px] leading-relaxed text-ink-dim">
             Height {c.h} allows between <span className="text-ink">{c.h + 1}</span> (a chain) and <span className="text-ink">2<sup>{c.h + 1}</sup> − 1 = {2 ** (c.h + 1) - 1}</span> nodes (perfect). A complete tree of height {c.h} has between <span className="text-ink">2<sup>{c.h}</sup> = {2 ** c.h}</span> and {2 ** (c.h + 1) - 1}. Empty (null) child links: <span className="text-ink">n + 1 = {c.nulls}</span>.
           </div>
         </div>
@@ -236,19 +236,19 @@ export function Traversal({ arg = '' }: { arg?: string }) {
       right={<Seg value={order} onChange={setOrder} options={[{ v: 'pre', label: 'Pre' }, { v: 'in', label: 'In' }, { v: 'post', label: 'Post' }, { v: 'level', label: 'Level' }]} />}
       foot={<>Accent = the call running now, faint accent = calls still waiting on the stack, green = already output (with its position). The visit is the only line that prints — its place in the function decides the order.</>}>
       <div className="mb-3 flex flex-wrap gap-1.5">
-        {Object.entries(TRAV_TREES).map(([k, v]) => <button key={k} onClick={() => setTk(k)} className={`rounded-full border px-2.5 py-0.5 text-[11.5px] ${k === tk ? 'border-accent/60 text-accent' : 'border-white/10 text-ink-dim hover:text-ink'}`}>{v.label}</button>)}
+        {Object.entries(TRAV_TREES).map(([k, v]) => <button key={k} onClick={() => setTk(k)} className={`rounded-full border px-2.5 py-0.5 text-[11.5px] ${k === tk ? 'border-accent/60 text-accent' : 'border-ink/10 text-ink-dim hover:text-ink'}`}>{v.label}</button>)}
       </div>
       <div className="grid gap-4 lg:grid-cols-[minmax(0,1.2fr)_minmax(0,1fr)]">
         <div className="min-w-0">
-          <div className="rounded-xl border border-white/[0.06] bg-bg/50 p-2"><TreeView nodes={nodes} colW={48} rowH={64} label="tree being traversed" /></div>
+          <div className="rounded-xl border border-ink/[0.06] bg-bg/50 p-2"><TreeView nodes={nodes} colW={48} rowH={64} label="tree being traversed" /></div>
           <div className="mt-3"><StepBar s={s} /></div>
           <div className="mt-2"><Narration tone={st.visit ? 'mi' : 'ac'}>{st.msg}</Narration></div>
         </div>
         <div className="min-w-0 space-y-3">
           {order !== 'level' ? <Code code={TRAV_CODE[order]} lang="python" active={st.visit ? [printLine] : st.at ? [1] : []} className="!my-0" />
-            : <div className="rounded-xl border border-white/[0.08] bg-[#0B0E13] p-3 text-[13px] text-ink-dim">Level order is not recursive: it uses a <b className="text-ink">queue</b>. Dequeue a node, visit it, enqueue its children left then right. Queue now: <span className="font-mono text-accent">[{st.stack.map((k) => t[k]).join(', ')}]</span></div>}
-          <div className="rounded-lg border border-white/[0.07] bg-bg/60 p-3">
-            <div className="text-[10.5px] uppercase tracking-[0.1em] text-ink-mute">Output</div>
+            : <div className="rounded-xl border border-ink/[0.08] bg-bg-well p-3 text-[13px] text-ink-dim">Level order is not recursive: it uses a <b className="text-ink">queue</b>. Dequeue a node, visit it, enqueue its children left then right. Queue now: <span className="font-mono text-accent">[{st.stack.map((k) => t[k]).join(', ')}]</span></div>}
+          <div className="rounded-lg border border-ink/[0.07] bg-bg/60 p-3">
+            <div className="text-[12.5px] text-ink-mute">Output</div>
             <div className="mt-1 flex min-h-[2rem] flex-wrap gap-1">
               {st.out.map((k, i) => <span key={i} className="pop rounded-md border border-mi/50 bg-mi/15 px-2 py-0.5 font-mono text-[13px] text-ink">{t[k]}</span>)}
             </div>

@@ -10,7 +10,7 @@ const C_KW = new Set('int void char float double long short unsigned signed stru
 const PS_KW = new Set('BEGIN END IF THEN ELSE ELSEIF ENDIF WHILE DO ENDWHILE FOR TO STEP ENDFOR EACH REPEAT UNTIL RETURN SET PRINT READ INPUT OUTPUT CALL FUNCTION PROCEDURE CASE OF OTHERWISE AND OR NOT NULL TRUE FALSE INCREMENT DECREMENT SWAP BREAK DOWNTO INSERT DELETE'.split(' '));
 const ASM_REG = new Set('A B C D E H L M SP PC PSW AX BX CX DX AL AH BL BH CL CH DL DH SI DI BP CS DS ES SS IP R0 R1 R2 R3 R4 R5 R6 R7 DPTR ACC'.split(' '));
 
-const COL = { kw: '#C678DD', bi: '#56B6C2', fn: '#61AFEF', str: '#98C379', num: '#D19A66', com: '#7F848E', reg: '#E5C07B', lbl: '#E06C75' };
+const COL = { kw: 'rgb(var(--t-ckw))', bi: 'rgb(var(--t-deep))', fn: 'rgb(var(--t-cfn))', str: 'rgb(var(--t-mi))', num: 'rgb(var(--t-cnum))', com: 'rgb(var(--t-mute))', reg: 'rgb(var(--t-creg))', lbl: 'rgb(var(--t-clbl))' };
 
 function span(text: string, color: string | null, key: number, italic = false): ReactNode {
   return color ? <span key={key} style={{ color, fontStyle: italic ? 'italic' : undefined }}>{text}</span> : text;
@@ -87,20 +87,20 @@ export const Code = memo(function Code({ code, lang = 'text', title, active = []
     try { navigator.clipboard ? navigator.clipboard.writeText(text).then(done, fallback) : fallback(); } catch { fallback(); }
   };
   return (
-    <div className={`code-block my-4 overflow-hidden rounded-xl border border-white/[0.09] bg-[#0B0E13] ${className}`}>
-      <div className="flex items-center gap-2 border-b border-white/[0.06] px-3 py-1.5 text-[11px]">
-        <span className="flex gap-1"><i className="h-2 w-2 rounded-full bg-white/10" /><i className="h-2 w-2 rounded-full bg-white/10" /><i className="h-2 w-2 rounded-full bg-white/10" /></span>
-        {LABEL[L] && <span className="font-semibold uppercase tracking-[0.12em] text-accent">{LABEL[L]}</span>}
+    <div className={`code-block my-4 overflow-hidden rounded-xl border border-ink/[0.09] bg-bg-well ${className}`}>
+      <div className="flex items-center gap-2 border-b border-ink/[0.06] px-3 py-1.5 text-[11px]">
+        <span className="flex gap-1"><i className="h-2 w-2 rounded-full bg-ink/10" /><i className="h-2 w-2 rounded-full bg-ink/10" /><i className="h-2 w-2 rounded-full bg-ink/10" /></span>
+        {LABEL[L] && <span className="font-semibold text-accent">{LABEL[L]}</span>}
         {title && <span className="truncate text-ink-dim">{title}</span>}
-        <button onClick={copy} className="ml-auto rounded px-1.5 py-0.5 text-ink-mute hover:bg-white/5 hover:text-ink">{copied ? 'Copied' : 'Copy'}</button>
+        <button onClick={copy} className="ml-auto rounded px-1.5 py-0.5 text-ink-mute hover:bg-ink/5 hover:text-ink">{copied ? 'Copied' : 'Copy'}</button>
       </div>
       <pre className="overflow-x-auto py-2.5 font-mono text-[12.8px] leading-[1.62]">
         {lines.map((ln, i) => {
           const on = active.includes(i + 1);
           return (
             <div key={i} className={`flex pr-4 ${on ? 'bg-accent/[0.13]' : ''}`} style={on ? { boxShadow: 'inset 3px 0 0 rgb(var(--accent))' } : undefined}>
-              <span className="w-9 shrink-0 select-none pr-3 text-right text-[11px] leading-[1.62rem] text-white/20" style={{ lineHeight: 'inherit' }}>{i + 1}</span>
-              <code className="whitespace-pre text-[#D7DEE6]">{colourLine(ln, L)}{ln === '' ? ' ' : ''}</code>
+              <span className="w-9 shrink-0 select-none pr-3 text-right text-[11px] leading-[1.62rem] text-ink-mute" style={{ lineHeight: 'inherit' }}>{i + 1}</span>
+              <code className="whitespace-pre text-[rgb(var(--t-code))]">{colourLine(ln, L)}{ln === '' ? ' ' : ''}</code>
             </div>
           );
         })}

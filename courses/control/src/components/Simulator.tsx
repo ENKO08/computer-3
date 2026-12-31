@@ -3,13 +3,13 @@ import { useStore } from '../store/createStore';
 import { SimStore, PZItem, newId, presetState, fitView, itemRoots, Banner } from '../store/sim';
 import { getPlay, setPlay } from '../store/playback';
 import { presetById, PRESETS, PRESET_GROUPS } from '../presets';
-import { SPlane } from './SPlane';
-import { ResponsePlot } from './ResponsePlot';
+import { SPlane, activePole } from './SPlane';
+import { ResponsePlot, Spec } from './ResponsePlot';
 import { MassSpring } from './MassSpring';
 import { Readouts } from './Readouts';
-import { Btn, Seg, Chip, Card, Slider, Icon } from './ui';
+import { Btn, Seg, Slider, Icon, Menu, SwitchRow } from './ui';
 import { fmt } from '../math/format';
-import { InputKind } from '../math/controlMath';
+import { InputKind, poleZetaWn } from '../math/controlMath';
 
 export function loadPreset(store: SimStore, id: string, banner?: Banner | null, animate = true) {
   const p = presetById(id);
@@ -30,54 +30,147 @@ interface Props {
   splaneHeight?: number;
 }
 
-export function Simulator({ store, allowEdit = true, allowMode = true, allowPresets = true, side, readouts = true, splaneHeight = 470 }: Props) {
+export function Simulator({ store, allowEdit = true, allowMode = true, allowPresets = true, side, readouts = true, splaneHeight = 400 }: Props) {
   const mode = useStore(store, (s) => s.mode);
   const banner = useStore(store, (s) => s.banner);
+  const [pinned, setPinned] = useState<Spec>('os');
+  const [hover, setHover] = useState<Spec | null>(null);
   return (
-    <div className="space-y-3">
+    <div className="space-y-5">
       {banner && <LessonBanner store={store} banner={banner} />}
       <Toolbar store={store} allowEdit={allowEdit} allowMode={allowMode} allowPresets={allowPresets} />
-      <div className={`grid gap-3 ${side ? 'xl:grid-cols-[minmax(0,1fr)_minmax(0,1fr)_300px] lg:grid-cols-2' : 'lg:grid-cols-[minmax(0,1fr)_minmax(0,1.04fr)]'}`}>
-        <Card className="overflow-hidden">
-          <div className="flex items-center justify-between px-3.5 pt-2.5 pb-1">
-            <div className="text-[11px] font-semibold uppercase tracking-[0.12em] text-ink-mute">{mode === 'locus' ? 'Root locus · s-plane' : 'Pole–zero map · s-plane'}</div>
-            <ViewButtons store={store} />
-          </div>
-          <div className="px-2 pb-2"><SPlane store={store} height={splaneHeight} /></div>
-          <SPlaneHint store={store} />
-        </Card>
-        <div className="flex min-w-0 flex-col gap-3">
-          <Card className="overflow-hidden">
-            <div className="flex flex-wrap items-center justify-between gap-2 px-3.5 pt-2.5 pb-1">
-              <div className="text-[11px] font-semibold uppercase tracking-[0.12em] text-ink-mute">Time response</div>
-              <ResponseControls store={store} />
-            </div>
-            <div className="px-2 pb-2"><ResponsePlot store={store} height={300} /></div>
-          </Card>
-          <Card className="overflow-hidden">
-            <div className="flex items-center justify-between px-3.5 pt-2.5 pb-1">
-              <div className="text-[11px] font-semibold uppercase tracking-[0.12em] text-ink-mute">Mass–spring–damper, in sync with y(t)</div>
-              <PlayControls store={store} />
-            </div>
-            <div className="px-2 pb-2"><MassSpring store={store} height={146} /></div>
-          </Card>
+      <div className={`grid gap-5 lg:grid-cols-2 ${side ? 'xl:grid-cols-[minmax(0,1fr)_minmax(0,1fr)_300px]' : ''}`}>
+        <Panel title={mode === 'locus' ? 'Root locus' : 'Poles and zeros'} tools={<><GuidesMenu store={store} /><ViewButtons store={store} /></>}
+          note={mode === 'locus' ? <><Key kind="dot" color="rgb(var(--t-co))" />closed-loop poles<Key kind="line" color="rgb(var(--t-co))" />paths as K grows</> : <><Key kind="pole" color="rgb(var(--t-co))" />pole<Key kind="zero" color="rgb(var(--t-mi))" />zero</>}>
+          <div className="px-3"><SPlane store={store} height={splaneHeight} /></div>
+          <PoleStrip store={store} narrow={!!side} />
+        </Panel>
+        <Panel title="Time response" tools={<ResponseControls store={store} narrow={!!side} />} note={<ResponseKey store={store} />}>
+          <div className="px-3"><ResponsePlot store={store} height={splaneHeight} focus={hover ?? pinned} /></div>
+          <SpecStrip store={store} narrow={!!side} shown={hover ?? pinned} pin={setPinned} hover={setHover} />
+        </Panel>
+        {side && <div className="lg:col-span-2 xl:col-span-1 xl:row-span-2">{side}</div>}
+        <div className="min-w-0 lg:col-span-2">
+          <Panel title="The same motion on a spring" tools={<PlayControls store={store} />}>
+            <div className="px-4 pb-4"><MassSpring store={store} height={164} /></div>
+          </Panel>
         </div>
-        {side}
       </div>
       {readouts && <Readouts store={store} />}
     </div>
   );
 }
 
+function Panel({ title, tools, note, children }: { title: string; tools?: ReactNode; note?: ReactNode; children: ReactNode }) {
+  return (
+    <section className="flex min-w-0 flex-col rounded-2xl border border-ink/[0.08] bg-bg-panel">
+      <div className="flex min-h-[60px] flex-wrap items-center justify-between gap-x-3 gap-y-2 px-4 pt-3">
+        <h2 className="text-[16px] font-semibold text-ink">{title}</h2>
+        {tools && <div className="flex flex-wrap items-center gap-1.5">{tools}</div>}
+      </div>
+      {note && <div className="flex min-h-[32px] flex-wrap items-center gap-x-1.5 px-4 pb-2 text-[13px] text-ink-dim">{note}</div>}
+      {children}
+    </section>
+  );
+}
+
+/** A small sample of a mark, for the line under a graph title. */
+function Key({ kind, color }: { kind: 'line' | 'dash' | 'area' | 'dot' | 'pole' | 'zero'; color: string }) {
+  return (
+    <svg viewBox="0 0 22 12" className="ml-3 h-3 w-[22px] first:ml-0" fill="none" stroke={color} strokeWidth="2.5" strokeLinecap="round" aria-hidden>
+      {kind === 'line' && <path d="M2 6h18" />}
+      {kind === 'dash' && <path d="M2 6h5M12 6h5" />}
+      {kind === 'area' && <rect x="2" y="1" width="18" height="10" rx="2" fill={color} fillOpacity=".3" stroke="none" />}
+      {kind === 'dot' && <circle cx="14" cy="6" r="4.5" fill={color} stroke="none" />}
+      {kind === 'pole' && <path d="M9.5 1.5l9 9M18.5 1.5l-9 9" />}
+      {kind === 'zero' && <circle cx="14" cy="6" r="4" />}
+    </svg>
+  );
+}
+
+function ResponseKey({ store }: { store: SimStore }) {
+  const input = useStore(store, (s) => s.input);
+  const err = useStore(store, (s) => s.showError);
+  return <><Key kind="dash" color="rgb(var(--t-deep))" />input<Key kind="line" color="rgb(var(--t-curve))" />output<Key kind="dot" color="rgb(var(--t-ink))" />now{err && input !== 'impulse' && <><Key kind="area" color="rgb(var(--t-pu))" />error</>}</>;
+}
+
+const STRIP = 'mt-3 grid gap-1 border-t border-ink/[0.08] p-2';
+const Figure = ({ value, unit }: { value: string; unit?: string }) => <span className="block whitespace-nowrap text-[20px] font-semibold leading-tight text-ink">{value}{unit && value !== '–' && <span className="ml-1 text-[13px] font-medium text-ink-mute">{unit}</span>}</span>;
+const Sym = ({ b, s }: { b: string; s?: string }) => <span className="mr-1 font-serif text-[15px] italic text-ink">{b}{s && <sub className="text-[10px]">{s}</sub>}</span>;
+
+/** The numbers behind the triangle in the s-plane. */
+function PoleStrip({ store, narrow }: { store: SimStore; narrow: boolean }) {
+  useStore(store, (s) => s.version);
+  const p = activePole(store.get(), store.system());
+  const pair = !!p && Math.abs(p.im) > 1e-9;
+  const g = p && pair ? poleZetaWn(p) : null;
+  const cells: [ReactNode, string, string, string?][] = [
+    [<Sym b="ζ" />, 'damping', g ? fmt(g.zeta, 3) : '–'],
+    [<Sym b="ω" s="n" />, 'natural', g ? fmt(g.wn, 3) : '–', 'rad/s'],
+    [<Sym b="ω" s="d" />, 'damped', g ? fmt(Math.abs(p!.im), 3) : '–', 'rad/s'],
+    p && !pair && p.re < 0 ? [<Sym b="τ" />, 'time constant', fmt(-1 / p.re, 3), 's'] : [<Sym b="σ" />, 'decay', p ? fmt(-p.re, 3) : '–', 's⁻¹'],
+  ];
+  return (
+    <dl className={`${STRIP} ${narrow ? 'grid-cols-2' : 'grid-cols-2 sm:grid-cols-4'}`}>
+      {cells.map(([sym, name, v, unit], i) => (
+        <div key={i} className="min-w-0 px-2.5 py-2">
+          <dt className="mb-0.5 whitespace-nowrap text-[13px] text-ink-dim">{sym}{name}</dt>
+          <dd><Figure value={v} unit={unit} /></dd>
+        </div>
+      ))}
+    </dl>
+  );
+}
+
+/** Step-response numbers. Pointing at one marks it on the curve; pressing it keeps it there. */
+function SpecStrip({ store, narrow, shown, pin, hover }: { store: SimStore; narrow: boolean; shown: Spec; pin: (s: Spec) => void; hover: (s: Spec | null) => void }) {
+  useStore(store, (s) => s.version);
+  const s = store.get();
+  const sys = store.system();
+  const ok = sys.stability.kind === 'stable' && Number.isFinite(sys.final) && Math.abs(sys.final) > 1e-9;
+  if (!ok) {
+    return (
+      <p className={`${STRIP} min-h-[78px] content-center !px-4 text-[14px] leading-relaxed text-ink-dim`}>
+        {sys.stability.kind === 'unstable' ? 'The output keeps growing, so there is no overshoot or settling time to measure.'
+          : sys.stability.kind === 'marginal' ? 'The output never settles, so there is no overshoot or settling time to measure.'
+            : 'The output returns to zero, so overshoot and settling time are not defined.'}
+      </p>
+    );
+  }
+  const i = sys.info;
+  const ts = s.band === 0.02 ? i.ts2 : i.ts5;
+  const num = (v?: number) => (v === undefined || !Number.isFinite(v) ? '–' : fmt(v, 3));
+  const cells: [Spec, string, string, string][] = [
+    ['os', 'Overshoot', num(i.os), '%'],
+    ['tp', 'Peak time', num(i.tp), 's'],
+    ['tr', 'Rise time', num(i.tr1090), 's'],
+    ['ts', 'Settling', num(ts), 's'],
+  ];
+  const step = s.input === 'step';
+  return (
+    <div className={`${STRIP} ${narrow ? 'grid-cols-2' : 'grid-cols-2 sm:grid-cols-4'}`} onPointerLeave={() => hover(null)}>
+      {cells.map(([k, name, v, unit]) => (
+        <button key={k} type="button" aria-pressed={step && shown === k} title={step ? `Show ${name.toLowerCase()} on the graph` : 'Switch to the step response and show it'}
+          onPointerEnter={(e) => { if (step && e.pointerType === 'mouse') hover(k); }}
+          onClick={() => { pin(k); if (!step) store.update({ input: 'step' }); }}
+          className={`min-w-0 rounded-xl px-2.5 py-2 text-left transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-cy ${step && shown === k ? 'bg-gold-tint' : 'hover:bg-bg dark:hover:bg-bg-raise'}`}>
+          <span className="mb-0.5 block whitespace-nowrap text-[13px] leading-[22px] text-ink-dim">{name}</span>
+          <Figure value={v} unit={unit} />
+        </button>
+      ))}
+    </div>
+  );
+}
+
 function LessonBanner({ store, banner }: { store: SimStore; banner: Banner }) {
   return (
-    <div className="reveal flex flex-wrap items-start gap-3 rounded-xl border border-cy/25 bg-gradient-to-r from-cy/[0.08] to-transparent px-4 py-3">
+    <div className="reveal flex flex-wrap items-start gap-3 rounded-xl border border-cy/25 bg-brand-tint px-4 py-3">
       <div className="min-w-0 flex-1">
-        <div className="text-[11px] font-semibold uppercase tracking-[0.12em] text-cy">From the lesson · {banner.title}</div>
+        <div className="text-[12.5px] font-semibold text-cy">From the lesson: {banner.title}</div>
         <p className="mt-1 text-[13.5px] leading-relaxed text-ink/90">{banner.text}</p>
       </div>
       <div className="flex gap-2">
-        {banner.back && <a href={banner.back} className="inline-flex items-center gap-1 rounded-lg border border-white/10 px-3 py-1.5 text-[13px] text-ink hover:bg-white/5">{Icon.back}{banner.backLabel ?? 'Back to lesson'}</a>}
+        {banner.back && <a href={banner.back} className="inline-flex items-center gap-1 rounded-lg border border-ink/10 px-3 py-1.5 text-[13px] text-ink hover:bg-ink/5">{Icon.back}{banner.backLabel ?? 'Back to lesson'}</a>}
         <Btn tone="quiet" onClick={() => store.update({ banner: null })} aria-label="Dismiss">{Icon.cross}</Btn>
       </div>
     </div>
@@ -99,13 +192,13 @@ function Toolbar({ store, allowEdit, allowMode, allowPresets }: { store: SimStor
   const canPole = (k: number) => nPoles + k <= 8;
   const canZero = (k: number) => nZeros + k <= nPoles;
   return (
-    <div className="flex flex-wrap items-center gap-2 rounded-xl border border-white/[0.08] bg-bg-panel px-3 py-2">
+    <div className="flex flex-wrap items-center gap-2.5">
       {allowMode && (
         <Seg value={s.mode} onChange={(m) => store.update({ mode: m, view: s.view, selected: null })} options={[{ v: 'pz', label: 'Pole–zero', title: 'Place the closed-loop poles and zeros of T(s)' }, { v: 'locus', label: 'Root locus', title: 'Place open-loop poles and zeros; vary K' }]} />
       )}
       {allowPresets && (
         <select
-          className="max-w-[15rem] rounded-lg border border-white/10 bg-bg px-2 py-1.5 text-[13px] text-ink outline-none focus:border-cy/50"
+          className="h-10 order-last w-full rounded-lg border border-ink/10 bg-bg-panel px-3 text-[14px] sm:order-none sm:w-[17rem] text-ink outline-none focus:border-cy/50"
           value={s.presetId ?? ''}
           onChange={(e) => e.target.value && loadPreset(store, e.target.value, s.banner)}
           aria-label="Load an example from the notes"
@@ -119,24 +212,45 @@ function Toolbar({ store, allowEdit, allowMode, allowPresets }: { store: SimStor
         </select>
       )}
       {allowEdit && (
-        <div className="flex flex-wrap items-center gap-1">
-          <Btn onClick={() => add('pole', 'real')} disabled={!canPole(1)} title="Add a real pole"><span className="text-co">×</span> pole</Btn>
-          <Btn onClick={() => add('pole', 'pair')} disabled={!canPole(2)} title="Add a complex-conjugate pole pair"><span className="text-co">××</span> pair</Btn>
-          <Btn onClick={() => add('zero', 'real')} disabled={!canZero(1)} title="Add a real zero"><span className="text-mi">○</span> zero</Btn>
-          <Btn onClick={() => add('zero', 'pair')} disabled={!canZero(2)} title="Add a complex zero pair"><span className="text-mi">○○</span> pair</Btn>
-          <Btn tone="danger" onClick={() => store.update({ items: s.items.filter((i) => i.id !== s.selected), selected: null })} disabled={!sel || sel.locked} title="Delete the selected pole or zero">{Icon.trash}</Btn>
+        <div className="ml-auto flex items-center gap-2">
+          {sel && !sel.locked && <Btn tone="danger" className="h-10" onClick={() => store.update({ items: s.items.filter((i) => i.id !== s.selected), selected: null })}>{Icon.trash}Delete {sel.type}</Btn>}
+          <Menu main label={<>{Icon.plus}Add</>} closeOnPick width="w-56">
+            <AddRow kind="pole" label="Pole" disabled={!canPole(1)} onClick={() => add('pole', 'real')} />
+            <AddRow kind="pole" pair label="Pair of poles" disabled={!canPole(2)} onClick={() => add('pole', 'pair')} />
+            <AddRow kind="zero" label="Zero" disabled={!canZero(1)} onClick={() => add('zero', 'real')} />
+            <AddRow kind="zero" pair label="Pair of zeros" disabled={!canZero(2)} onClick={() => add('zero', 'pair')} />
+            {!canZero(1) && <p className="px-2.5 pb-1.5 pt-1 text-[12.5px] leading-snug text-ink-mute">A system needs at least as many poles as zeros.</p>}
+          </Menu>
         </div>
       )}
-      <div className="ml-auto flex flex-wrap items-center gap-1.5">
-        <Chip on={s.showZeta} onClick={() => store.update({ showZeta: !s.showZeta })} color="ink" title="Constant damping-ratio rays">ζ rays</Chip>
-        <Chip on={s.showWn} onClick={() => store.update({ showWn: !s.showWn })} color="ink" title="Constant natural-frequency circles">ωn circles</Chip>
-        <Chip on={s.showSigma} onClick={() => store.update({ showSigma: !s.showSigma })} color="cy" title="Settling-time lines σ = −4/ts">ts lines</Chip>
-        <Chip on={s.showGeometry} onClick={() => store.update({ showGeometry: !s.showGeometry })} color="au" title="Show σ, ωd, ωn and θ for the dominant pole">geometry</Chip>
-        {s.mode === 'locus' && <Chip on={s.showLocusRules} onClick={() => store.update({ showLocusRules: !s.showLocusRules })} color="co" title="Asymptotes, break points, jω crossings, departure angles">rules</Chip>}
-        {s.mode === 'pz' && <Chip on={s.normalize} onClick={() => store.update({ normalize: !s.normalize })} color="mi" title="Scale T(s) so that T(0) = 1">DC gain = 1</Chip>}
-      </div>
       {s.mode === 'locus' && <KControl store={store} />}
     </div>
+  );
+}
+
+function AddRow({ kind, pair, label, disabled, onClick }: { kind: 'pole' | 'zero'; pair?: boolean; label: string; disabled: boolean; onClick: () => void }) {
+  const color = kind === 'pole' ? 'rgb(var(--t-co))' : 'rgb(var(--t-mi))';
+  const mark = (y: number) => (kind === 'pole' ? <path key={y} d={`M8 ${y - 3}l6 6M14 ${y - 3}l-6 6`} /> : <circle key={y} cx="11" cy={y} r="3.2" />);
+  return (
+    <button type="button" disabled={disabled} onClick={onClick} className="flex w-full items-center gap-2.5 rounded-lg px-2.5 py-2 text-left text-[14px] text-ink hover:bg-[rgb(var(--t-menuhover))] focus-visible:outline focus-visible:outline-2 focus-visible:outline-cy disabled:pointer-events-none disabled:opacity-40">
+      <svg viewBox="0 0 22 22" className="h-[22px] w-[22px]" fill="none" stroke={color} strokeWidth="2" strokeLinecap="round" aria-hidden>{(pair ? [5.5, 16.5] : [11]).map(mark)}</svg>
+      {label}
+    </button>
+  );
+}
+
+function GuidesMenu({ store }: { store: SimStore }) {
+  const s = useStore(store, (x) => x);
+  return (
+    <Menu label="Guides" align="left" width="w-72">
+      <SwitchRow on={s.showGeometry} onChange={(v) => store.update({ showGeometry: v })} label="Pole triangle" hint="σ, ωd, ωn and θ for one pole" />
+      <SwitchRow on={s.showZeta} onChange={(v) => store.update({ showZeta: v })} label="Damping rays" hint="Same ζ all along a ray" />
+      <SwitchRow on={s.showWn} onChange={(v) => store.update({ showWn: v })} label="Frequency circles" hint="Same ωn all round a circle" />
+      <SwitchRow on={s.showSigma} onChange={(v) => store.update({ showSigma: v })} label="Settling-time lines" hint="Poles further left settle sooner" />
+      {s.mode === 'locus'
+        ? <SwitchRow on={s.showLocusRules} onChange={(v) => store.update({ showLocusRules: v })} label="Sketching rules" hint="Asymptotes, break points, crossings and angles" />
+        : <SwitchRow on={s.normalize} onChange={(v) => store.update({ normalize: v })} label="Final value of 1" hint="Scales T(s) so that T(0) = 1" />}
+    </Menu>
   );
 }
 
@@ -159,12 +273,12 @@ function KControl({ store }: { store: SimStore }) {
     raf.current = requestAnimationFrame(tick);
   };
   return (
-    <div className="flex w-full flex-wrap items-center gap-3 border-t border-white/[0.06] pt-2">
+    <div className="flex w-full flex-wrap items-center gap-x-4 gap-y-2 rounded-2xl border border-ink/[0.08] bg-bg-panel px-4 py-3">
       <div className="min-w-[16rem] flex-1">
         <Slider value={K} min={0} max={kMax} log onChange={(v) => { cancelAnimationFrame(raf.current); setSweeping(false); store.update({ K: v }); }} label={<span className="font-serif italic text-[15px] text-ink">K</span>} display={fmt(K, 4)} accent="co" />
       </div>
       <Btn onClick={sweep} title="Sweep K from 0 to its maximum">{sweeping ? Icon.pause : Icon.sweep}{sweeping ? 'Stop' : 'Sweep K'}</Btn>
-      <span className="text-[12px] text-ink-mute">Drag along the locus to set K directly.</span>
+      <span className="text-[13px] text-ink-mute">Or drag along a path in the graph.</span>
     </div>
   );
 }
@@ -181,35 +295,26 @@ function ViewButtons({ store }: { store: SimStore }) {
     store.animateTo({ view: fitView(pts, sys.zeros) }, 450);
   };
   return (
-    <div className="flex items-center gap-1">
-      <Btn tone="quiet" className="!px-1.5" onClick={() => zoom(1 / 1.35)} title="Zoom in (or Ctrl + scroll)">{Icon.plus}</Btn>
-      <Btn tone="quiet" className="!px-1.5" onClick={() => zoom(1.35)} title="Zoom out">{Icon.minus}</Btn>
-      <Btn tone="quiet" className="!px-1.5" onClick={fit} title="Fit poles and zeros">{Icon.fit}</Btn>
+    <div className="flex items-center">
+      <Btn tone="quiet" className="h-9 w-9 !px-0" onClick={() => zoom(1 / 1.35)} title="Zoom in (or Ctrl + scroll)" aria-label="Zoom in">{Icon.plus}</Btn>
+      <Btn tone="quiet" className="h-9 w-9 !px-0" onClick={() => zoom(1.35)} title="Zoom out" aria-label="Zoom out">{Icon.minus}</Btn>
+      <Btn tone="quiet" className="h-9 w-9 !px-0" onClick={fit} title="Fit poles and zeros" aria-label="Fit poles and zeros">{Icon.fit}</Btn>
     </div>
   );
 }
 
-function SPlaneHint({ store }: { store: SimStore }) {
-  const mode = useStore(store, (s) => s.mode);
-  return (
-    <p className="border-t border-white/[0.06] px-3.5 py-2 text-[11.5px] leading-relaxed text-ink-mute">
-      {mode === 'pz'
-        ? 'Drag a pole to move its conjugate with it. Drag a pair onto the real axis for critical damping, and past it to split into two real poles. Drag the background to pan.'
-        : 'Drag open-loop poles (×) and zeros (○) to reshape the locus. Dots are the closed-loop poles at the current K. Asymptotes, break points and jω crossings are computed live.'}
-    </p>
-  );
-}
-
-function ResponseControls({ store }: { store: SimStore }) {
+function ResponseControls({ store, narrow }: { store: SimStore; narrow: boolean }) {
   const input = useStore(store, (s) => s.input);
   const band = useStore(store, (s) => s.band);
   const err = useStore(store, (s) => s.showError);
   return (
-    <div className="flex flex-wrap items-center gap-1.5">
-      <Seg size="sm" value={input} onChange={(v: InputKind) => store.update({ input: v })} options={[{ v: 'step', label: 'Step' }, { v: 'impulse', label: 'Impulse' }, { v: 'ramp', label: 'Ramp' }, { v: 'parabola', label: '½t²' }]} />
-      <Seg size="sm" value={band === 0.02 ? '2' : '5'} onChange={(v) => store.update({ band: v === '2' ? 0.02 : 0.05 })} options={[{ v: '2', label: '±2 %' }, { v: '5', label: '±5 %' }]} />
-      <Chip on={err} onClick={() => store.update({ showError: !err })} color="pu">e(t)</Chip>
-    </div>
+    <>
+      <Seg size="sm" value={input} onChange={(v: InputKind) => store.update({ input: v })} options={[{ v: 'step', label: 'Step' }, { v: 'impulse', label: 'Impulse' }, { v: 'ramp', label: 'Ramp' }, { v: 'parabola', label: '½t²', title: 'Parabola' }]} />
+      <Menu label={narrow ? Icon.tune : <><span className="sm:hidden">{Icon.tune}</span><span className="hidden sm:inline">Options</span></>} name="Options">
+        <SwitchRow on={err} onChange={(v) => store.update({ showError: v })} label="Shade the error" hint="The gap between input and output" />
+        <SwitchRow on={band === 0.05} onChange={(v) => store.update({ band: v ? 0.05 : 0.02 })} label="Settle within ±5%" hint="Off uses the usual ±2%" />
+      </Menu>
+    </>
   );
 }
 

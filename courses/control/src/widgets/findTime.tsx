@@ -56,7 +56,7 @@ export function FindTimeWidget({ initial = 'k' }: { initial?: string }) {
   const ratio = zeta / Math.sqrt(1 - zeta * zeta);
   const p1 = -m.c1 / 2 + Math.sqrt(Math.max(0, m.c1 * m.c1 / 4 - m.c0)), p2 = -m.c1 / 2 - Math.sqrt(Math.max(0, m.c1 * m.c1 / 4 - m.c0));
   return (
-    <figure className="not-prose my-6 rounded-xl border border-white/[0.08] bg-bg-panel p-3">
+    <figure className="not-prose my-6 rounded-xl border border-ink/[0.08] bg-bg-panel p-3">
       <div className="flex flex-wrap items-center gap-2">
         <Seg value={sys} onChange={setSys} size="sm" options={[{ v: 'k', label: 'gain K' }, { v: 'kt', label: 'rate feedback' }, { v: 'h', label: 'sensor gain H' }]} />
       </div>

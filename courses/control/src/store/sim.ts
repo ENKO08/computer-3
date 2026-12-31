@@ -368,4 +368,7 @@ export function presetState(p: Preset): Partial<SimState> {
   };
 }
 
-export const simStore = createSimStore();
+/** The full-size simulator starts without guide lines; the Guides menu brings them back. */
+export const CLEAR_VIEW: Partial<SimState> = { showZeta: false, showWn: false, showSigma: false };
+
+export const simStore = createSimStore(CLEAR_VIEW);

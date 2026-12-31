@@ -185,11 +185,11 @@ function drawXS(svg, VGS, VDS, Vt, kn, lam) {
   ${ch}
   <rect x="${g.x0}" y="102" width="${g.x1 - g.x0}" height="10" fill="#9fb6d9"/>
   <rect x="${g.x0}" y="62" width="${g.x1 - g.x0}" height="40" rx="3" fill="#e5484d"/>
-  <rect x="120" y="40" width="40" height="72" fill="#7aa3ff"/><rect x="480" y="40" width="40" height="72" fill="#7aa3ff"/><rect x="300" y="22" width="40" height="40" fill="#7aa3ff"/>
-  <g fill="#e6f3f1" font-family="Inter,sans-serif" font-size="13" font-weight="600">
+  <rect x="120" y="40" width="40" height="72" fill="var(--metal)"/><rect x="480" y="40" width="40" height="72" fill="var(--metal)"/><rect x="300" y="22" width="40" height="40" fill="var(--metal)"/>
+  <g fill="var(--ink)" font-family="Inter,sans-serif" font-size="13" font-weight="600">
   <text x="140" y="32" text-anchor="middle">Source</text><text x="320" y="16" text-anchor="middle">Gate  v<tspan font-size="10" dy="3">GS</tspan><tspan dy="-3"> = ${VGS.toFixed(2)} V</tspan></text><text x="500" y="32" text-anchor="middle">Drain  v<tspan font-size="10" dy="3">DS</tspan><tspan dy="-3"> = ${VDS.toFixed(2)} V</tspan></text>
   <text x="140" y="139" text-anchor="middle" fill="#06221f">n+</text><text x="500" y="139" text-anchor="middle" fill="#06221f">n+</text>
-  <text x="320" y="87" text-anchor="middle">n+ polysilicon gate</text>
+  <text x="320" y="87" text-anchor="middle" fill="#0E1117">n+ polysilicon gate</text>
   <text x="320" y="228" text-anchor="middle" fill="#c4dcd9" font-weight="500">p-type substrate (body)</text>
   ${Vov > 0 ? `<text x="320" y="${170 + (VDS >= Vov ? 0 : 6)}" text-anchor="middle" fill="#ffd166">${VDS >= Vov ? 'channel pinched off at the drain end' : 'inversion-layer channel'}</text>` : `<text x="320" y="170" text-anchor="middle" fill="#c4dcd9" font-weight="500">no channel: v<tspan font-size="10" dy="3">GS</tspan><tspan dy="-3"> below V</tspan><tspan font-size="10" dy="3">t</tspan></text>`}
   </g>
@@ -1158,7 +1158,7 @@ L['fabrication'] = {
       if (st >= 7) { x += R2(20, 780, 74, 116, col.ild, 7, 'opacity=".45"') + R2(20, 160, 116, 150, col.ild, 7, 'opacity=".45"') + R2(220, 530, 116, 150, col.ild, 7, 'opacity=".45"') + R2(590, 780, 116, 150, col.ild, 7, 'opacity=".45"'); cts.forEach(c => x += R2(c - 7, c + 7, 74, 150, col.w, 7) + R2(c - 22, c + 22, 56, 74, col.m1, 7)); }
       if (st >= 8) { x += R2(20, 780, 30, 56, col.ild, 8, 'opacity=".35"') + [265, 635].map(c => R2(c - 7, c + 7, 36, 56, col.w, 8)).join('') + R2(250, 650, 18, 36, col.m2, 8); }
       const lab = [[140, 300, 'p-type substrate'], st >= 1 ? [620, 238, 'n-well'] : null, st >= 4 ? [190, 110, 'NMOS gate'] : null, st >= 4 ? [560, 110, 'PMOS gate'] : null, st >= 5 ? [110, 196, 'n+'] : null, st >= 5 ? [265, 196, 'n+'] : null, st >= 6 ? [480, 196, 'p+'] : null, st >= 6 ? [635, 196, 'p+'] : null, st >= 2 && st < 7 ? [400, 205, 'trench oxide'] : null, st >= 7 ? [110, 50, 'GND'] : null, st >= 7 ? [355, 50, 'GND'] : null, st >= 7 ? [480, 50, 'V<tspan font-size="9" dy="3">DD</tspan>'] : null, st >= 7 ? [725, 50, 'V<tspan font-size="9" dy="3">DD</tspan>'] : null, st >= 8 ? [450, 14, 'output (metal 2)'] : null].filter(Boolean);
-      $('#fb-x').innerHTML = x + `<g font-family="Inter,sans-serif" font-size="12.5" fill="var(--ink)" text-anchor="middle" paint-order="stroke" stroke="var(--bg)" stroke-width="3">${lab.map(([a, b, t]) => `<text x="${a}" y="${b}">${t}</text>`).join('')}</g>`;
+      $('#fb-x').innerHTML = x + `<g font-family="Inter,sans-serif" font-size="12.5" fill="var(--on-chip, var(--ink))" text-anchor="middle" paint-order="stroke" stroke="var(--chip-halo, var(--bg))" stroke-width="3">${lab.map(([a, b, t]) => `<text x="${a}" y="${b}">${t}</text>`).join('')}</g>`;
       // top view (layout)
       let t = `<rect x="20" y="10" width="760" height="190" fill="var(--panel)"/>`;
       if (st >= 1) t += `<rect x="400" y="18" width="372" height="174" fill="${col.well}" opacity=".45"${hi(1)}/>`;

@@ -11,7 +11,7 @@ import { MatrixView, VecView, Picker, Row, Sub, Note, fmt, type Tone } from './c
 const Bar = ({ label, v, max, tone }: { label: ReactNode; v: number; max: number; tone: string }) => (
   <div className="grid grid-cols-[8.5rem_minmax(0,1fr)_5.5rem] items-center gap-2 text-[12px]">
     <span className="text-ink-dim">{label}</span>
-    <div className="h-3 rounded bg-white/[0.05]"><div className="h-3 rounded" style={{ width: `${Math.max(0.6, (100 * v) / max)}%`, background: tone }} /></div>
+    <div className="h-3 rounded bg-ink/[0.05]"><div className="h-3 rounded" style={{ width: `${Math.max(0.6, (100 * v) / max)}%`, background: tone }} /></div>
     <span className="text-right font-mono text-ink">{fmt(v, 3)}</span>
   </div>
 );
@@ -64,13 +64,13 @@ export function LULab({ arg }: { arg: string }) {
         <StepBar s={s} />
         <Narration tone={st.phase === 'x' ? 'mi' : st.phase === 'z' ? 'au' : 'ac'}><Inline text={st.note} /></Narration>
       </div>
-      <div className="mt-4 rounded-lg border border-white/[0.07] bg-bg/50 p-3">
+      <div className="mt-4 rounded-lg border border-ink/[0.07] bg-bg/50 p-3">
         <Row className="mb-2"><Sub>Operation counts (leading terms, Lecture 1.3)</Sub><div className="w-64"><Slider value={n} min={2} max={200} step={1} onChange={(v) => setN(Math.round(v))} label="n" display={`n = ${n}`} /></div></Row>
         <div className="flex flex-col gap-1.5">
-          <Bar label="Gauss, one system" v={cost.gaussSolve(n)} max={cost.gaussInverse(n)} tone="#58C4DD" />
-          <Bar label="LU, one system" v={cost.luSolve(n)} max={cost.gaussInverse(n)} tone="#FF7EB6" />
-          <Bar label="Gauss, inverse" v={cost.gaussInverse(n)} max={cost.gaussInverse(n)} tone="#58C4DD" />
-          <Bar label="LU, inverse" v={cost.luInverse(n)} max={cost.gaussInverse(n)} tone="#FF7EB6" />
+          <Bar label="Gauss, one system" v={cost.gaussSolve(n)} max={cost.gaussInverse(n)} tone="rgb(var(--t-blue))" />
+          <Bar label="LU, one system" v={cost.luSolve(n)} max={cost.gaussInverse(n)} tone="rgb(var(--t-deep))" />
+          <Bar label="Gauss, inverse" v={cost.gaussInverse(n)} max={cost.gaussInverse(n)} tone="rgb(var(--t-blue))" />
+          <Bar label="LU, inverse" v={cost.luInverse(n)} max={cost.gaussInverse(n)} tone="rgb(var(--t-deep))" />
         </div>
         <div className="mt-2 text-[12px] text-ink-dim"><Inline text={`For the inverse, Gauss needs $n^4/3 + n^3/2$ and LU needs $4n^3/3$: at $n = ${n}$ LU is about ${fmt(cost.gaussInverse(n) / cost.luInverse(n), 3)} times faster.`} /></div>
       </div>
@@ -263,7 +263,7 @@ export function TridiagLab({ arg }: { arg: string }) {
         <StepBar s={s} />
         <Narration tone={phase === 'done' ? 'mi' : phase === 'lu' ? 'ac' : 'au'}><Inline text={note} /></Narration>
       </div>
-      <div className="mt-3 grid gap-1.5 rounded-lg border border-white/[0.07] bg-bg/50 p-3">
+      <div className="mt-3 grid gap-1.5 rounded-lg border border-ink/[0.07] bg-bg/50 p-3">
         <Sub>Operations for an n × n tridiagonal system</Sub>
         {[10, 100, 1000].map((m) => (
           <div key={m} className="grid grid-cols-[4rem_1fr_1fr] gap-2 font-mono text-[12px]">

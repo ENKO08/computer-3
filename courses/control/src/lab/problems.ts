@@ -14,9 +14,9 @@ export const TOPICS: { id: Topic; label: string; lessons: string[]; midsem?: boo
   { id: 'stability', label: 'Stability & Routh', lessons: ['stability', 'routh', 'routh-special'] },
   { id: 'sse', label: 'Steady-state error', lessons: ['sse', 'error-constants', 'disturbance-sensitivity'] },
   { id: 'locus', label: 'Root locus & compensation', lessons: ['root-locus', 'root-locus-examples', 'compensation'] },
-  { id: 'midsem-bd', label: 'Midsem · feedback diagrams', lessons: ['block-diagrams', 'bd-practice'], midsem: true },
-  { id: 'midsem-time', label: 'Midsem · finding the time', lessons: ['find-the-time', 'specs'], midsem: true },
-  { id: 'midsem-rlc', label: 'Midsem · RLC circuits', lessons: ['rlc-impedance', 'transfer-functions'], midsem: true },
+  { id: 'midsem-bd', label: 'Midsem: feedback diagrams', lessons: ['block-diagrams', 'bd-practice'], midsem: true },
+  { id: 'midsem-time', label: 'Midsem: finding the time', lessons: ['find-the-time', 'specs'], midsem: true },
+  { id: 'midsem-rlc', label: 'Midsem: RLC circuits', lessons: ['rlc-impedance', 'transfer-functions'], midsem: true },
 ];
 
 /** A numeric answer, accepted within tol (relative, default 2 %) or abs. */

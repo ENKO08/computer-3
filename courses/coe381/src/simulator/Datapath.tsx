@@ -226,7 +226,7 @@ export function Datapath({ state, prev, stepId, ms }: { state: CpuState; prev: C
       </text>
 
       {/* chip edge */}
-      <rect x={300} y={18} width={700} height={578} rx={10} fill="#10151c" stroke="var(--color-mute)" strokeWidth={1.5} strokeDasharray="2 5" />
+      <rect x={300} y={18} width={700} height={578} rx={10} fill="rgb(var(--t-tint))" stroke="var(--color-mute)" strokeWidth={1.5} strokeDasharray="2 5" />
       <Label x={316} y={582} fill="var(--color-mute)">Microprocessor</Label>
 
       {/* external buses */}

@@ -65,14 +65,14 @@ function Disc({ k, a0, b0 }: { k: string; a0: number; b0: number }) {
       <div className="grid gap-4 lg:grid-cols-[minmax(0,1fr)_250px]">
         <div className="min-w-0">
           <Plot xr={xr} yr={[0, Math.max(...ps) * 1.3]} h={150} xticks={xs.length <= 12 ? xs.map((v) => ({ v, label: fx(v) })) : undefined} yl="f(x)"
-            bars={xs.map((v, i) => ({ x: v, y: ps[i], w: bw, color: lit(v) ? ACC : 'rgba(255,255,255,0.22)', opacity: 0.85, label: pf(ps[i]) }))}
+            bars={xs.map((v, i) => ({ x: v, y: ps[i], w: bw, color: lit(v) ? ACC : 'rgb(var(--t-ink) / 0.22)', opacity: 0.85, label: pf(ps[i]) }))}
             vlines={iv ? [] : [{ v: x, color: CY }]} onPointer={(vx, _y, kind) => onP(vx, kind)} />
           <Plot xr={xr} yr={[0, 1.12]} h={190} xticks={xs.length <= 12 ? xs.map((v) => ({ v, label: fx(v) })) : undefined} yticks={[0, 0.25, 0.5, 0.75, 1]} xl="x" yl="F(x)"
             steps={[{ pts: steps, color: ACC }]}
-            hlines={iv ? [{ v: F(b) - (rb === 'open' ? pAt(b) : 0), color: CY }, { v: F(a) - (la === 'closed' ? pAt(a) : 0), color: CY }] : [{ v: F(x), color: CY, label: `F(${fx(x)}) = ${pf(F(x))}` }, { v: 1, color: 'rgba(255,255,255,0.18)' }]}
+            hlines={iv ? [{ v: F(b) - (rb === 'open' ? pAt(b) : 0), color: CY }, { v: F(a) - (la === 'closed' ? pAt(a) : 0), color: CY }] : [{ v: F(x), color: CY, label: `F(${fx(x)}) = ${pf(F(x))}` }, { v: 1, color: 'rgb(var(--t-ink) / 0.18)' }]}
             vlines={iv ? [{ v: a, color: CY, label: 'a' }, { v: b, color: CY, label: 'b' }] : [{ v: x, color: CY }]}
             dots={iv ? [] : [{ x, y: F(x), r: 5, color: CY }]}
-            extra={(S) => steps.slice(1).map(([vx, Fv], i) => <text key={i} x={S.x(vx) + 5} y={S.y((Fv + steps[i][1]) / 2) + 4} fontSize="10.5" fill="#AAB4BF" fontFamily="JetBrains Mono, monospace">+{pf(Fv - steps[i][1])}</text>)}
+            extra={(S) => steps.slice(1).map(([vx, Fv], i) => <text key={i} x={S.x(vx) + 5} y={S.y((Fv + steps[i][1]) / 2) + 4} fontSize="10.5" fill="rgb(var(--t-dim))" fontFamily="JetBrains Mono, monospace">+{pf(Fv - steps[i][1])}</text>)}
             onPointer={(vx, _y, kind) => onP(vx, kind)} />
         </div>
         <div className="space-y-2">
@@ -92,11 +92,11 @@ function Disc({ k, a0, b0 }: { k: string; a0: number; b0: number }) {
               </div>
               <Slider label="a" value={a} min={xr[0]} max={xr[1]} step={0.05} onChange={setA} display={fx(a)} />
               <Slider label="b" value={b} min={xr[0]} max={xr[1]} step={0.05} onChange={setB} display={fx(b)} />
-              <div className="overflow-x-auto rounded-lg border border-white/[0.07] bg-bg/50 px-2 py-1.5 text-[12.5px]"><Tex>{formula}</Tex></div>
+              <div className="overflow-x-auto rounded-lg border border-ink/[0.07] bg-bg/50 px-2 py-1.5 text-[12.5px]"><Tex>{formula}</Tex></div>
               <Readout label="probability" value={both(Math.max(0, ivP))} tone="ac" />
             </>
           )}
-          <div className="rounded-lg border border-white/[0.07] bg-bg/50 px-3 py-2 font-mono text-[11.5px] leading-relaxed text-ink-dim">
+          <div className="rounded-lg border border-ink/[0.07] bg-bg/50 px-3 py-2 font-mono text-[11.5px] leading-relaxed text-ink-dim">
             {steps.map(([vx, Fv], i) => <div key={i}>{i === 0 ? `x < ${fx(steps[1]?.[0] ?? 0)}` : i === steps.length - 1 ? `x ≥ ${fx(vx)}` : `${fx(vx)} ≤ x < ${fx(steps[i + 1][0])}`}: <span style={{ color: i === 0 ? undefined : ACC }}>F = {pf(Fv)}</span></div>)}
           </div>
         </div>
@@ -124,11 +124,11 @@ function Cont({ k, a0, b0 }: { k: string; a0: number; b0: number }) {
         <div className="min-w-0">
           <Plot xr={d.xr} yr={d.yr} h={160} yl="f(x)"
             areas={[{ pts: iv ? piece(A, B) : piece(d.xr[0], x), color: ACC, opacity: 0.4 }]}
-            series={[{ pts: sample(d.f, d.xr[0], d.xr[1], 500), color: '#E6EDF3', width: 2 }]}
+            series={[{ pts: sample(d.f, d.xr[0], d.xr[1], 500), color: 'rgb(var(--t-ink))', width: 2 }]}
             vlines={iv ? [{ v: A, color: CY }, { v: B, color: CY }] : [{ v: x, color: CY }]} onPointer={(vx, _y, kind) => onP(vx, kind)} />
           <Plot xr={d.xr} yr={[0, 1.12]} h={190} yticks={[0, 0.25, 0.5, 0.75, 1]} xl="x" yl="F(x)"
             series={[{ pts: sample(F, d.xr[0], d.xr[1], 500), color: ACC, width: 2.4 }]}
-            hlines={iv ? [{ v: F(B), color: CY }, { v: F(A), color: CY }] : [{ v: F(x), color: CY, label: `F(${fx(x)}) = ${n4(F(x))}` }, { v: 1, color: 'rgba(255,255,255,0.18)' }]}
+            hlines={iv ? [{ v: F(B), color: CY }, { v: F(A), color: CY }] : [{ v: F(x), color: CY, label: `F(${fx(x)}) = ${n4(F(x))}` }, { v: 1, color: 'rgb(var(--t-ink) / 0.18)' }]}
             vlines={iv ? [{ v: A, color: CY, label: 'a' }, { v: B, color: CY, label: 'b' }] : [{ v: x, color: CY }]}
             dots={iv ? [{ x: A, y: F(A), r: 4, color: CY }, { x: B, y: F(B), r: 4, color: CY }] : [{ x, y: F(x), r: 5, color: CY }]}
             extra={iv ? (S) => <g><line x1={S.x(B) + 10} x2={S.x(B) + 10} y1={S.y(F(A))} y2={S.y(F(B))} stroke={ACC} strokeWidth={2.5} /><text x={S.x(B) + 16} y={(S.y(F(A)) + S.y(F(B))) / 2 + 4} fontSize="11.5" fill={ACC} fontFamily="JetBrains Mono, monospace">{n4(F(B) - F(A))}</text></g> : undefined}
@@ -136,7 +136,7 @@ function Cont({ k, a0, b0 }: { k: string; a0: number; b0: number }) {
         </div>
         <div className="space-y-2">
           <Seg size="sm" value={iv ? 'iv' : 'x'} onChange={(v) => setIv(v === 'iv')} options={[{ v: 'x', label: 'Read F(x)' }, { v: 'iv', label: 'An interval' }]} />
-          <div className="overflow-x-auto rounded-lg border border-white/[0.07] bg-bg/50 px-2 py-1.5 text-[13px]"><Tex>{d.Ftex ?? 'F(x)'}</Tex></div>
+          <div className="overflow-x-auto rounded-lg border border-ink/[0.07] bg-bg/50 px-2 py-1.5 text-[13px]"><Tex>{d.Ftex ?? 'F(x)'}</Tex></div>
           {!iv ? (
             <>
               <Slider label="x" value={x} min={d.xr[0]} max={d.xr[1]} step={st} onChange={setX} display={fx(x)} />

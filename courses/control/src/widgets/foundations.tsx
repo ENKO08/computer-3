@@ -4,8 +4,8 @@ import { Tex } from '../components/Tex';
 import { Slider, Seg, Btn } from '../components/ui';
 import { fmt, fmtTeX } from '../math/format';
 
-const CY = '#58C4DD', AU = '#F0C674', CO = '#FC6255', MI = '#83C167', PU = '#C9A6DA';
-const GRID = 'rgba(255,255,255,0.06)', AXIS = 'rgba(230,237,243,0.35)', TXT = 'rgba(230,237,243,0.6)';
+const CY = 'rgb(var(--t-deep))', AU = 'rgb(var(--t-au))', CO = 'rgb(var(--t-co))', MI = 'rgb(var(--t-mi))', PU = 'rgb(var(--t-pu))';
+const GRID = 'rgb(var(--t-ink) / 0.06)', AXIS = 'rgb(var(--t-ink) / 0.35)', TXT = 'rgb(var(--t-ink) / 0.6)';
 
 function useSvgPoint(ref: React.RefObject<SVGSVGElement>, vb: { w: number; h: number }) {
   return (e: React.PointerEvent) => {
@@ -47,16 +47,16 @@ export function OpenClosedDemo() {
   const path = (r: { t: Float64Array; y: Float64Array }) => Array.from(r.t).map((t, i) => `${i ? 'L' : 'M'}${X(t).toFixed(1)} ${Y(Math.max(-0.1, Math.min(1.3, r.y[i]))).toFixed(1)}`).join('');
   const fo = open.y[open.y.length - 1], fc = closed.y[closed.y.length - 1];
   return (
-    <figure className="not-prose my-6 rounded-xl border border-white/[0.08] bg-bg-panel p-3">
+    <figure className="not-prose my-6 rounded-xl border border-ink/[0.08] bg-bg-panel p-3">
       <svg viewBox={`0 0 ${W} ${H}`} className="h-auto w-full" role="img" aria-label="Open-loop and closed-loop responses">
         {[0, 2, 4, 6, 8, 10].map((t) => <g key={t}><line x1={X(t)} x2={X(t)} y1={T} y2={H - Bm} stroke={GRID} /><text x={X(t)} y={H - 9} fill={TXT} fontSize={10} textAnchor="middle">{t}</text></g>)}
         {[0, 0.5, 1].map((v) => <g key={v}><line x1={L} x2={W - Rr} y1={Y(v)} y2={Y(v)} stroke={GRID} /><text x={L - 6} y={Y(v) + 3} fill={TXT} fontSize={10} textAnchor="end">{v}</text></g>)}
-        {dist && <rect x={X(4)} y={T} width={X(10) - X(4)} height={H - T - Bm} fill="rgba(252,98,85,0.06)" />}
+        {dist && <rect x={X(4)} y={T} width={X(10) - X(4)} height={H - T - Bm} fill="rgb(var(--t-co) / 0.06)" />}
         {dist && <text x={X(4) + 6} y={T + 12} fill={CO} fontSize={10.5}>door opens: heat leaks out</text>}
         <line x1={L} x2={W - Rr} y1={Y(1)} y2={Y(1)} stroke={CY} strokeDasharray="5 4" strokeWidth={1.4} />
         <text x={W - Rr - 4} y={Y(1) - 6} fill={CY} fontSize={10.5} textAnchor="end">target</text>
         <path d={path(open)} fill="none" stroke={PU} strokeWidth={2.2} />
-        <path d={path(closed)} fill="none" stroke={AU} strokeWidth={2.4} style={{ filter: 'drop-shadow(0 0 4px rgba(240,198,116,0.5))' }} />
+        <path d={path(closed)} fill="none" stroke={AU} strokeWidth={2.4} />
         <text x={W - Rr - 4} y={H - Bm - 6} fill={TXT} fontSize={10} textAnchor="end">time (s)</text>
       </svg>
       <div className="mt-1 flex flex-wrap gap-x-5 gap-y-1 text-[12.5px]">
@@ -106,7 +106,7 @@ export function ComplexExplorer() {
   const cpx = (c: { re: number; im: number }) => `${fmtTeX(c.re, 3)}${c.im < 0 ? '-' : '+'}j${fmtTeX(Math.abs(c.im), 3)}`;
   const deg = (a: number) => (a * 180) / Math.PI;
   return (
-    <figure className="not-prose my-6 rounded-xl border border-white/[0.08] bg-bg-panel p-3">
+    <figure className="not-prose my-6 rounded-xl border border-ink/[0.08] bg-bg-panel p-3">
       <div className="grid gap-3 md:grid-cols-[minmax(0,1.1fr)_minmax(0,0.9fr)]">
         <svg ref={ref} viewBox={`0 0 ${W} ${H}`} className="h-auto w-full touch-none select-none rounded-lg bg-bg" onPointerMove={move} onPointerUp={() => (drag.current = null)} onPointerLeave={() => (drag.current = null)}>
           {Array.from({ length: 11 }, (_, i) => i - 5).map((k) => <line key={`v${k}`} x1={X(k)} x2={X(k)} y1={0} y2={H} stroke={GRID} />)}
@@ -134,10 +134,10 @@ export function ComplexExplorer() {
             <line x1={ox} y1={oy} x2={X(prod.re)} y2={Y(prod.im)} stroke={PU} strokeWidth={2.2} strokeDasharray="6 3" />
             <circle cx={X(prod.re)} cy={Y(prod.im)} r={6} fill={PU} />
             <text x={X(prod.re) + 9} y={Y(prod.im) - 6} fill={PU} fontSize={12}>z·w</text>
-            <circle cx={X(w.re)} cy={Y(w.im)} r={8} fill={MI} stroke="#0E1117" strokeWidth={2} style={{ cursor: 'grab' }} onPointerDown={(e) => { drag.current = 'w'; (e.target as Element).setPointerCapture?.(e.pointerId); }} />
+            <circle cx={X(w.re)} cy={Y(w.im)} r={8} fill={MI} stroke="rgb(var(--t-bg))" strokeWidth={2} style={{ cursor: 'grab' }} onPointerDown={(e) => { drag.current = 'w'; (e.target as Element).setPointerCapture?.(e.pointerId); }} />
             <text x={X(w.re) + 10} y={Y(w.im) - 8} fill={MI} fontSize={12}>w</text>
           </>}
-          <circle cx={X(z.re)} cy={Y(z.im)} r={9} fill={CY} stroke="#0E1117" strokeWidth={2} style={{ cursor: 'grab', filter: 'drop-shadow(0 0 6px rgba(88,196,221,0.7))' }} onPointerDown={(e) => { drag.current = 'z'; (e.target as Element).setPointerCapture?.(e.pointerId); }} />
+          <circle cx={X(z.re)} cy={Y(z.im)} r={9} fill={CY} stroke="rgb(var(--t-bg))" strokeWidth={2} style={{ cursor: 'grab' }} onPointerDown={(e) => { drag.current = 'z'; (e.target as Element).setPointerCapture?.(e.pointerId); }} />
           <text x={X(z.re) + 11} y={Y(z.im) - 9} fill={CY} fontSize={12.5} fontWeight={600}>z</text>
         </svg>
         <div className="space-y-1.5 text-[14px]">
@@ -178,13 +178,13 @@ export function QuadraticRoots() {
   const SX = (x: number) => SW / 2 + (x / ss) * (SW / 2 - 12), SY = (y: number) => SH / 2 - (y / ss) * (SH / 2 - 12);
   const sStep = ss > 5 ? 2 : 1;
   const sTicks = Array.from({ length: 2 * Math.floor(ss / sStep) + 1 }, (_, i) => (i - Math.floor(ss / sStep)) * sStep).filter((v) => v !== 0 && Math.abs(v) < ss);
-  const cross = (x: number, y: number, key: string) => <g key={key} stroke={CO} strokeWidth={2.6} strokeLinecap="round" style={{ filter: 'drop-shadow(0 0 5px rgba(252,98,85,0.8))' }}><line x1={SX(x) - 6} y1={SY(y) - 6} x2={SX(x) + 6} y2={SY(y) + 6} /><line x1={SX(x) + 6} y1={SY(y) - 6} x2={SX(x) - 6} y2={SY(y) + 6} /></g>;
+  const cross = (x: number, y: number, key: string) => <g key={key} stroke={CO} strokeWidth={2.6} strokeLinecap="round"><line x1={SX(x) - 6} y1={SY(y) - 6} x2={SX(x) + 6} y2={SY(y) + 6} /><line x1={SX(x) + 6} y1={SY(y) - 6} x2={SX(x) - 6} y2={SY(y) + 6} /></g>;
   const kase = Math.abs(disc) < 1e-9 ? 'repeated real root' : disc > 0 ? 'two different real roots' : 'a complex-conjugate pair';
   return (
-    <figure className="not-prose my-6 rounded-xl border border-white/[0.08] bg-bg-panel p-3">
+    <figure className="not-prose my-6 rounded-xl border border-ink/[0.08] bg-bg-panel p-3">
       <div className="grid gap-3 md:grid-cols-[minmax(0,1.35fr)_minmax(0,1fr)]">
         <div>
-          <div className="mb-1 text-[11.5px] uppercase tracking-[0.12em] text-ink-mute">p(s) for real s</div>
+          <div className="mb-1 text-[12.5px] text-ink-mute">p(s) for real s</div>
           <svg viewBox={`0 0 ${PW} ${PH}`} className="h-auto w-full rounded-lg bg-bg">
             <line x1={30} x2={PW - 10} y1={PY(0)} y2={PY(0)} stroke={AXIS} />
             {x0 < 0 && x1 > 0 && <line x1={PX(0)} x2={PX(0)} y1={10} y2={PH - 20} stroke={AXIS} />}
@@ -198,10 +198,10 @@ export function QuadraticRoots() {
           </svg>
         </div>
         <div>
-          <div className="mb-1 text-[11.5px] uppercase tracking-[0.12em] text-ink-mute">roots in the s-plane</div>
+          <div className="mb-1 text-[12.5px] text-ink-mute">roots in the s-plane</div>
           <svg viewBox={`0 0 ${SW} ${SH}`} className="h-auto w-full rounded-lg bg-bg">
             <line x1={0} x2={SW} y1={SY(0)} y2={SY(0)} stroke={AXIS} /><line x1={SX(0)} x2={SX(0)} y1={0} y2={SH} stroke={AXIS} />
-            <rect x={SX(0)} y={0} width={SW - SX(0)} height={SH} fill="rgba(252,98,85,0.05)" />
+            <rect x={SX(0)} y={0} width={SW - SX(0)} height={SH} fill="rgb(var(--t-co) / 0.05)" />
             {sTicks.map((v) => <g key={`x${v}`}><line x1={SX(v)} x2={SX(v)} y1={SY(0) - 3} y2={SY(0) + 3} stroke={AXIS} /><text x={SX(v)} y={SY(0) + 14} fill={TXT} fontSize={9.5} textAnchor="middle">{v}</text></g>)}
             {sTicks.map((v) => <g key={`y${v}`}><line x1={SX(0) - 3} x2={SX(0) + 3} y1={SY(v)} y2={SY(v)} stroke={AXIS} /><text x={SX(0) - 5} y={SY(v) + 3} fill={TXT} fontSize={9.5} textAnchor="end">{`${v}j`}</text></g>)}
             {roots ? roots.map((r, i) => cross(r, 0, `r${i}`)) : [cross(h, wim, 'a'), cross(h, -wim, 'b')]}
@@ -242,7 +242,7 @@ export function ExpWidget() {
   const tau = a > 0 ? 1 / a : Infinity;
   const marks = a > 0 ? [1, 2, 3, 4].map((k) => k * tau).filter((t) => t <= tMax) : [];
   return (
-    <figure className="not-prose my-6 rounded-xl border border-white/[0.08] bg-bg-panel p-3">
+    <figure className="not-prose my-6 rounded-xl border border-ink/[0.08] bg-bg-panel p-3">
       <svg viewBox={`0 0 ${W} ${H}`} className="h-auto w-full rounded-lg bg-bg">
         {[0, 1, 2, 3, 4, 5].map((t) => <g key={t}><line x1={X(t)} x2={X(t)} y1={T} y2={H - B} stroke={GRID} /><text x={X(t)} y={H - 9} fill={TXT} fontSize={10} textAnchor="middle">{t}</text></g>)}
         {(a < 0 ? [0, 1, 2, 3, 4] : [0, 0.5, 1]).map((v) => <g key={v}><line x1={L} x2={W - R} y1={Y(v)} y2={Y(v)} stroke={GRID} /><text x={L - 6} y={Y(v) + 3} fill={TXT} fontSize={10} textAnchor="end">{v}</text></g>)}
@@ -257,7 +257,7 @@ export function ExpWidget() {
             </g>
           );
         })}
-        <path d={d} fill="none" stroke={AU} strokeWidth={2.4} style={{ filter: 'drop-shadow(0 0 4px rgba(240,198,116,0.5))' }} />
+        <path d={d} fill="none" stroke={AU} strokeWidth={2.4} />
         <text x={W - R - 4} y={H - B - 6} fill={TXT} fontSize={10} textAnchor="end">t (s)</text>
       </svg>
       <div className="mt-2 grid gap-x-6 gap-y-1 sm:grid-cols-[1fr_auto]">

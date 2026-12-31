@@ -1,10 +1,18 @@
 import { useRef } from 'react';
 import { Canvas } from './canvas/Canvas';
-import { COLORS, FONT, rgba, niceStep, tickLabel, labelBox, glowStroke, arrowHead } from './canvas/theme';
-import { SimStore, PZItem, View, itemRoots } from '../store/sim';
+import { COLORS, FONT, rgba, niceStep, tickLabel, labelBox, glowStroke, arrowHead, dot, symbol } from './canvas/theme';
+import { SimStore, SimState, SystemView, PZItem, View, itemRoots } from '../store/sim';
 import { C, cx, abs } from '../math/complex';
 import { fmt } from '../math/format';
 import { poleZetaWn } from '../math/controlMath';
+
+/** The pole whose geometry is drawn: the selected pair, or else the dominant pole. */
+export function activePole(s: SimState, sys: SystemView): C | null {
+  const sel = s.items.find((i) => i.id === s.selected);
+  if (s.mode === 'pz' && sel && sel.type === 'pole' && sel.kind === 'pair' && sel.q > 0 && !s.tween) return cx(sel.re, Math.sqrt(sel.q));
+  if (!sys.dom) return null;
+  return sys.dom.pair ? cx(sys.dom.pole.re, Math.abs(sys.dom.pole.im)) : sys.dom.pole;
+}
 
 type Which = 'single' | 'upper' | 'lower' | 'left' | 'right';
 interface Marker { item: PZItem; which: Which; z: C }
@@ -99,6 +107,8 @@ export function SPlane({ store, height = 420, interactive = true, compact = fals
     S.current.xf = xf;
     const { X, Y, scale } = xf;
     let animate = false;
+    // numbers live in a clear strip along the left and bottom edges, away from the drawing
+    const padL = compact ? 32 : 40, padB = compact ? 20 : 26;
 
     ctx.fillStyle = COLORS.bg;
     ctx.fillRect(0, 0, w, h);
@@ -109,13 +119,13 @@ export function SPlane({ store, height = 420, interactive = true, compact = fals
     // ---- RHP tint
     const x0 = X(0), y0 = Y(0);
     if (x0 < w) {
-      ctx.fillStyle = 'rgba(252,98,85,0.045)';
+      ctx.fillStyle = 'rgb(var(--t-co) / 0.04)';
       ctx.fillRect(Math.max(0, x0), 0, w - Math.max(0, x0), h);
-      if (!compact && x0 < w - 70) {
+      if (!compact && x0 < w - 100) {
         ctx.font = FONT.uiSmall;
-        ctx.fillStyle = 'rgba(252,98,85,0.55)';
+        ctx.fillStyle = COLORS.pole;
         ctx.textAlign = 'right';
-        ctx.fillText('UNSTABLE REGION', w - 10, h - 10);
+        ctx.fillText('Unstable', w - 12, 18);
       }
     }
 
@@ -126,24 +136,24 @@ export function SPlane({ store, height = 420, interactive = true, compact = fals
     ctx.lineWidth = 1;
     ctx.strokeStyle = COLORS.grid;
     ctx.beginPath();
-    for (let v = Math.ceil(reMin / step) * step; v <= reMax; v += step) { ctx.moveTo(Math.round(X(v)) + 0.5, 0); ctx.lineTo(Math.round(X(v)) + 0.5, h); }
-    for (let v = Math.ceil(imMin / step) * step; v <= imMax; v += step) { ctx.moveTo(0, Math.round(Y(v)) + 0.5); ctx.lineTo(w, Math.round(Y(v)) + 0.5); }
+    // one grid at a time: the square grid steps aside for the ζ–ωn grid
+    if (!(s.showZeta && s.showWn)) for (let v = Math.ceil(reMin / step) * step; v <= reMax; v += step) { ctx.moveTo(Math.round(X(v)) + 0.5, 0); ctx.lineTo(Math.round(X(v)) + 0.5, h); }
+    if (!(s.showZeta && s.showWn)) for (let v = Math.ceil(imMin / step) * step; v <= imMax; v += step) { ctx.moveTo(0, Math.round(Y(v)) + 0.5); ctx.lineTo(w, Math.round(Y(v)) + 0.5); }
     ctx.stroke();
 
     // ---- guides
     if (s.showWn) {
       const r0 = niceStep(Math.max(Math.abs(reMin), Math.abs(reMax), Math.abs(imMax)), 5);
-      ctx.strokeStyle = 'rgba(255,255,255,0.075)';
-      ctx.setLineDash([2, 4]);
+      ctx.strokeStyle = 'rgb(var(--t-ink) / 0.09)';
       ctx.font = FONT.uiSmall;
-      ctx.fillStyle = 'rgba(230,237,243,0.32)';
+      ctx.fillStyle = COLORS.mute;
       ctx.textAlign = 'center';
       for (let r = r0; r < 3 * Math.max(Math.abs(reMin), Math.abs(imMin), Math.abs(reMax)); r += r0) {
         ctx.beginPath();
         ctx.arc(x0, y0, r * scale, 0, Math.PI * 2);
         ctx.stroke();
         const lx = X(-r * Math.cos(0.32)), ly = Y(r * Math.sin(0.32));
-        if (lx > 8 && lx < w - 8 && ly > 8 && ly < h - 8) ctx.fillText(tickLabel(r, r0), lx, ly);
+        if (lx > padL + 10 && lx < w - 8 && ly > 8 && ly < h - 8) ctx.fillText(tickLabel(r, r0), lx, ly);
       }
       ctx.setLineDash([]);
     }
@@ -153,16 +163,16 @@ export function SPlane({ store, height = 420, interactive = true, compact = fals
         const th = Math.acos(z);
         for (const sg of [1, -1]) {
           const dx = -Math.cos(th), dy = -sg * Math.sin(th);
-          const c = clipRay(x0, y0, dx, dy, w, h);
+          const c = clipRay(x0 - padL, y0, dx, dy, w - padL, h - padB);
           if (!c) continue;
-          ctx.strokeStyle = z === 0.707 ? 'rgba(255,255,255,0.10)' : 'rgba(255,255,255,0.06)';
+          ctx.strokeStyle = 'rgb(var(--t-ink) / 0.09)';
           ctx.beginPath();
           ctx.moveTo(x0 + dx * c[0], y0 + dy * c[0]);
           ctx.lineTo(x0 + dx * c[1], y0 + dy * c[1]);
           ctx.stroke();
           if (sg === 1 && c[1] - c[0] > 60) {
             const t = c[1] - 14;
-            ctx.fillStyle = 'rgba(230,237,243,0.38)';
+            ctx.fillStyle = COLORS.mute;
             ctx.textAlign = 'center';
             ctx.fillText(z === 0.707 ? '.707' : String(z).replace('0.', '.'), x0 + dx * t, y0 + dy * t + 3);
           }
@@ -170,59 +180,50 @@ export function SPlane({ store, height = 420, interactive = true, compact = fals
       }
     }
     if (s.showSigma) {
-      ctx.setLineDash([1, 5]);
-      ctx.strokeStyle = 'rgba(88,196,221,0.16)';
+      ctx.strokeStyle = 'rgb(var(--t-deep) / 0.28)';
       ctx.font = FONT.uiSmall;
-      ctx.fillStyle = 'rgba(88,196,221,0.55)';
+      ctx.fillStyle = COLORS.input;
       ctx.textAlign = 'center';
       let lastX = -1e9;
       for (const ts of [0.05, 0.1, 0.2, 0.5, 1, 2, 4, 8, 16, 40, 100]) {
         const xx = X(-4 / ts);
-        if (xx < 4 || xx > w - 4 || Math.abs(xx - lastX) < 52 || xx > x0 - 18) continue;
+        if (xx < padL + 24 || xx > w - 4 || Math.abs(xx - lastX) < 52 || xx > x0 - 18) continue;
         lastX = xx;
         ctx.beginPath(); ctx.moveTo(xx, 0); ctx.lineTo(xx, h); ctx.stroke();
-        ctx.fillText(`ts ${ts}s`, xx, h - 8);
+        ctx.fillText(`ts ${ts} s`, xx, h - padB - 8);
       }
       ctx.setLineDash([]);
     }
 
     // ---- axes
-    ctx.strokeStyle = COLORS.axis;
     ctx.lineWidth = 1.2;
+    ctx.strokeStyle = 'rgb(var(--t-ink) / 0.38)';
     ctx.beginPath();
     if (y0 >= 0 && y0 <= h) { ctx.moveTo(0, y0); ctx.lineTo(w, y0); }
     if (x0 >= 0 && x0 <= w) { ctx.moveTo(x0, 0); ctx.lineTo(x0, h); }
     ctx.stroke();
-    // jω axis glow (stability boundary)
-    if (x0 >= 0 && x0 <= w) {
-      ctx.beginPath(); ctx.moveTo(x0, 0); ctx.lineTo(x0, h);
-      ctx.strokeStyle = 'rgba(252,98,85,0.16)';
-      ctx.lineWidth = 3;
-      ctx.stroke();
-    }
-    // tick labels
+    // numbers, in the clear strips
+    ctx.fillStyle = COLORS.bg;
+    ctx.fillRect(0, 0, padL, h);
+    ctx.fillRect(0, h - padB, w, padB);
     ctx.font = FONT.mono;
     ctx.fillStyle = COLORS.mute;
-    const ly = Math.min(h - 6, Math.max(14, y0 + 14));
     ctx.textAlign = 'center';
     for (let v = Math.ceil(reMin / step) * step; v <= reMax; v += step) {
-      if (Math.abs(v) < step * 1e-6) continue;
-      ctx.fillText(tickLabel(v, step), X(v), ly);
+      if (X(v) > padL + 8 && X(v) < w - 8) ctx.fillText(tickLabel(v, step), X(v), h - (compact ? 5 : 8));
     }
-    const lx = Math.min(w - 6, Math.max(26, x0 - 6));
     ctx.textAlign = 'right';
     for (let v = Math.ceil(imMin / step) * step; v <= imMax; v += step) {
-      if (Math.abs(v) < step * 1e-6) continue;
-      ctx.fillText(`${tickLabel(v, step)}j`, lx, Y(v) + 3.5);
+      if (Y(v) > 8 && Y(v) < h - padB - 4) ctx.fillText(Math.abs(v) < step * 1e-6 ? '0' : `${tickLabel(v, step)}j`, padL - 7, Y(v) + 4);
     }
     if (!compact) {
-      ctx.font = FONT.math;
-      ctx.fillStyle = COLORS.dim;
-      ctx.textAlign = 'right';
-      ctx.fillText('σ', w - 8, Math.min(h - 18, Math.max(14, y0 - 8)));
-      ctx.textAlign = 'left';
-      ctx.fillText('jω', Math.min(w - 24, Math.max(6, x0 + 6)), 16);
+      if (y0 > 24 && y0 < h - padB - 8) symbol(ctx, 'σ', '', w - 12, y0 - 13, COLORS.dim);
+      if (x0 > padL + 10 && x0 < w - 30) symbol(ctx, 'jω', '', x0 + 17, 13, COLORS.dim);
     }
+
+    // everything from here on stays inside the plot area
+    ctx.save();
+    ctx.beginPath(); ctx.rect(padL, 0, w - padL, h - padB); ctx.clip();
 
     // ---- root locus
     if (s.mode === 'locus' && loc) {
@@ -233,10 +234,7 @@ export function SPlane({ store, height = 420, interactive = true, compact = fals
     const markers = s.tween ? [] : markersOf(s.items);
     S.current.markers = markers;
     if (s.showGeometry) {
-      let act: C | null = null;
-      const sel = s.items.find((i) => i.id === s.selected);
-      if (s.mode === 'pz' && sel && sel.type === 'pole' && sel.kind === 'pair' && sel.q > 0 && !s.tween) act = cx(sel.re, Math.sqrt(sel.q));
-      else if (sys.dom) act = sys.dom.pair ? cx(sys.dom.pole.re, Math.abs(sys.dom.pole.im)) : sys.dom.pole;
+      const act = activePole(s, sys);
       if (act) drawGeometry(ctx, xf, act, compact);
     }
 
@@ -246,6 +244,7 @@ export function SPlane({ store, height = 420, interactive = true, compact = fals
       const px = X(z.re), py = Y(z.im);
       if (px < -20 || px > w + 20 || py < -20 || py > h + 20) return;
       const r = (big ? 8.5 : 7) + pulse;
+      dot(ctx, px, py, big ? 13 : 11, 'rgb(var(--t-panel))');
       ctx.beginPath();
       ctx.moveTo(px - r, py - r); ctx.lineTo(px + r, py + r);
       ctx.moveTo(px + r, py - r); ctx.lineTo(px - r, py + r);
@@ -258,6 +257,7 @@ export function SPlane({ store, height = 420, interactive = true, compact = fals
       if (px < -20 || px > w + 20 || py < -20 || py > h + 20) return;
       ctx.beginPath();
       ctx.arc(px, py, big ? 8 : 6.5, 0, Math.PI * 2);
+      ctx.fillStyle = 'rgb(var(--t-panel))'; ctx.fill();
       glowStroke(ctx, COLORS.zero, big ? 2.8 : 2.4, 12, alpha);
     };
     const olAlpha = s.mode === 'locus' ? 0.85 : 1;
@@ -284,7 +284,7 @@ export function SPlane({ store, height = 420, interactive = true, compact = fals
         if (isSel) {
           ctx.beginPath();
           ctx.arc(X(m.z.re), Y(m.z.im), 15, 0, Math.PI * 2);
-          ctx.strokeStyle = 'rgba(255,255,255,0.22)';
+          ctx.strokeStyle = 'rgb(var(--t-ink) / 0.22)';
           ctx.lineWidth = 1;
           ctx.stroke();
         }
@@ -311,20 +311,10 @@ export function SPlane({ store, height = 420, interactive = true, compact = fals
         if (px < -10 || px > w + 10 || py < -10 || py > h + 10) return;
         const pulse = p.re > 1e-9 ? unstablePulse : 0;
         const big = S.current.hoverCl === i || S.current.scrub;
-        ctx.save();
-        ctx.shadowColor = COLORS.pole;
-        ctx.shadowBlur = 16 + pulse * 4;
-        ctx.beginPath();
-        ctx.arc(px, py, (big ? 7.5 : 6) + pulse * 0.6, 0, Math.PI * 2);
-        ctx.fillStyle = COLORS.pole;
-        ctx.fill();
-        ctx.restore();
-        ctx.beginPath();
-        ctx.arc(px, py, 2.4, 0, Math.PI * 2);
-        ctx.fillStyle = '#fff';
-        ctx.fill();
+        dot(ctx, px, py, (big ? 7.5 : 6) + pulse * 0.6, COLORS.pole);
       });
     }
+    ctx.restore();
     if (unstablePulse) animate = true;
 
     // ---- hover tooltip
@@ -332,7 +322,9 @@ export function SPlane({ store, height = 420, interactive = true, compact = fals
     if (ptr && !compact) {
       let text = '';
       if (hov) {
-        const z = hov.z;
+        // while dragging, the marker under the pointer has moved since it was first hit
+        const which = S.current.drag?.which ?? hov.which;
+        const z = (markers.find((m) => m.item.id === hov.item.id && m.which === which) ?? hov).z;
         if (hov.item.type === 'pole' && Math.abs(z.im) > 1e-9) {
           const { zeta, wn } = poleZetaWn(z);
           text = `${fmtC(z)}   ζ ${fmt(zeta, 3)}   ωn ${fmt(wn, 3)}`;
@@ -341,7 +333,7 @@ export function SPlane({ store, height = 420, interactive = true, compact = fals
         const p = sys.clPoles[S.current.hoverCl];
         text = p ? `closed-loop pole ${fmtC(p)}  (K = ${fmt(s.K, 4)})` : '';
       }
-      if (text) labelBox(ctx, text, ptr.x + 14, ptr.y - 18, { align: 'left', w, h, border: 'rgba(255,255,255,0.12)' });
+      if (text) labelBox(ctx, text, ptr.x + 14, ptr.y - 18, { align: 'left', w, h, border: 'rgb(var(--t-ink) / 0.12)' });
     }
     if (s.tween) animate = true;
     return animate;
@@ -547,16 +539,16 @@ function drawRegion(ctx: CanvasRenderingContext2D, xf: Xf, r: { zetaMin?: number
   ctx.rect(0, 0, w, h);
   poly(1);
   poly(-1);
-  ctx.fillStyle = 'rgba(252,98,85,0.07)';
+  ctx.fillStyle = 'rgb(var(--t-co) / 0.07)';
   ctx.fill('evenodd');
   ctx.beginPath();
   poly(1);
   poly(-1);
-  ctx.fillStyle = 'rgba(131,193,103,0.07)';
+  ctx.fillStyle = 'rgb(var(--t-mi) / 0.07)';
   ctx.fill();
   // boundaries
   ctx.setLineDash([5, 4]);
-  ctx.strokeStyle = 'rgba(131,193,103,0.7)';
+  ctx.strokeStyle = 'rgb(var(--t-mi) / 0.7)';
   ctx.lineWidth = 1.4;
   for (const sg of [1, -1]) {
     ctx.beginPath();
@@ -583,17 +575,46 @@ function drawGeometry(ctx: CanvasRenderingContext2D, xf: Xf, p: C, compact: bool
     }
     return;
   }
-  const { zeta, wn } = poleZetaWn(p);
+  const { wn } = poleZetaWn(p);
+  if (!compact) {
+    // a right triangle: σ along the axis, ωd up to the pole, ωn back to the origin. Values are listed under the plot.
+    ctx.save();
+    ctx.beginPath(); ctx.moveTo(ox, oy); ctx.lineTo(px, oy); ctx.lineTo(px, py); ctx.closePath();
+    ctx.fillStyle = 'rgb(var(--t-brand) / 0.16)';
+    ctx.fill();
+    ctx.lineCap = 'round';
+    ctx.beginPath(); ctx.moveTo(ox, oy); ctx.lineTo(px, oy); ctx.lineTo(px, py);
+    glowStroke(ctx, COLORS.input, 2);
+    ctx.beginPath(); ctx.moveTo(ox, oy); ctx.lineTo(px, py);
+    glowStroke(ctx, COLORS.text, 2);
+    const side = Math.sign(px - ox) || -1, len = Math.hypot(px - ox, py - oy), up = p.im > 0 ? -1 : 1;
+    if (p.re < 0 && len > 90 && Math.abs(px - ox) > 34) {
+      const th = Math.atan2(p.im, -p.re), r = 30;
+      ctx.beginPath(); ctx.arc(ox, oy, r, Math.PI, Math.PI + th, p.im < 0);
+      glowStroke(ctx, COLORS.line, 2);
+      const mid = th / 2;
+      symbol(ctx, 'θ', '', ox - Math.cos(mid) * (r + 16), oy - Math.sin(mid) * (r + 16), COLORS.output);
+    }
+    if (len > 50) {
+      // ωn sits just outside the longest side
+      const nx = -(py - oy) / len, ny = (px - ox) / len, sg = nx * -side > 0 ? 1 : -1;
+      symbol(ctx, 'ω', 'n', (ox + px) / 2 + nx * sg * 18, (oy + py) / 2 + ny * sg * 18, COLORS.text);
+      if (Math.abs(py - oy) > 40) symbol(ctx, 'ω', 'd', px + side * 18, (oy + py) / 2, COLORS.input);
+      if (Math.abs(px - ox) > 26) symbol(ctx, 'σ', '', (ox + px) / 2, oy - up * 15, COLORS.input);
+    }
+    ctx.restore();
+    return;
+  }
   ctx.save();
   // ωn circle
   ctx.beginPath();
   ctx.arc(ox, oy, wn * xf.scale, 0, Math.PI * 2);
-  ctx.strokeStyle = 'rgba(255,255,255,0.16)';
+  ctx.strokeStyle = 'rgb(var(--t-ink) / 0.16)';
   ctx.setLineDash([4, 5]);
   ctx.lineWidth = 1;
   ctx.stroke();
   // projections
-  ctx.strokeStyle = 'rgba(88,196,221,0.45)';
+  ctx.strokeStyle = 'rgb(var(--t-deep) / 0.45)';
   ctx.beginPath();
   ctx.moveTo(px, py); ctx.lineTo(px, oy);
   ctx.moveTo(px, py); ctx.lineTo(ox, py);
@@ -602,7 +623,7 @@ function drawGeometry(ctx: CanvasRenderingContext2D, xf: Xf, p: C, compact: bool
   // vector origin → pole
   ctx.beginPath();
   ctx.moveTo(ox, oy); ctx.lineTo(px, py);
-  glowStroke(ctx, 'rgba(230,237,243,0.9)', 1.6, 8, 0.9);
+  glowStroke(ctx, 'rgb(var(--t-ink) / 0.9)', 1.6, 8, 0.9);
   // angle arc from the negative real axis
   if (p.re < 0) {
     const th = Math.atan2(p.im, -p.re); // angle from −σ axis
@@ -612,22 +633,8 @@ function drawGeometry(ctx: CanvasRenderingContext2D, xf: Xf, p: C, compact: bool
     ctx.strokeStyle = COLORS.output;
     ctx.lineWidth = 1.5;
     ctx.stroke();
-    if (!compact) {
-      ctx.font = FONT.math;
-      ctx.fillStyle = COLORS.output;
-      ctx.textAlign = 'right';
-      ctx.fillText('θ', ox - r - 4, oy - 6);
-    }
   }
   ctx.restore();
-  if (compact) return;
-  const W = xf.w, H = xf.h;
-  labelBox(ctx, `ωn = |p| = ${fmt(wn, 3)}`, (ox + px) / 2 - 8, (oy + py) / 2 - 14, { color: COLORS.text, w: W, h: H, align: 'right' });
-  if (p.re < 0) {
-    labelBox(ctx, `σ = ζωn = ${fmt(-p.re, 3)}`, px, oy + (p.im > 0 ? 16 : -16), { color: COLORS.input, w: W, h: H });
-    labelBox(ctx, `ζ = cos θ = ${fmt(zeta, 3)}`, ox - 40, oy + (p.im > 0 ? 34 : -34), { color: COLORS.output, w: W, h: H, align: 'right' });
-  }
-  labelBox(ctx, `ωd = ${fmt(Math.abs(p.im), 3)}`, ox + 8, py, { color: COLORS.input, w: W, h: H, align: 'left' });
 }
 
 function drawLocus(ctx: CanvasRenderingContext2D, xf: Xf, loc: NonNullable<ReturnType<SimStore['locus']>>, rules: boolean, compact: boolean) {
@@ -635,7 +642,7 @@ function drawLocus(ctx: CanvasRenderingContext2D, xf: Xf, loc: NonNullable<Retur
   // Rule 4: real-axis segments
   if (rules) {
     ctx.save();
-    ctx.strokeStyle = 'rgba(252,98,85,0.22)';
+    ctx.strokeStyle = 'rgb(var(--t-co) / 0.22)';
     ctx.lineWidth = 7;
     ctx.lineCap = 'round';
     for (const [a, b] of loc.segments) {
@@ -650,7 +657,7 @@ function drawLocus(ctx: CanvasRenderingContext2D, xf: Xf, loc: NonNullable<Retur
     const c0 = X(loc.centroid), cy0 = Y(0);
     ctx.save();
     ctx.setLineDash([6, 6]);
-    ctx.strokeStyle = 'rgba(230,237,243,0.22)';
+    ctx.strokeStyle = 'rgb(var(--t-ink) / 0.22)';
     ctx.lineWidth = 1;
     for (const a of loc.angles) {
       const dx = Math.cos(a), dy = -Math.sin(a);
@@ -662,9 +669,9 @@ function drawLocus(ctx: CanvasRenderingContext2D, xf: Xf, loc: NonNullable<Retur
     if (loc.angles.length > 1 || Math.abs(loc.angles[0] - Math.PI) > 1e-6) {
       ctx.beginPath();
       ctx.arc(c0, cy0, 3.5, 0, Math.PI * 2);
-      ctx.fillStyle = 'rgba(230,237,243,0.75)';
+      ctx.fillStyle = 'rgb(var(--t-ink) / 0.75)';
       ctx.fill();
-      if (!compact) labelBox(ctx, `σ₀ = ${fmt(loc.centroid, 3)}`, c0, cy0 + 30, { color: COLORS.dim, w, h });
+      if (!compact) labelBox(ctx, `σ₀ = ${fmt(loc.centroid, 3)}`, c0, cy0 + 42, { color: COLORS.dim, w, h });
     }
   }
   // branches
@@ -683,7 +690,7 @@ function drawLocus(ctx: CanvasRenderingContext2D, xf: Xf, loc: NonNullable<Retur
       const i = Math.floor(vis.length * 0.38);
       const a = vis[i], b = vis[Math.min(vis.length - 1, i + 3)];
       const ang = Math.atan2(Y(b.im) - Y(a.im), X(b.re) - X(a.re));
-      if (abs({ re: b.re - a.re, im: b.im - a.im }) > 1e-9) arrowHead(ctx, X(a.re), Y(a.im), ang, 6, 'rgba(252,98,85,0.85)');
+      if (abs({ re: b.re - a.re, im: b.im - a.im }) > 1e-9) arrowHead(ctx, X(a.re), Y(a.im), ang, 6, 'rgb(var(--t-co) / 0.85)');
     }
   }
   if (!rules) return;
@@ -710,7 +717,7 @@ function drawLocus(ctx: CanvasRenderingContext2D, xf: Xf, loc: NonNullable<Retur
       ctx.strokeStyle = COLORS.output;
       ctx.lineWidth = 1.6;
       ctx.stroke();
-      if (sg === 1 && !compact) labelBox(ctx, `K = ${fmt(c.K, 3)}, ω = ${fmt(c.w, 3)}`, x + 10, y - 14, { align: 'left', color: COLORS.output, w, h, border: 'rgba(240,198,116,0.3)' });
+      if (sg === 1 && !compact) labelBox(ctx, `K = ${fmt(c.K, 3)}, ω = ${fmt(c.w, 3)}`, x + 10, y - 14, { align: 'left', color: COLORS.output, w, h, border: 'rgb(var(--t-au) / 0.3)' });
     }
   }
   // Rule 7: departure / arrival angles
@@ -732,8 +739,8 @@ function drawLocus(ctx: CanvasRenderingContext2D, xf: Xf, loc: NonNullable<Retur
       if (!compact) labelBox(ctx, `${depart ? 'θd' : 'θa'} = ${fmt(d.deg, 3)}°`, x + 14, y - 16, { align: 'left', color, w, h });
     }
   };
-  ang(loc.departures, 'rgba(252,98,85,0.9)', true);
-  ang(loc.arrivals, 'rgba(131,193,103,0.9)', false);
+  ang(loc.departures, 'rgb(var(--t-co) / 0.9)', true);
+  ang(loc.arrivals, 'rgb(var(--t-mi) / 0.9)', false);
 }
 
 export { itemRoots };

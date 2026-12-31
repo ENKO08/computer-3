@@ -112,7 +112,7 @@ export function OpsLab({ arg = '' }: { arg?: string }) {
             <thead><tr className="text-left text-ink-mute"><th className="py-1 pr-3 font-medium">corner of x at τ</th><th className="py-1 pr-3 font-medium">lands at t = (τ − β)/α</th><th className="py-1 font-medium">value A·x(τ)</th></tr></thead>
             <tbody>
               {corners.map((c) => (
-                <tr key={c} className="border-t border-white/[0.06] font-mono text-ink">
+                <tr key={c} className="border-t border-ink/[0.06] font-mono text-ink">
                   <td className="py-1 pr-3">{fmt(c)}</td>
                   <td className="py-1 pr-3 text-accent">({fmt(c)} − {fmt(beta)}) / {fmt(alpha)} = {fmt(map(c))}</td>
                   <td className="py-1">{fmt(A * at(x, c))}</td>

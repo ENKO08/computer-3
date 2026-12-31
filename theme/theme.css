@@ -1,0 +1,163 @@
+/* CALM colours for both themes. Every page gets this file and theme.js inside its <head>.
+   Values are "r g b", so any of them can take an opacity: rgb(var(--t-ink) / 0.5).
+   The light values are the original design; the dark ones are picked by hand from the same cyan, gold and ink. */
+:root {
+  color-scheme: light;
+  --t-ink: 14 17 23; /* headings and main text */
+  --t-dim: 70 82 95; /* body text */
+  --t-mute: 92 104 117; /* small print */
+  --t-code: 38 48 59; /* code */
+  --t-bg: 244 248 250; /* page */
+  --t-panel: 255 255 255; /* cards and the sidebar */
+  --t-well: 238 245 248; /* insets and code blocks */
+  --t-raise: 233 242 246; /* raised boxes */
+  --t-over: 255 255 255; /* menus and pop-ups */
+  --t-line: 220 231 236; /* thick borders */
+  --t-track: 213 230 236; /* empty progress bar */
+  --t-field: 14 17 23; /* input borders in dark */
+  --t-shade: 14 17 23; /* shadows */
+  --t-brand: 88 196 221; /* logo cyan, as a fill */
+  --t-brandhover: 123 211 232;
+  --t-on: 14 17 23; /* text on cyan or gold: always dark */
+  --t-deep: 11 111 135; /* cyan text, links and focus rings */
+  --t-tint: 227 245 250; /* cyan wash */
+  --t-hero: 88 196 221; /* course banner */
+  --t-cta: 14 17 23; /* button on the banner */
+  --t-ctafg: 255 255 255;
+  --t-gold: 240 198 116; /* logo gold, as a fill */
+  --t-goldtint: 253 245 227;
+  --t-au: 148 98 0; /* gold text */
+  --t-curve: 184 122 0; /* output curve */
+  --t-co: 200 55 45; /* red: poles and wrong */
+  --t-mi: 58 125 34; /* green: zeros and right */
+  --t-pu: 126 79 148; /* purple: error signal */
+  --t-blue: 47 98 196;
+  --t-violet: 122 79 176;
+  --t-pink: 184 51 111;
+  --t-brown: 168 90 36;
+  --t-slate: 91 112 133;
+  --t-teal: 31 128 104;
+  --t-plum: 138 63 160;
+  --t-okbg: 230 243 224; /* right-answer surface */
+  --t-okfg: 47 102 27;
+  --t-nobg: 251 233 231; /* wrong-answer surface */
+  --t-nofg: 163 42 33;
+  --t-tried: 251 235 200; /* tried step */
+  --t-triededge: 221 187 119;
+  --t-brandedge: 44 157 184; /* lower edges of the solid shapes */
+  --t-goldedge: 201 154 61;
+  --t-lockedge: 185 203 211;
+  --t-lock: 143 163 173;
+  --t-halo: 205 233 241; /* ring round the next step */
+  --t-star: 203 217 223; /* empty star */
+  --t-optionhover: 244 250 252;
+  --t-tip: 14 17 23; /* tooltips */
+  --t-tipfg: 255 255 255;
+  --t-tile: 14 17 23; /* logo tile and Cal */
+  --t-ckw: 139 47 176; /* code: keywords */
+  --t-cfn: 31 95 191;
+  --t-cnum: 154 82 0;
+  --t-creg: 138 90 0;
+  --t-clbl: 184 58 58;
+  --t-mass: 249 227 180; /* the block in the mass–spring drawing */
+  --t-die: 213 237 244; /* chip drawings */
+  --t-oxide: 60 85 120;
+  --t-menuhover: 244 248 250;
+  --t-glow: 11 111 135; /* soft shadow under cards */
+  --t-navy: 31 71 150;
+  --t-faint: 135 147 160;
+}
+html[data-theme=dark] {
+  color-scheme: dark;
+  --t-ink: 238 242 244; /* headings and main text */
+  --t-dim: 182 193 203; /* body text */
+  --t-mute: 152 165 177; /* small print */
+  --t-code: 211 220 228; /* code */
+  --t-bg: 17 21 27; /* page */
+  --t-panel: 25 31 39; /* cards and the sidebar */
+  --t-well: 29 36 45; /* insets and code blocks */
+  --t-raise: 35 43 53; /* raised boxes */
+  --t-over: 42 51 62; /* menus and pop-ups */
+  --t-line: 48 58 69; /* thick borders */
+  --t-track: 48 58 69; /* empty progress bar */
+  --t-field: 111 125 138; /* input borders in dark */
+  --t-shade: 0 0 0; /* shadows */
+  --t-brand: 79 179 203; /* logo cyan, as a fill */
+  --t-brandhover: 102 193 215;
+  --t-on: 14 17 23; /* text on cyan or gold: always dark */
+  --t-deep: 124 203 223; /* cyan text, links and focus rings */
+  --t-tint: 24 51 61; /* cyan wash */
+  --t-hero: 20 55 66; /* course banner */
+  --t-cta: 79 179 203; /* button on the banner */
+  --t-ctafg: 14 17 23;
+  --t-gold: 221 182 103; /* logo gold, as a fill */
+  --t-goldtint: 50 42 26;
+  --t-au: 221 176 92; /* gold text */
+  --t-curve: 227 182 95; /* output curve */
+  --t-co: 239 138 128; /* red: poles and wrong */
+  --t-mi: 138 199 116; /* green: zeros and right */
+  --t-pu: 201 160 219; /* purple: error signal */
+  --t-blue: 146 179 240;
+  --t-violet: 188 159 234;
+  --t-pink: 238 148 186;
+  --t-brown: 221 159 114;
+  --t-slate: 160 178 195;
+  --t-teal: 103 197 172;
+  --t-plum: 211 155 226;
+  --t-okbg: 30 50 35; /* right-answer surface */
+  --t-okfg: 155 212 135;
+  --t-nobg: 59 36 34; /* wrong-answer surface */
+  --t-nofg: 244 160 151;
+  --t-tried: 58 48 27; /* tried step */
+  --t-triededge: 33 27 15;
+  --t-brandedge: 42 112 133; /* lower edges of the solid shapes */
+  --t-goldedge: 143 112 54;
+  --t-lockedge: 31 38 46;
+  --t-lock: 124 139 152;
+  --t-halo: 36 70 79; /* ring round the next step */
+  --t-star: 60 72 84; /* empty star */
+  --t-optionhover: 32 40 50;
+  --t-tip: 58 70 83; /* tooltips */
+  --t-tipfg: 243 246 248;
+  --t-tile: 42 53 64; /* logo tile and Cal */
+  --t-ckw: 211 160 234; /* code: keywords */
+  --t-cfn: 146 179 240;
+  --t-cnum: 224 168 114;
+  --t-creg: 221 176 92;
+  --t-clbl: 239 138 128;
+  --t-mass: 74 60 30; /* the block in the mass–spring drawing */
+  --t-die: 33 65 76; /* chip drawings */
+  --t-oxide: 124 153 191;
+  --t-menuhover: 54 65 77;
+  --t-glow: 0 0 0; /* soft shadow under cards */
+  --t-navy: 165 192 243;
+  --t-faint: 141 154 167;
+}
+/* text on a solid cyan or gold shape stays dark in both themes */
+.bg-brand, .step-on, .push-main, .unit-bar { --t-ink: var(--t-on); }
+
+/* ---- dark theme details that are not a plain colour swap ---- */
+html[data-theme=dark] input:not([type=range], [type=checkbox], [type=radio], [type=search]), html[data-theme=dark] textarea, html[data-theme=dark] select { border-color: rgb(var(--t-field)); }
+html[data-theme=dark] ::placeholder { color: rgb(var(--t-mute)); opacity: 1; }
+
+/* ---- the sun and moon button ---- */
+theme-toggle { display: inline-flex; flex: none; }
+.theme-btn { display: inline-grid; place-items: center; width: 44px; height: 44px; min-height: 0; margin: 0; padding: 0; border: 0; border-radius: 50%; background: none; color: rgb(var(--t-dim)); cursor: pointer; }
+.theme-btn:hover { background: rgb(var(--t-tint)); color: rgb(var(--t-ink)); }
+.theme-btn:active { background: rgb(var(--t-raise)); }
+.theme-btn:focus-visible { outline: 2px solid rgb(var(--t-deep)); outline-offset: 2px; }
+.theme-btn svg { width: 22px; height: 22px; overflow: visible; }
+.theme-btn .sun, .theme-btn .moon { transform-origin: 12px 12px; transition: transform .3s cubic-bezier(.22,1,.36,1), opacity .3s ease-out; }
+.theme-btn .sun, html[data-theme=dark] .theme-btn .moon { transform: rotate(90deg) scale(.4); opacity: 0; }
+html[data-theme=dark] .theme-btn .sun, .theme-btn .moon { transform: none; opacity: 1; }
+
+/* ---- the change itself: the new theme opens as a circle from the button ---- */
+html.theme-vt *, html.theme-vt *::before, html.theme-vt *::after { transition: none !important; }
+html.theme-vt .theme-btn .sun, html.theme-vt .theme-btn .moon { transition: transform .3s cubic-bezier(.22,1,.36,1), opacity .3s ease-out !important; }
+html.theme-vt * { view-transition-name: none !important; }
+html.theme-vt::view-transition { pointer-events: none; }
+html.theme-vt::view-transition-old(root), html.theme-vt::view-transition-new(root) { animation: none; mix-blend-mode: normal; }
+html.theme-vt::view-transition-new(root) { clip-path: circle(0 at var(--theme-x) var(--theme-y)); }
+/* browsers without view transitions fade instead */
+html.theme-fade, html.theme-fade *, html.theme-fade *::before, html.theme-fade *::after { transition: background-color .3s, border-color .3s, color .3s, fill .3s, stroke .3s, box-shadow .3s !important; }
+@media (prefers-reduced-motion: reduce) { .theme-btn .sun, .theme-btn .moon { transition: none !important; } }

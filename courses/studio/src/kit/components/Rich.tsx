@@ -150,7 +150,7 @@ export function widgetsIn(src: string): { name: string; arg: string }[] {
 }
 
 // ------------------------------------------------------------------------------------------------
-const COLOR: Record<string, string> = { cy: 'text-cy', au: 'text-au', co: 'text-co', mi: 'text-mi', pu: 'text-[#C9A6DA]', ac: 'text-accent' };
+const COLOR: Record<string, string> = { cy: 'text-cy', au: 'text-au', co: 'text-co', mi: 'text-mi', pu: 'text-pu', ac: 'text-accent' };
 
 export function Inline({ text, big = false }: { text: string; big?: boolean }) {
   // Maths is cut out first (so * and _ inside formulas are untouched) and replaced by placeholders;
@@ -177,7 +177,7 @@ function fmtText(s: string, maths: string[] = [], big = false): ReactNode[] {
     if (m.index > last) out.push(...restore(s.slice(last, m.index), maths, big, `p${k++}`));
     const tok = m[0];
     if (tok.startsWith('**')) out.push(<strong key={k++} className="font-semibold text-ink">{fmtText(tok.slice(2, -2), maths, big)}</strong>);
-    else if (tok.startsWith('`')) out.push(<code key={k++} className="rounded bg-white/[0.06] px-1 py-0.5 font-mono text-[0.86em] text-ink">{unmask(tok.slice(1, -1), maths)}</code>);
+    else if (tok.startsWith('`')) out.push(<code key={k++} className="rounded bg-ink/[0.06] px-1 py-0.5 font-mono text-[0.86em] text-ink">{unmask(tok.slice(1, -1), maths)}</code>);
     else if (tok.startsWith('[')) {
       const mm = /^\[([^\]]+)\]\(([^)]+)\)$/.exec(tok)!;
       const ext = /^https?:/.test(mm[2]);
@@ -194,7 +194,7 @@ function fmtText(s: string, maths: string[] = [], big = false): ReactNode[] {
 
 // ------------------------------------------------------------------------------------------------
 const CALLOUT: Record<string, { label: string; cls: string; dot: string }> = {
-  note: { label: 'Note', cls: 'border-white/10 bg-white/[0.025]', dot: 'bg-ink-mute' },
+  note: { label: 'Note', cls: 'border-ink/10 bg-ink/[0.025]', dot: 'bg-ink-mute' },
   key: { label: 'Key idea', cls: 'border-au/30 bg-au/[0.05]', dot: 'bg-au' },
   example: { label: 'From your notes', cls: 'border-accent/30 bg-accent/[0.05]', dot: 'bg-accent' },
   worked: { label: 'Worked example', cls: 'border-accent/30 bg-accent/[0.05]', dot: 'bg-accent' },
@@ -212,13 +212,13 @@ export function Rich({ src, className = '', big = false }: { src: string; classN
 function Solution({ title, body, prefix, big }: { title: string; body: Block[]; prefix: string; big: boolean }) {
   const [open, setOpen] = useState(false);
   return (
-    <div className={`my-4 rounded-xl border transition-colors ${open ? 'border-mi/35 bg-mi/[0.045]' : 'border-white/10 bg-white/[0.02]'}`}>
+    <div className={`my-4 rounded-xl border transition-colors ${open ? 'border-mi/35 bg-mi/[0.045]' : 'border-ink/10 bg-ink/[0.02]'}`}>
       <button onClick={() => setOpen(!open)} className="flex w-full items-center gap-2 px-4 py-2.5 text-left">
-        <span className={`flex h-5 w-5 shrink-0 items-center justify-center rounded-full border text-[11px] transition-transform ${open ? 'rotate-90 border-mi/60 text-mi' : 'border-white/20 text-ink-dim'}`}>›</span>
-        <span className="text-[11px] font-semibold uppercase tracking-[0.12em] text-mi">{open ? 'Solution' : 'Try it first, then open the solution'}</span>
+        <span className={`flex h-5 w-5 shrink-0 items-center justify-center rounded-full border text-[11px] transition-transform ${open ? 'rotate-90 border-mi/60 text-mi' : 'border-ink/20 text-ink-dim'}`}>›</span>
+        <span className="text-[12.5px] font-semibold text-mi">{open ? 'Solution' : 'Try it first, then open the solution'}</span>
         {title && <span className="text-[13px] font-semibold text-ink">· <Inline text={title} /></span>}
       </button>
-      {open && <div className="callout-body reveal border-t border-white/[0.06] px-4 pb-3.5 pt-2"><Blocks blocks={body} prefix={prefix} big={big} /></div>}
+      {open && <div className="callout-body reveal border-t border-ink/[0.06] px-4 pb-3.5 pt-2"><Blocks blocks={body} prefix={prefix} big={big} /></div>}
     </div>
   );
 }
@@ -234,7 +234,7 @@ function Blocks({ blocks, prefix, big = false }: { blocks: Block[]; prefix: stri
           case 'h2': return <h2 key={key} style={delay} className="reveal mb-3 mt-10 font-serif text-[1.55rem] leading-tight text-ink"><Inline text={b.text} /></h2>;
           case 'h3': return <h3 key={key} style={delay} className="reveal mb-2 mt-7 text-[1.02rem] font-semibold tracking-tight text-ink"><Inline text={b.text} /></h3>;
           case 'math': return <div key={key} style={delay} className="reveal math-block"><Tex display>{b.tex}</Tex></div>;
-          case 'hr': return <hr key={key} className="my-8 border-white/10" />;
+          case 'hr': return <hr key={key} className="my-8 border-ink/10" />;
           case 'code': return <div key={key} style={delay} className="reveal"><Code code={b.code} lang={b.lang} title={b.title} /></div>;
           case 'ul':
             return (
@@ -257,10 +257,10 @@ function Blocks({ blocks, prefix, big = false }: { blocks: Block[]; prefix: stri
             );
           case 'table':
             return (
-              <div key={key} style={delay} className="reveal my-4 overflow-x-auto rounded-lg border border-white/10">
+              <div key={key} style={delay} className="reveal my-4 overflow-x-auto rounded-lg border border-ink/10">
                 <table className="w-full text-sm">
-                  <thead><tr>{b.rows[0].map((c, j) => <th key={j} className="whitespace-nowrap bg-white/[0.04] px-3 py-2 text-left font-semibold text-ink-dim"><Inline text={c} big /></th>)}</tr></thead>
-                  <tbody>{b.rows.slice(1).map((r, j) => <tr key={j} className="border-t border-white/5">{r.map((c, k) => <td key={k} className="px-3 py-2 align-top"><Inline text={c} big /></td>)}</tr>)}</tbody>
+                  <thead><tr>{b.rows[0].map((c, j) => <th key={j} className="whitespace-nowrap bg-ink/[0.04] px-3 py-2 text-left font-semibold text-ink-dim"><Inline text={c} big /></th>)}</tr></thead>
+                  <tbody>{b.rows.slice(1).map((r, j) => <tr key={j} className="border-t border-ink/5">{r.map((c, k) => <td key={k} className="px-3 py-2 align-top"><Inline text={c} big /></td>)}</tr>)}</tbody>
                 </table>
               </div>
             );
@@ -276,7 +276,7 @@ function Blocks({ blocks, prefix, big = false }: { blocks: Block[]; prefix: stri
             const c = CALLOUT[b.kind] ?? CALLOUT.note;
             return (
               <div key={key} style={delay} className={`reveal my-5 rounded-xl border px-4 py-3.5 ${c.cls}`}>
-                <div className="mb-1.5 flex flex-wrap items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.12em] text-ink-dim">
+                <div className="mb-1.5 flex flex-wrap items-center gap-2 text-[12.5px] font-semibold text-ink-dim">
                   <span className={`h-1.5 w-1.5 rounded-full ${c.dot}`} />{c.label}{b.title && <span className="text-[13px] font-semibold normal-case tracking-normal text-ink">· <Inline text={b.title} /></span>}
                 </div>
                 <div className="callout-body"><Blocks blocks={b.body} prefix={key} big={big} /></div>

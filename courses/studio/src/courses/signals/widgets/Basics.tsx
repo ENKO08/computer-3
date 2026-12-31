@@ -92,7 +92,7 @@ const BUILD: Record<string, { label: string; from: string; terms: StepRamp[] }> 
   tri: { label: 'Triangle t, then 4 − t', from: 'Past paper B · Q1(c) signal', terms: [{ kind: 'r', c: 1, d: 0 }, { kind: 'r', c: -2, d: 2 }, { kind: 'r', c: 1, d: 4 }] },
   stair: { label: 'Staircase', from: 'Extra practice', terms: [{ kind: 'u', c: 1, d: 0 }, { kind: 'u', c: 1, d: 1 }, { kind: 'u', c: 1, d: 2 }, { kind: 'u', c: -3, d: 3 }] },
 };
-const TERM_COLORS = [CY, PU, AU, CO, MI, '#7DD3FC'];
+const TERM_COLORS = [CY, PU, AU, CO, MI, 'rgb(var(--t-plum))'];
 
 const termTex = (x: StepRamp, first: boolean) => {
   const fn = `${x.kind}(t${x.d === 0 ? '' : x.d > 0 ? `-${texNum(x.d)}` : `+${texNum(-x.d)}`})`;
@@ -130,7 +130,7 @@ export function BuildLab({ arg = '' }: { arg?: string }) {
           ]} />
         <div className="space-y-1.5">
           {terms.map((q, i) => (
-            <div key={i} className="grid items-center gap-x-3 gap-y-1 rounded-lg border border-white/[0.06] bg-bg/40 px-2.5 py-1.5 sm:grid-cols-[auto_minmax(0,1fr)_minmax(0,1fr)_auto]">
+            <div key={i} className="grid items-center gap-x-3 gap-y-1 rounded-lg border border-ink/[0.06] bg-bg/40 px-2.5 py-1.5 sm:grid-cols-[auto_minmax(0,1fr)_minmax(0,1fr)_auto]">
               <div className="flex items-center gap-2">
                 <span className="inline-block h-2.5 w-2.5 rounded-full" style={{ background: TERM_COLORS[i % TERM_COLORS.length] }} />
                 <Seg size="sm" value={q.kind} onChange={(v) => set(i, { kind: v })} options={[{ v: 'u', label: 'step' }, { v: 'r', label: 'ramp' }]} />
@@ -164,18 +164,18 @@ export function SigHero() {
   }, []); // eslint-disable-line react-hooks/exhaustive-deps
   const N = ORDERS[k];
   return (
-    <div className="rounded-2xl border border-white/[0.08] bg-bg-panel/80 p-3 shadow-glow backdrop-blur">
-      <div className="mb-1 flex items-center justify-between px-1 text-[11px] uppercase tracking-[0.14em] text-ink-mute">
+    <div className="rounded-2xl border border-ink/[0.08] bg-bg-panel p-3 backdrop-blur">
+      <div className="mb-1 flex items-center justify-between px-1 text-[12.5px] text-ink-mute">
         <span>Square wave from sines</span>
         <span className="font-mono normal-case tracking-normal text-accent">harmonics 1 to {N}</span>
       </div>
       <Plot xr={[-2 * Math.PI, 2 * Math.PI]} yr={[-1.45, 1.45]} h={160} w={520} xticks={[{ v: -2 * Math.PI, label: '−2π' }, { v: -Math.PI, label: '−π' }, { v: 0, label: '0' }, { v: Math.PI, label: 'π' }, { v: 2 * Math.PI, label: '2π' }]} yticks={[-1, 0, 1]}
         series={[
-          { pts: sample((t) => (Math.sin(t) >= 0 ? 1 : -1), -2 * Math.PI, 2 * Math.PI, 800), color: 'rgba(255,255,255,0.22)', width: 1.4 },
+          { pts: sample((t) => (Math.sin(t) >= 0 ? 1 : -1), -2 * Math.PI, 2 * Math.PI, 800), color: 'rgb(var(--t-ink) / 0.22)', width: 1.4 },
           { pts: sample((t) => partial(w, N, t), -2 * Math.PI, 2 * Math.PI, 900), color: ACC, width: 2.4 },
         ]} />
       <Plot xr={[0, 46]} yr={[0, 1.4]} h={110} w={520} xl="harmonic n" yl="bₙ" xstep={5} yticks={[0, 0.5, 1]}
-        bars={Array.from({ length: 45 }, (_, i) => i + 1).map((n) => ({ x: n, y: Math.abs(w.bn(n)), w: 0.7, color: n <= N ? ACC : 'rgba(255,255,255,0.14)', opacity: n <= N ? 0.9 : 1 }))} />
+        bars={Array.from({ length: 45 }, (_, i) => i + 1).map((n) => ({ x: n, y: Math.abs(w.bn(n)), w: 0.7, color: n <= N ? ACC : 'rgb(var(--t-ink) / 0.14)', opacity: n <= N ? 0.9 : 1 }))} />
     </div>
   );
 }

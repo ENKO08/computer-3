@@ -42,7 +42,7 @@ function CurvePlot({ sys, path, current }: { sys: NLSystem; path: number[][]; cu
       {c1.map((g, i) => <line key={`a${i}`} x1={s.x(g[0])} y1={s.y(g[1])} x2={s.x(g[2])} y2={s.y(g[3])} stroke={CY} strokeWidth={1.8} />)}
       {c2.map((g, i) => <line key={`b${i}`} x1={s.x(g[0])} y1={s.y(g[1])} x2={s.x(g[2])} y2={s.y(g[3])} stroke={AU} strokeWidth={1.8} />)}
       {shown.length > 1 && <polyline points={shown.map((p) => `${s.x(p[0])},${s.y(p[1])}`).join(' ')} fill="none" stroke={ACC} strokeWidth={1.6} strokeDasharray="4 3" />}
-      {shown.map((p, i) => <circle key={i} cx={s.x(p[0])} cy={s.y(p[1])} r={i === current ? 6 : 3.6} fill={i === 0 ? GR : ACC} stroke="#0E1117" strokeWidth={1.2} />)}
+      {shown.map((p, i) => <circle key={i} cx={s.x(p[0])} cy={s.y(p[1])} r={i === current ? 6 : 3.6} fill={i === 0 ? GR : ACC} stroke="rgb(var(--t-bg))" strokeWidth={1.2} />)}
     </g>
   );
   return (
@@ -85,21 +85,21 @@ export function FixedPointLab({ arg }: { arg: string }) {
           <div className="flex flex-col gap-1.5 overflow-x-auto py-1 text-[13px]">{sys.Gtex!.map((t, i) => <Tex key={i}>{t}</Tex>)}</div>
           <Row className="mt-2"><div className="w-72"><Slider value={iters} min={1} max={20} step={1} onChange={(v) => setIters(Math.round(v))} label="iterations" display={String(iters)} /></div></Row>
           <div className="mt-2 grid grid-cols-2 gap-2 text-[12px]">
-            <div className="rounded-lg border border-white/[0.07] bg-bg/60 px-2.5 py-1.5">{gs === 'gs' ? 'Gauss–Seidel' : 'Functional'}: {reach(rows) ? `${reach(rows)} iterations to 10⁻⁵` : 'not within 30'}</div>
-            <div className="rounded-lg border border-white/[0.07] bg-bg/60 px-2.5 py-1.5 text-ink-dim">{gs === 'gs' ? 'Functional' : 'Gauss–Seidel'}: {reach(other) ? `${reach(other)} iterations` : 'not within 60'}</div>
+            <div className="rounded-lg border border-ink/[0.07] bg-bg/60 px-2.5 py-1.5">{gs === 'gs' ? 'Gauss–Seidel' : 'Functional'}: {reach(rows) ? `${reach(rows)} iterations to 10⁻⁵` : 'not within 30'}</div>
+            <div className="rounded-lg border border-ink/[0.07] bg-bg/60 px-2.5 py-1.5 text-ink-dim">{gs === 'gs' ? 'Functional' : 'Gauss–Seidel'}: {reach(other) ? `${reach(other)} iterations` : 'not within 60'}</div>
           </div>
         </div>
         <div className="min-w-0">
           {sys.win ? <CurvePlot sys={sys} path={path} current={path.length - 1} /> : <Note tone="cy">{`Three unknowns, so there is no picture; the table shows the iterates closing in on the exact root $(0.5, 0, -\\pi/6) \\approx (0.5, 0, -0.5235988)$.`}</Note>}
         </div>
       </div>
-      <div className="mt-3 overflow-x-auto rounded-lg border border-white/[0.07]">
+      <div className="mt-3 overflow-x-auto rounded-lg border border-ink/[0.07]">
         <table className="w-full min-w-[26rem] text-right font-mono text-[12px]">
-          <thead><tr className="border-b border-white/[0.07] text-ink-mute"><th className="px-2 py-1.5 text-left font-normal">k</th>{sys.vars.map((v) => <th key={v} className="px-2 py-1.5 font-normal"><Inline text={`$${v}^{(k)}$`} /></th>)}<th className="px-2 py-1.5 font-normal"><Inline text="$\|x^{(k)}-x^{(k-1)}\|_\infty$" /></th></tr></thead>
+          <thead><tr className="border-b border-ink/[0.07] text-ink-mute"><th className="px-2 py-1.5 text-left font-normal">k</th>{sys.vars.map((v) => <th key={v} className="px-2 py-1.5 font-normal"><Inline text={`$${v}^{(k)}$`} /></th>)}<th className="px-2 py-1.5 font-normal"><Inline text="$\|x^{(k)}-x^{(k-1)}\|_\infty$" /></th></tr></thead>
           <tbody>
-            <tr className="border-b border-white/[0.04]"><td className="px-2 py-1 text-left text-ink-mute">0</td>{sys.start.map((v, i) => <td key={i} className="px-2 py-1 text-ink">{fmt(v, 8)}</td>)}<td className="px-2 py-1 text-ink-mute">—</td></tr>
+            <tr className="border-b border-ink/[0.04]"><td className="px-2 py-1 text-left text-ink-mute">0</td>{sys.start.map((v, i) => <td key={i} className="px-2 py-1 text-ink">{fmt(v, 8)}</td>)}<td className="px-2 py-1 text-ink-mute">—</td></tr>
             {shown.map((r, k) => (
-              <tr key={k} className="border-b border-white/[0.04]">
+              <tr key={k} className="border-b border-ink/[0.04]">
                 <td className="px-2 py-1 text-left text-ink-mute">{k + 1}</td>
                 {r.g.map((v, i) => <td key={i} className="px-2 py-1 text-ink">{fmt(v, 8)}</td>)}
                 <td className={`px-2 py-1 ${r.diff < 1e-5 ? 'text-mi' : 'text-ink-dim'}`}>{fmt(r.diff, 3)}</td>
@@ -164,12 +164,12 @@ export function NewtonLab({ arg }: { arg: string }) {
         </div>
         <div className="min-w-0">
           {sys.win ? <CurvePlot sys={sys} path={path} current={path.length - 1} /> : (
-            <div className="overflow-x-auto rounded-lg border border-white/[0.07]">
+            <div className="overflow-x-auto rounded-lg border border-ink/[0.07]">
               <table className="w-full text-right font-mono text-[12px]">
-                <thead><tr className="border-b border-white/[0.07] text-ink-mute"><th className="px-2 py-1.5 text-left font-normal">k</th>{xs.map((v) => <th key={v} className="px-2 py-1.5 font-normal"><Inline text={`$${v}$`} /></th>)}<th className="px-2 py-1.5 font-normal">‖h‖∞</th></tr></thead>
+                <thead><tr className="border-b border-ink/[0.07] text-ink-mute"><th className="px-2 py-1.5 text-left font-normal">k</th>{xs.map((v) => <th key={v} className="px-2 py-1.5 font-normal"><Inline text={`$${v}$`} /></th>)}<th className="px-2 py-1.5 font-normal">‖h‖∞</th></tr></thead>
                 <tbody>
                   {rows.map((x) => (
-                    <tr key={x.k} className={`border-b border-white/[0.04] ${x.k === s.i ? 'bg-accent/[0.08]' : ''}`}>
+                    <tr key={x.k} className={`border-b border-ink/[0.04] ${x.k === s.i ? 'bg-accent/[0.08]' : ''}`}>
                       <td className="px-2 py-1 text-left text-ink-mute">{x.k + 1}</td>
                       {(x.next ?? x.x).map((v, i) => <td key={i} className="px-2 py-1 text-ink">{fmt(v, 8)}</td>)}
                       <td className="px-2 py-1 text-ink-dim">{x.diff === null ? '—' : fmt(x.diff, 3)}</td>

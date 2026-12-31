@@ -2,9 +2,9 @@ import { ReactNode, ButtonHTMLAttributes } from 'react';
 
 export function Btn({ children, tone = 'ghost', className = '', ...rest }: ButtonHTMLAttributes<HTMLButtonElement> & { tone?: 'ghost' | 'primary' | 'quiet' | 'danger' }) {
   const tones = {
-    ghost: 'border border-white/10 bg-white/[0.03] text-ink hover:bg-white/[0.07] hover:border-white/20',
-    primary: 'border border-ac/50 bg-ac/15 text-ac hover:bg-ac/25 hover:border-ac/70 shadow-[0_0_18px_-6px_rgba(194,151,255,0.6)]',
-    quiet: 'text-ink-dim hover:text-ink hover:bg-white/5',
+    ghost: 'border border-ink/10 bg-ink/[0.03] text-ink hover:bg-ink/[0.07] hover:border-ink/20',
+    primary: 'border border-brand bg-brand text-ink hover:bg-brand-hover hover:border-brand-hover',
+    quiet: 'text-ink-dim hover:text-ink hover:bg-ink/5',
     danger: 'border border-co/40 bg-co/10 text-co hover:bg-co/20',
   };
   return (
@@ -19,13 +19,13 @@ export function Btn({ children, tone = 'ghost', className = '', ...rest }: Butto
 
 export function Seg<T extends string>({ value, options, onChange, size = 'md' }: { value: T; options: { v: T; label: ReactNode; title?: string }[]; onChange: (v: T) => void; size?: 'sm' | 'md' }) {
   return (
-    <div className="inline-flex rounded-lg border border-white/10 bg-white/[0.02] p-0.5">
+    <div className="inline-flex rounded-lg border border-ink/10 bg-ink/[0.02] p-0.5">
       {options.map((o) => (
         <button
           key={o.v}
           title={o.title}
           onClick={() => onChange(o.v)}
-          className={`rounded-md ${size === 'sm' ? 'px-2 py-0.5 text-[12px]' : 'px-2.5 py-1 text-[13px]'} font-medium transition-colors ${value === o.v ? 'bg-white/10 text-ink shadow-[inset_0_0_0_1px_rgba(255,255,255,0.08)]' : 'text-ink-mute hover:text-ink'}`}
+          className={`rounded-md ${size === 'sm' ? 'px-2 py-0.5 text-[12px]' : 'px-2.5 py-1 text-[13px]'} font-medium transition-colors ${value === o.v ? 'bg-ink/10 text-ink shadow-[inset_0_0_0_1px_rgb(var(--t-shade)/0.08)]' : 'text-ink-mute hover:text-ink'}`}
         >
           {o.label}
         </button>
@@ -37,10 +37,10 @@ export function Seg<T extends string>({ value, options, onChange, size = 'md' }:
 export function Chip({ on, onClick, children, color = 'cy', title }: { on: boolean; onClick: () => void; children: ReactNode; color?: 'cy' | 'au' | 'co' | 'mi' | 'pu' | 'ink'; title?: string }) {
   const c: Record<string, string> = {
     cy: 'border-cy/50 text-cy bg-cy/10', au: 'border-au/50 text-au bg-au/10', co: 'border-co/50 text-co bg-co/10',
-    mi: 'border-mi/50 text-mi bg-mi/10', pu: 'border-pu/60 text-[#C9A6DA] bg-pu/15', ink: 'border-white/30 text-ink bg-white/10',
+    mi: 'border-mi/50 text-mi bg-mi/10', pu: 'border-pu/60 text-pu bg-pu/15', ink: 'border-ink/30 text-ink bg-ink/10',
   };
   return (
-    <button title={title} onClick={onClick} className={`rounded-full border px-2.5 py-0.5 text-[12px] font-medium transition-colors ${on ? c[color] : 'border-white/10 text-ink-mute hover:text-ink hover:border-white/20'}`}>
+    <button title={title} onClick={onClick} className={`rounded-full border px-2.5 py-0.5 text-[12px] font-medium transition-colors ${on ? c[color] : 'border-ink/10 text-ink-mute hover:text-ink hover:border-ink/20'}`}>
       {children}
     </button>
   );
@@ -48,10 +48,10 @@ export function Chip({ on, onClick, children, color = 'cy', title }: { on: boole
 
 export function Card({ children, className = '', title, right }: { children: ReactNode; className?: string; title?: ReactNode; right?: ReactNode }) {
   return (
-    <div className={`rounded-xl border border-white/[0.08] bg-bg-panel ${className}`}>
+    <div className={`rounded-xl border border-ink/[0.08] bg-bg-panel ${className}`}>
       {title && (
-        <div className="flex items-center justify-between gap-2 border-b border-white/[0.06] px-3.5 py-2">
-          <div className="text-[11px] font-semibold uppercase tracking-[0.12em] text-ink-mute">{title}</div>
+        <div className="flex items-center justify-between gap-2 border-b border-ink/[0.06] px-3.5 py-2">
+          <div className="text-[12.5px] font-semibold text-ink-mute">{title}</div>
           {right}
         </div>
       )}
@@ -89,9 +89,9 @@ export function Badge({ kind, children }: { kind: 'stable' | 'marginal' | 'unsta
     stable: 'bg-mi/15 text-mi border-mi/40',
     marginal: 'bg-au/15 text-au border-au/40',
     unstable: 'bg-co/20 text-co border-co/50 animate-flash',
-    info: 'bg-white/5 text-ink-dim border-white/10',
+    info: 'bg-ink/5 text-ink-dim border-ink/10',
   }[kind];
-  return <span className={`inline-flex items-center gap-1.5 rounded-md border px-2 py-0.5 text-[11px] font-bold uppercase tracking-[0.1em] ${k}`}>{children}</span>;
+  return <span className={`inline-flex items-center gap-1.5 rounded-md border px-2 py-0.5 text-[12.5px] font-bold ${k}`}>{children}</span>;
 }
 
 export const Icon = {
@@ -104,6 +104,8 @@ export const Icon = {
   back: <svg viewBox="0 0 16 16" className="h-3.5 w-3.5" fill="none" stroke="currentColor" strokeWidth="1.8"><path d="M10 3L5 8l5 5" /></svg>,
   next: <svg viewBox="0 0 16 16" className="h-3.5 w-3.5" fill="none" stroke="currentColor" strokeWidth="1.8"><path d="M6 3l5 5-5 5" /></svg>,
   sim: <svg viewBox="0 0 16 16" className="h-3.5 w-3.5" fill="none" stroke="currentColor" strokeWidth="1.5"><path d="M1.5 8h13M8 1.5v13" opacity=".5" /><path d="M4 4l3 3M7 4L4 7" /><circle cx="11" cy="11" r="2" /></svg>,
+  target: <svg viewBox="0 0 16 16" className="h-3.5 w-3.5" fill="none" stroke="currentColor" strokeWidth="1.5"><circle cx="8" cy="8" r="6.5" /><circle cx="8" cy="8" r="3.5" /><circle cx="8" cy="8" r=".8" fill="currentColor" /></svg>,
+  flag: <svg viewBox="0 0 16 16" className="h-3.5 w-3.5" fill="none" stroke="currentColor" strokeWidth="1.5"><path d="M3.5 14V2.5M3.5 3h8l-1.8 2.8L11.5 8.5h-8" /></svg>,
   check: <svg viewBox="0 0 16 16" className="h-3.5 w-3.5" fill="none" stroke="currentColor" strokeWidth="2"><path d="M3 8.5l3 3 7-7" /></svg>,
   cross: <svg viewBox="0 0 16 16" className="h-3.5 w-3.5" fill="none" stroke="currentColor" strokeWidth="2"><path d="M4 4l8 8M12 4l-8 8" /></svg>,
   sweep: <svg viewBox="0 0 16 16" className="h-3.5 w-3.5" fill="none" stroke="currentColor" strokeWidth="1.6"><path d="M2 12c3 0 4-8 7-8s3 4 5 4" /></svg>,

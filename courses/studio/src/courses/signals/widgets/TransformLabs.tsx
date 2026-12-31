@@ -55,14 +55,14 @@ export function PlaneSVG({ plane, poles, zeros, roc, size = 300 }: { plane: Plan
         {plane === 'z' && roc.exists && roc.lo > 0 && <circle cx={sx(0)} cy={sy(0)} r={roc.lo * unit} fill="none" stroke={ACC} strokeDasharray="5 4" />}
         {plane === 'z' && roc.exists && Number.isFinite(roc.hi) && <circle cx={sx(0)} cy={sy(0)} r={roc.hi * unit} fill="none" stroke={ACC} strokeDasharray="5 4" />}
       </g>
-      <line x1={pad - 6} x2={W - pad + 6} y1={sy(0)} y2={sy(0)} stroke="rgba(255,255,255,0.35)" />
-      <line x1={sx(0)} x2={sx(0)} y1={pad - 6} y2={H - pad + 6} stroke={plane === 's' ? MI : 'rgba(255,255,255,0.35)'} strokeWidth={plane === 's' ? 1.8 : 1} />
+      <line x1={pad - 6} x2={W - pad + 6} y1={sy(0)} y2={sy(0)} stroke="rgb(var(--t-ink) / 0.35)" />
+      <line x1={sx(0)} x2={sx(0)} y1={pad - 6} y2={H - pad + 6} stroke={plane === 's' ? MI : 'rgb(var(--t-ink) / 0.35)'} strokeWidth={plane === 's' ? 1.8 : 1} />
       {plane === 'z' && <circle cx={sx(0)} cy={sy(0)} r={unit} fill="none" stroke={MI} strokeWidth={1.6} />}
-      {ticks.filter((v) => v !== 0).map((v) => <g key={v}><line x1={sx(v)} x2={sx(v)} y1={sy(0) - 3} y2={sy(0) + 3} stroke="rgba(255,255,255,0.4)" /><text x={sx(v)} y={sy(0) + 15} textAnchor="middle" fontSize="10.5" fill="#7D8590" fontFamily="JetBrains Mono, monospace">{v}</text></g>)}
-      <text x={W - pad + 2} y={sy(0) - 6} textAnchor="end" fontSize="11" fill="#AAB4BF">{plane === 's' ? 'σ = Re s' : 'Re z'}</text>
-      <text x={sx(0) + 6} y={pad - 10} fontSize="11" fill={plane === 's' ? MI : '#AAB4BF'}>{plane === 's' ? 'jω axis' : 'Im z'}</text>
+      {ticks.filter((v) => v !== 0).map((v) => <g key={v}><line x1={sx(v)} x2={sx(v)} y1={sy(0) - 3} y2={sy(0) + 3} stroke="rgb(var(--t-ink) / 0.4)" /><text x={sx(v)} y={sy(0) + 15} textAnchor="middle" fontSize="10.5" fill="rgb(var(--t-mute))" fontFamily="JetBrains Mono, monospace">{v}</text></g>)}
+      <text x={W - pad + 2} y={sy(0) - 6} textAnchor="end" fontSize="11" fill="rgb(var(--t-dim))">{plane === 's' ? 'σ = Re s' : 'Re z'}</text>
+      <text x={sx(0) + 6} y={pad - 10} fontSize="11" fill={plane === 's' ? MI : 'rgb(var(--t-dim))'}>{plane === 's' ? 'jω axis' : 'Im z'}</text>
       {plane === 'z' && <text x={sx(0) + unit * 0.72 + 4} y={sy(0) - unit * 0.72 - 4} fontSize="10.5" fill={MI}>|z| = 1</text>}
-      {uniq(zeros).map((z, i) => <g key={`z${i}`}><circle cx={sx(z.re)} cy={sy(z.im)} r={6.5} fill="#141820" stroke={CY} strokeWidth={2} />{count(zeros, z) > 1 && <text x={sx(z.re) + 9} y={sy(z.im) - 8} fontSize="11" fill={CY}>{count(zeros, z)}</text>}</g>)}
+      {uniq(zeros).map((z, i) => <g key={`z${i}`}><circle cx={sx(z.re)} cy={sy(z.im)} r={6.5} fill="rgb(var(--t-panel))" stroke={CY} strokeWidth={2} />{count(zeros, z) > 1 && <text x={sx(z.re) + 9} y={sy(z.im) - 8} fontSize="11" fill={CY}>{count(zeros, z)}</text>}</g>)}
       {uniq(poles).map((p, i) => <g key={`p${i}`} stroke={CO} strokeWidth={2.4}><line x1={sx(p.re) - 6} x2={sx(p.re) + 6} y1={sy(p.im) - 6} y2={sy(p.im) + 6} /><line x1={sx(p.re) - 6} x2={sx(p.re) + 6} y1={sy(p.im) + 6} y2={sy(p.im) - 6} />{count(poles, p) > 1 && <text x={sx(p.re) + 9} y={sy(p.im) - 8} fontSize="11" fill={CO} stroke="none">{count(poles, p)}</text>}</g>)}
       {!roc.exists && <text x={W / 2} y={pad + 4} textAnchor="middle" fontSize="12.5" fill={CO}>no region of convergence</text>}
     </svg>

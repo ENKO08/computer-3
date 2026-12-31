@@ -5,11 +5,11 @@ import { Tex } from '../../../kit/components/Tex';
 import { fmtP, frac } from '../engine/prob';
 
 export const ACC = 'rgb(var(--accent))';
-export const CY = '#58C4DD';
-export const CO = '#FC6255';
-export const MI = '#83C167';
-export const PU = '#B48EDB';
-export const DIM = 'rgba(255,255,255,0.32)';
+export const CY = 'rgb(var(--t-blue))';
+export const CO = 'rgb(var(--t-co))';
+export const MI = 'rgb(var(--t-mi))';
+export const PU = 'rgb(var(--t-violet))';
+export const DIM = 'rgb(var(--t-ink) / 0.32)';
 
 /** A compact drop-down for choosing which distribution from the notes to show. */
 export function Picker<T extends string>({ value, options, onChange, label = 'From the notes' }: { value: T; options: { v: T; label: string }[]; onChange: (v: T) => void; label?: string }) {
@@ -19,7 +19,7 @@ export function Picker<T extends string>({ value, options, onChange, label = 'Fr
       <select
         value={value}
         onChange={(e) => onChange(e.target.value as T)}
-        className="max-w-[15rem] rounded-lg border border-white/[0.12] bg-bg px-2 py-1 text-[12.5px] text-ink outline-none focus:border-accent/60"
+        className="max-w-[15rem] rounded-lg border border-ink/[0.12] bg-bg px-2 py-1 text-[12.5px] text-ink outline-none focus:border-accent/60"
       >
         {options.map((o) => <option key={o.v} value={o.v}>{o.label}</option>)}
       </select>

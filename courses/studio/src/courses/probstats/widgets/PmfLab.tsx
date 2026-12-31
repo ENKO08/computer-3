@@ -69,20 +69,20 @@ function Check({ k, setK, view, setView }: { k: string; setK: (k: string) => voi
             xticks={xs.length <= 14 ? xs.map((x) => ({ v: x, label: fmtX(x) })) : undefined} xl="x" yl="f(x)"
             bars={xs.map((x, i) => ({ x, y: ps[i], w: bw, color: ps[i] < 0 ? CO : ev.has(x) ? ACC : CY, opacity: 0.85, label: xs.length <= 9 ? pf(ps[i]) : undefined }))}
             dots={view === 'spike' ? xs.map((x, i) => ({ x, y: ps[i], r: 4.5, color: ps[i] < 0 ? CO : ev.has(x) ? ACC : CY })) : []}
-            hlines={[{ v: 0, color: 'rgba(255,255,255,0.3)', dash: '' }]}
+            hlines={[{ v: 0, color: 'rgb(var(--t-ink) / 0.3)', dash: '' }]}
             onPointer={(x, _y, kind) => { if (kind === 'down') { const v = xs.reduce((b, c) => (Math.abs(c - x) < Math.abs(b - x) ? c : b), xs[0]); toggle(v); } }}
           />
           {P.infinite && <p className="mt-1 text-[12px] text-ink-mute">The values go on for ever; the first {xs.length} are drawn. Their partial sum is {fmtP(shownSum, 6)} and the full geometric series adds to exactly 1.</p>}
         </div>
         <div className="space-y-2">
           <div className={`rounded-lg border px-3 py-2 text-[13px] ${neg.length ? 'border-co/40 bg-co/[0.06]' : 'border-mi/35 bg-mi/[0.06]'}`}>
-            <div className="text-[10.5px] uppercase tracking-[0.1em] text-ink-mute">Condition 1 · f(x) ≥ 0</div>
+            <div className="text-[12.5px] text-ink-mute">Condition 1 · f(x) ≥ 0</div>
             {neg.length ? <span className="text-co">Fails: f({neg.map(fmtX).join('), f(')}) is negative.</span> : <span className="text-mi">Holds — no negative values.</span>}
           </div>
           <div className={`rounded-lg border px-3 py-2 text-[13px] ${Math.abs(infSum - 1) > 1e-9 ? 'border-co/40 bg-co/[0.06]' : 'border-mi/35 bg-mi/[0.06]'}`}>
-            <div className="text-[10.5px] uppercase tracking-[0.1em] text-ink-mute">Condition 2 · Σ f(x) = 1</div>
+            <div className="text-[12.5px] text-ink-mute">Condition 2 · Σ f(x) = 1</div>
             <div className="font-mono text-ink">Σ = {P.infinite ? '1 (geometric series)' : both(shownSum)}</div>
-            <div className="mt-1 h-1.5 rounded-full bg-white/[0.07]"><div className="h-full rounded-full" style={{ width: `${Math.min(100, (Math.min(shownSum, 2) / 2) * 100)}%`, background: Math.abs(infSum - 1) < 1e-9 ? MI : CO }} /></div>
+            <div className="mt-1 h-1.5 rounded-full bg-ink/[0.07]"><div className="h-full rounded-full" style={{ width: `${Math.min(100, (Math.min(shownSum, 2) / 2) * 100)}%`, background: Math.abs(infSum - 1) < 1e-9 ? MI : CO }} /></div>
             <div className="mt-0.5 flex justify-between font-mono text-[10px] text-ink-mute"><span>0</span><span>1</span><span>2</span></div>
           </div>
           <div className={`rounded-lg px-3 py-2 text-[13.5px] font-semibold ${ok ? 'bg-mi/15 text-mi' : 'bg-co/15 text-co'}`}>{ok ? 'Verdict: it is a PMF.' : neg.length && Math.abs(infSum - 1) < 1e-9 ? 'Verdict: not a PMF — it adds to 1 but has a negative value.' : 'Verdict: not a PMF.'}</div>
@@ -93,8 +93,8 @@ function Check({ k, setK, view, setView }: { k: string; setK: (k: string) => voi
         <div className="overflow-x-auto">
           <table className="mx-auto border-collapse font-mono text-[12.5px]">
             <tbody>
-              <tr><th className="border border-white/10 px-2 py-1 text-ink-mute">x</th>{xs.map((x) => <td key={x} className="border border-white/10 px-2 py-1 text-center text-ink">{fmtX(x)}</td>)}<th className="border border-white/10 px-2 py-1 text-ink-mute">total</th></tr>
-              <tr><th className="border border-white/10 px-2 py-1 text-ink-mute">f(x)</th>{ps.map((p, i) => <td key={i} className={`border border-white/10 px-2 py-1 text-center ${p < 0 ? 'text-co' : 'text-ink'}`}>{pf(p)}</td>)}<td className="border border-white/10 px-2 py-1 text-center text-accent">{pf(shownSum)}</td></tr>
+              <tr><th className="border border-ink/10 px-2 py-1 text-ink-mute">x</th>{xs.map((x) => <td key={x} className="border border-ink/10 px-2 py-1 text-center text-ink">{fmtX(x)}</td>)}<th className="border border-ink/10 px-2 py-1 text-ink-mute">total</th></tr>
+              <tr><th className="border border-ink/10 px-2 py-1 text-ink-mute">f(x)</th>{ps.map((p, i) => <td key={i} className={`border border-ink/10 px-2 py-1 text-center ${p < 0 ? 'text-co' : 'text-ink'}`}>{pf(p)}</td>)}<td className="border border-ink/10 px-2 py-1 text-center text-accent">{pf(shownSum)}</td></tr>
             </tbody>
           </table>
         </div>
@@ -127,7 +127,7 @@ function Const({ k, setK }: { k: string; setK: (k: string) => void }) {
         </div>
         <div className="space-y-2">
           <Readout label="Σ f(x)" value={`${fmtP(sum, 5)}${near ? '  ✓' : ''}`} tone={near ? 'mi' : 'co'} />
-          <div className="rounded-lg border border-white/[0.07] bg-bg/50 px-3 py-2 text-[13px] leading-relaxed text-ink-dim">
+          <div className="rounded-lg border border-ink/[0.07] bg-bg/50 px-3 py-2 text-[13px] leading-relaxed text-ink-dim">
             {C.known ? (
               <Inline text={`The known values add to $\\tfrac14+\\tfrac12+\\tfrac18=\\tfrac78$, so $k = 1-\\tfrac78 = \\tfrac18$.`} />
             ) : C.infinite ? (

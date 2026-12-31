@@ -1,5 +1,6 @@
 import tailwindcss from '@tailwindcss/vite';
 import react from '@vitejs/plugin-react';
+import { calmTheme } from '../../theme/inline.mjs';
 import { defineConfig, type Plugin } from 'vite';
 import { viteSingleFile } from 'vite-plugin-singlefile';
 
@@ -15,6 +16,6 @@ const slimKatex: Plugin = {
 
 // viteSingleFile inlines the JS, CSS and fonts, so dist/index.html opens on its own, offline.
 export default defineConfig({
-  plugins: [slimKatex, react(), tailwindcss(), viteSingleFile()],
+  plugins: [slimKatex, react(), tailwindcss(), viteSingleFile(), calmTheme()],
   build: { assetsInlineLimit: 100_000_000, chunkSizeWarningLimit: 5000 },
 });

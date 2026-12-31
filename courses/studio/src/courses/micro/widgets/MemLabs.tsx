@@ -7,7 +7,7 @@ import { info, decodeAddress, aliases, chipRanges, decodeTable, memoryMap, type 
 import { decodeControl, busCycle } from '../engine/signals';
 import { nameByte } from '../engine/cpu';
 import { UNITS, parseSize, addr } from '../engine/mpu';
-import { Picker, Note, Row, Sub, hex, bin, group3, ACC, CY, AU, PU, PK, MUTE } from './common';
+import { fade, Picker, Note, Row, Sub, hex, bin, group3, ACC, CY, AU, PU, PK, INK, MUTE } from './common';
 
 // ================================================================================================ sizes and bytes
 export function UnitsLab({ arg }: { arg: string }) {
@@ -51,7 +51,7 @@ export function UnitsLab({ arg }: { arg: string }) {
               <thead><tr className="text-[11px] text-ink-mute"><th className="py-1 text-left font-medium">unit</th><th className="text-left font-medium">power of 2</th><th className="text-right font-medium">bytes</th><th className="text-right font-medium">address lines</th></tr></thead>
               <tbody className="font-mono">
                 {UNITS.map((u) => (
-                  <tr key={u.short} className={`border-t border-white/[0.06] ${u.pow === Math.floor(lines / 10) * 10 && lines >= 10 ? 'bg-accent/10' : ''}`}>
+                  <tr key={u.short} className={`border-t border-ink/[0.06] ${u.pow === Math.floor(lines / 10) * 10 && lines >= 10 ? 'bg-accent/10' : ''}`}>
                     <td className="py-1 text-ink">1 {u.short}</td><td className="text-ink-dim">2^{u.pow}</td><td className="text-right text-ink">{group3(2n ** BigInt(u.pow))}</td><td className="text-right text-ink-dim">{u.pow}</td>
                   </tr>
                 ))}
@@ -65,7 +65,7 @@ export function UnitsLab({ arg }: { arg: string }) {
             {Array.from({ length: 8 }, (_, k) => 7 - k).map((b) => {
               const on = (byte >> b) & 1;
               return (
-                <button key={b} onClick={() => setByte(byte ^ (1 << b))} className={`flex h-12 w-10 flex-col items-center justify-center rounded-lg border font-mono ${on ? 'border-accent/60 bg-accent/15 text-accent' : 'border-white/15 text-ink-dim'}`}>
+                <button key={b} onClick={() => setByte(byte ^ (1 << b))} className={`flex h-12 w-10 flex-col items-center justify-center rounded-lg border font-mono ${on ? 'border-accent/60 bg-accent/15 text-accent' : 'border-ink/15 text-ink-dim'}`}>
                   <span className="text-[18px]">{on}</span><span className="text-[9.5px] text-ink-mute">b{b}</span>
                 </button>
               );
@@ -108,7 +108,7 @@ export function IoMapLab({ arg }: { arg: string }) {
   const ctl = decodeControl(pins);
   const cycle = busCycle(op.kind, op.space);
   const memSegs = mode === 'memory'
-    ? [{ name: 'RAM', from: 0x0000, to: 0x7fff, c: CY }, { name: 'ROM', from: 0x8000, to: 0xefff, c: PU }, { name: 'I/O', from: 0xf000, to: 0xf0ff, c: AU }, { name: 'unused', from: 0xf100, to: 0xffff, c: 'rgba(255,255,255,0.08)' }]
+    ? [{ name: 'RAM', from: 0x0000, to: 0x7fff, c: CY }, { name: 'ROM', from: 0x8000, to: 0xefff, c: PU }, { name: 'I/O', from: 0xf000, to: 0xf0ff, c: AU }, { name: 'unused', from: 0xf100, to: 0xffff, c: 'rgb(var(--t-ink) / 0.08)' }]
     : [{ name: 'RAM', from: 0x0000, to: 0x7fff, c: CY }, { name: 'ROM', from: 0x8000, to: 0xffff, c: PU }];
   const hit = (s: { from: number; to: number }) => op.space === 'memory' && op.address >= s.from && op.address <= s.to;
   return (
@@ -123,13 +123,13 @@ export function IoMapLab({ arg }: { arg: string }) {
           <Sub>{mode === 'memory' ? 'One address space: 0000h–FFFFh' : 'Memory space 0000h–FFFFh, plus a separate I/O space 00h–FFh'}</Sub>
           <div className="space-y-1">
             {memSegs.map((s) => (
-              <div key={s.name} className={`flex items-center justify-between rounded-md border px-2 py-1.5 font-mono text-[12px] ${hit(s) ? 'border-white/70' : 'border-white/[0.06]'}`} style={{ background: `${s.c === 'rgba(255,255,255,0.08)' ? s.c : s.c + '22'}` }}>
+              <div key={s.name} className={`flex items-center justify-between rounded-md border px-2 py-1.5 font-mono text-[12px] ${hit(s) ? 'border-ink/70' : 'border-ink/[0.06]'}`} style={{ background: s.c === 'rgb(var(--t-ink) / 0.08)' ? s.c : fade(s.c, 0.133) }}>
                 <span className="text-ink">{s.name}{s.name === 'I/O' && <span className="text-ink-mute"> · keyboard F000, display F001, timer F002</span>}</span>
                 <span className="text-ink-mute">{hex(s.from, 4)}–{hex(s.to, 4)}</span>
               </div>
             ))}
             {mode === 'port' && (
-              <div className={`mt-2 rounded-md border px-2 py-1.5 font-mono text-[12px] ${op.space === 'io' ? 'border-white/70' : 'border-white/[0.06]'}`} style={{ background: `${AU}22` }}>
+              <div className={`mt-2 rounded-md border px-2 py-1.5 font-mono text-[12px] ${op.space === 'io' ? 'border-ink/70' : 'border-ink/[0.06]'}`} style={{ background: fade(AU, 0.133) }}>
                 <span className="text-ink">I/O ports</span><span className="text-ink-mute"> · keyboard 00h, display 01h, timer 02h</span>
               </div>
             )}
@@ -151,7 +151,7 @@ export function IoMapLab({ arg }: { arg: string }) {
             <thead><tr className="text-ink-mute"><th className="py-1 text-left font-medium">phase</th><th className="font-medium">address</th><th className="font-medium">RD̄</th><th className="font-medium">WR̄</th><th className="text-left font-medium">data bus</th></tr></thead>
             <tbody>
               {cycle.map((ph) => (
-                <tr key={ph.name} className="border-t border-white/[0.06]" title={ph.note}>
+                <tr key={ph.name} className="border-t border-ink/[0.06]" title={ph.note}>
                   <td className="py-1 text-ink">{ph.name}</td>
                   <td className="text-center font-mono">{ph.address ? <span className="text-cy">valid</span> : <span className="text-ink-mute">—</span>}</td>
                   <td className={`text-center font-mono ${ph.rd === 0 ? 'text-accent' : 'text-ink-mute'}`}>{ph.rd}</td>
@@ -205,7 +205,7 @@ export function DecodeLab({ arg }: { arg: string }) {
     if (at < I.addressable) full.push({ start: at, end: I.addressable - 1, chip: null, image: false });
     return full;
   }, [c, I.error, I.addressable]);
-  const chipCols = [CY, ACC, AU, PU, PK, '#9FB3C8', '#E8A87C', '#7FD1B9'];
+  const chipCols = [CY, ACC, AU, PU, PK, 'rgb(var(--t-slate))', 'rgb(var(--t-brown))', 'rgb(var(--t-teal))'];
 
   return (
     <Panel
@@ -241,7 +241,7 @@ export function DecodeLab({ arg }: { arg: string }) {
                     <td className="pr-2 text-left font-sans text-[12px] font-semibold" style={{ color: chipCols[k % chipCols.length] }}>MEM{k}</td>
                     {row.map((v, j) => {
                       const role = table.head[j].role;
-                      return <td key={j} className="h-6 w-6 rounded" style={{ background: role === 'select' ? 'rgba(63,185,80,0.16)' : role === 'unused' ? 'rgba(240,198,116,0.12)' : 'rgba(88,196,221,0.07)', color: role === 'internal' ? MUTE : role === 'unused' ? AU : '#E6EDF3' }}>{v}</td>;
+                      return <td key={j} className="h-6 w-6 rounded" style={{ background: role === 'select' ? 'rgb(var(--t-deep) / 0.16)' : role === 'unused' ? 'rgb(var(--t-au) / 0.12)' : 'rgb(var(--t-blue) / 0.07)', color: role === 'internal' ? MUTE : role === 'unused' ? AU : 'rgb(var(--t-ink))' }}>{v}</td>;
                     })}
                     <td className="pl-2 text-left text-[11.5px] text-ink-dim">{chipRanges(c, k).slice(0, 4).map((r) => `${hex(r.start, digits)}–${hex(r.end, digits)}`).join(', ')}{chipRanges(c, k).length > 4 ? ' …' : ''}</td>
                   </tr>
@@ -256,13 +256,13 @@ export function DecodeLab({ arg }: { arg: string }) {
           </div>
           <div className="mt-3">
             <Sub>Memory map ({hex(0, digits)}h at the left, {hex(I.addressable - 1, digits)}h at the right)</Sub>
-            <div className="flex h-9 w-full overflow-hidden rounded-md border border-white/10">
+            <div className="flex h-9 w-full overflow-hidden rounded-md border border-ink/10">
               {segs.map((s, i) => {
                 const w = ((s.end - s.start + 1) / I.addressable) * 100;
                 return (
                   <div key={i} title={`${s.chip === null ? 'not used' : `MEM${s.chip}${s.image ? ' (image)' : ''}`}: ${hex(s.start, digits)}–${hex(s.end, digits)}`}
                     className="flex items-center justify-center border-r border-bg text-[10px] font-semibold"
-                    style={{ width: `${w}%`, background: s.chip === null ? 'rgba(255,255,255,0.04)' : `${chipCols[s.chip % chipCols.length]}${s.image ? '30' : '70'}`, color: s.chip === null ? MUTE : '#0E1117', backgroundImage: s.image ? 'repeating-linear-gradient(45deg, rgba(255,255,255,0.18) 0 3px, transparent 3px 7px)' : undefined }}>
+                    style={{ width: `${w}%`, background: s.chip === null ? 'rgb(var(--t-ink) / 0.04)' : fade(chipCols[s.chip % chipCols.length], s.image ? 0.1882 : 0.4392), color: s.chip === null ? MUTE : INK, backgroundImage: s.image ? 'repeating-linear-gradient(45deg, rgb(var(--t-ink) / 0.18) 0 3px, transparent 3px 7px)' : undefined }}>
                     {w > 6 ? (s.chip === null ? 'not used' : `M${s.chip}`) : ''}
                   </div>
                 );
@@ -310,7 +310,7 @@ export function MemMapLab({ arg }: { arg: string }) {
   const top = 16 ** digits - 1;
   const over = map.length > 0 && map[map.length - 1].end > top;
   const total = map.reduce((s, m) => s + m.bytes, 0);
-  const cols = [CY, PU, ACC, AU, PK, '#9FB3C8', '#E8A87C'];
+  const cols = [CY, PU, ACC, AU, PK, 'rgb(var(--t-slate))', 'rgb(var(--t-brown))'];
   const cur = map[Math.min(sel, map.length - 1)];
   return (
     <Panel
@@ -332,10 +332,10 @@ export function MemMapLab({ arg }: { arg: string }) {
               <thead><tr className="text-[11px] text-ink-mute"><th className="py-1 text-left font-medium">device</th><th className="text-left font-medium">size</th><th className="text-right font-medium">start</th><th className="text-right font-medium">end</th><th /></tr></thead>
               <tbody>
                 {devs.map((d, i) => (
-                  <tr key={i} onClick={() => setSel(i)} className={`border-t border-white/[0.06] ${i === sel ? 'bg-white/[0.04]' : ''}`}>
-                    <td className="py-1 pr-1"><input value={d.name} onChange={(e) => edit(i, { name: e.target.value })} className="w-20 rounded border border-white/10 bg-bg px-1.5 py-0.5 text-[12.5px] text-ink outline-none" style={{ borderLeft: `3px solid ${cols[i % cols.length]}` }} /></td>
-                    <td className="pr-1"><span className="inline-flex gap-1"><input type="number" min={1} value={d.size} onChange={(e) => edit(i, { size: Math.max(1, Number(e.target.value) || 1) })} className="w-16 rounded border border-white/10 bg-bg px-1.5 py-0.5 font-mono text-[12.5px] text-ink outline-none" />
-                      <select value={d.unit} onChange={(e) => edit(i, { unit: e.target.value as Unit })} className="rounded border border-white/10 bg-bg px-1 text-[12px] text-ink outline-none"><option>B</option><option>KB</option><option>MB</option></select></span></td>
+                  <tr key={i} onClick={() => setSel(i)} className={`border-t border-ink/[0.06] ${i === sel ? 'bg-ink/[0.04]' : ''}`}>
+                    <td className="py-1 pr-1"><input value={d.name} onChange={(e) => edit(i, { name: e.target.value })} className="w-20 rounded border border-ink/10 bg-bg px-1.5 py-0.5 text-[12.5px] text-ink outline-none" style={{ borderLeft: `3px solid ${cols[i % cols.length]}` }} /></td>
+                    <td className="pr-1"><span className="inline-flex gap-1"><input type="number" min={1} value={d.size} onChange={(e) => edit(i, { size: Math.max(1, Number(e.target.value) || 1) })} className="w-16 rounded border border-ink/10 bg-bg px-1.5 py-0.5 font-mono text-[12.5px] text-ink outline-none" />
+                      <select value={d.unit} onChange={(e) => edit(i, { unit: e.target.value as Unit })} className="rounded border border-ink/10 bg-bg px-1 text-[12px] text-ink outline-none"><option>B</option><option>KB</option><option>MB</option></select></span></td>
                     <td className="text-right font-mono text-ink">{map[i] ? addr(map[i].start, digits) : ''}</td>
                     <td className={`text-right font-mono ${map[i] && map[i].end > top ? 'text-co' : 'text-accent'}`}>{map[i] ? addr(map[i].end, digits) : ''}</td>
                     <td className="whitespace-nowrap pl-1 text-right">
@@ -349,7 +349,7 @@ export function MemMapLab({ arg }: { arg: string }) {
             </table>
           </div>
           {cur && (
-            <div className="mt-3 rounded-lg border border-white/[0.08] bg-bg/60 px-3 py-2 text-[13px] text-ink-dim">
+            <div className="mt-3 rounded-lg border border-ink/[0.08] bg-bg/60 px-3 py-2 text-[13px] text-ink-dim">
               <span className="font-semibold text-ink">{cur.name}</span>: size {group3(cur.bytes)} bytes = {hex(cur.bytes)}h. End = start + size − 1 = {addr(cur.start, digits)} + {hex(cur.bytes)}h − 1 = <span className="font-mono text-accent">{addr(cur.end, digits)}</span>. The next device starts at {addr(cur.end + 1, digits)}.
             </div>
           )}
@@ -358,13 +358,13 @@ export function MemMapLab({ arg }: { arg: string }) {
         </div>
         <div>
           <Sub>Map (lowest address at the top)</Sub>
-          <div className="flex flex-col overflow-hidden rounded-md border border-white/10">
+          <div className="flex flex-col overflow-hidden rounded-md border border-ink/10">
             {map.map((m, i) => {
               const h = Math.max(24, Math.min(110, (m.bytes / Math.max(1, total)) * 260));
               return (
-                <button key={i} onClick={() => setSel(i)} className="relative flex items-center justify-between border-b border-bg px-2 text-left" style={{ height: h, background: `${cols[i % cols.length]}${i === sel ? '66' : '33'}` }}>
+                <button key={i} onClick={() => setSel(i)} className="relative flex items-center justify-between border-b border-bg px-2 text-left" style={{ height: h, background: fade(cols[i % cols.length], i === sel ? 0.4 : 0.2) }}>
                   <span className="text-[12px] font-semibold text-ink">{m.name}</span>
-                  <span className="text-right font-mono text-[10px] leading-tight text-ink-dim">{addr(m.start, digits)}<br />{addr(m.end, digits)}</span>
+                  <span className="text-right font-mono text-[10px] leading-tight text-ink-dim dark:text-ink">{addr(m.start, digits)}<br />{addr(m.end, digits)}</span>
                 </button>
               );
             })}

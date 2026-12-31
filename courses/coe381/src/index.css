@@ -10,33 +10,37 @@
   --font-head: 'Barlow Semi Condensed', 'Barlow', system-ui, sans-serif;
   --font-mono: 'JetBrains Mono', ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
 
-  --color-bg: #0d1117;
-  --color-card: #161b22;
-  --color-well: #0a0e14;
-  --color-raise: #21262d;
-  --color-line: #30363d;
-  --color-ink: #e6edf3;
-  --color-mute: #9da7b3;
+  /* CALM logo colours */
+  --color-brand: #58c4dd;
+  --color-gold: #f0c674;
+
+  --color-bg: #f4f8fa;
+  --color-card: #ffffff;
+  --color-well: #eef5f8;
+  --color-raise: #e3edf2;
+  --color-line: #d0dce3;
+  --color-ink: #0e1117;
+  --color-mute: #53606c;
 
   /* Meaning, not decoration */
-  --color-data: #58a6ff; /* data bus and values */
-  --color-addr: #d29922; /* address bus and PC */
-  --color-ctrl: #3fb950; /* control and active lines */
-  --color-alert: #f85149; /* changed, overflow, error */
+  --color-data: #0b6f87; /* data bus and values */
+  --color-addr: #8a5a00; /* address bus and PC */
+  --color-ctrl: #1a7f37; /* control and active lines */
+  --color-alert: #c8372d; /* changed, overflow, error */
 
   /* Chart fills for instruction classes, checked for colour-blind separation on --color-card */
-  --color-c1: #388bfd;
-  --color-c2: #bf8700;
-  --color-c3: #a371f7;
-  --color-c4: #2ea043;
-  --color-c5: #8b949e;
+  --color-c1: #0b7a94;
+  --color-c2: #a06c00;
+  --color-c3: #7a4fb0;
+  --color-c4: #2a7d3e;
+  --color-c5: #66727f;
 }
 
 @layer base {
   html,
   body {
     background: var(--color-bg);
-    color-scheme: dark;
+    color-scheme: light;
   }
   body {
     margin: 0;
@@ -112,4 +116,36 @@
     animation: none !important;
     transition: none !important;
   }
+}
+
+/* Dark theme. theme/theme.js sets data-theme; the shared colours are in theme/theme.css. */
+html[data-theme='dark'] {
+  --color-brand: rgb(var(--t-brand));
+  --color-gold: rgb(var(--t-gold));
+  --color-bg: rgb(var(--t-bg));
+  --color-card: rgb(var(--t-panel));
+  --color-well: rgb(var(--t-well));
+  --color-raise: rgb(var(--t-over));
+  --color-line: #36424e;
+  --color-ink: rgb(var(--t-ink));
+  --color-mute: #a3afba;
+  --color-data: rgb(var(--t-deep));
+  --color-addr: rgb(var(--t-au));
+  --color-ctrl: rgb(var(--t-mi));
+  --color-alert: rgb(var(--t-co));
+  --color-c1: #3a9fb8;
+  --color-c2: #c08a2e;
+  --color-c3: #a684dc;
+  --color-c4: #5aa864;
+  --color-c5: #8896a3;
+}
+html[data-theme='dark'],
+html[data-theme='dark'] body {
+  color-scheme: dark;
+}
+html[data-theme='dark'] .bg-brand {
+  --color-ink: rgb(var(--t-on));
+}
+html[data-theme='dark'] .field {
+  border-color: rgb(var(--t-field));
 }

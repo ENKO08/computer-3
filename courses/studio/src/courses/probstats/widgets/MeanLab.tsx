@@ -60,20 +60,20 @@ function Balance({ k, setK }: { k: string; setK: (k: string) => void }) {
       </div>
       <Formula tex={P.tex} />
       <svg viewBox={`0 0 ${W} ${H}`} className="block w-full select-none" role="img" aria-label="see-saw balance">
-        <line x1={e1x} y1={e1y} x2={e2x} y2={e2y} stroke="#AAB4BF" strokeWidth={6} strokeLinecap="round" style={{ transition: 'all 0.25s ease-out' }} />
+        <line x1={e1x} y1={e1y} x2={e2x} y2={e2y} stroke="rgb(var(--t-dim))" strokeWidth={6} strokeLinecap="round" style={{ transition: 'all 0.25s ease-out' }} />
         {xs.map((x, i) => {
           const h = (ps[i] / maxP) * 92;
           const [bx, by] = onBeam(x);
           return (
             <g key={i} style={{ transition: 'all 0.25s ease-out' }}>
               <rect x={bx - 12} y={by - 3 - h} width={24} height={h} rx={3} fill={ACC} opacity={0.85} />
-              <text x={bx} y={by - 8 - h} fontSize="11" fill="#E6EDF3" textAnchor="middle" fontFamily="JetBrains Mono, monospace">{pf(ps[i])}</text>
-              <text x={bx} y={by + 17} fontSize="11.5" fill="#AAB4BF" textAnchor="middle" fontFamily="JetBrains Mono, monospace">{fx(x)}</text>
+              <text x={bx} y={by - 8 - h} fontSize="11" fill="rgb(var(--t-ink))" textAnchor="middle" fontFamily="JetBrains Mono, monospace">{pf(ps[i])}</text>
+              <text x={bx} y={by + 17} fontSize="11.5" fill="rgb(var(--t-dim))" textAnchor="middle" fontFamily="JetBrains Mono, monospace">{fx(x)}</text>
             </g>
           );
         })}
-        <path d={`M${px},${beamY + 4} l-13,24 h26 z`} fill={balanced ? '#83C167' : CY} />
-        <text x={px} y={beamY + 46} fontSize="11" fill={balanced ? '#83C167' : '#AAB4BF'} textAnchor="middle">{balanced ? `balanced at ${fx(mu)}` : `pivot at ${fx(c)}`}</text>
+        <path d={`M${px},${beamY + 4} l-13,24 h26 z`} fill={balanced ? 'rgb(var(--t-mi))' : CY} />
+        <text x={px} y={beamY + 46} fontSize="11" fill={balanced ? 'rgb(var(--t-mi))' : 'rgb(var(--t-dim))'} textAnchor="middle">{balanced ? `balanced at ${fx(mu)}` : `pivot at ${fx(c)}`}</text>
         <rect x={sx(mu - sd)} y={H - 34} width={Math.max(2, sx(mu + sd) - sx(mu - sd))} height={6} rx={3} fill={CY} opacity={0.35} />
         <line x1={sx(mu)} x2={sx(mu)} y1={H - 38} y2={H - 24} stroke={ACC} strokeWidth={2} />
         <text x={sx(mu)} y={H - 10} fontSize="10.5" fill={CY} textAnchor="middle">μ ± σ = {fx(mu)} ± {fx(sd)}</text>
@@ -82,10 +82,10 @@ function Balance({ k, setK }: { k: string; setK: (k: string) => void }) {
       <div className="grid gap-3 lg:grid-cols-[minmax(0,1fr)_240px]">
         <div className="overflow-x-auto">
           <table className="w-full border-collapse font-mono text-[12px]">
-            <thead><tr className="text-ink-mute">{['x', 'f(x)', 'x·f(x)', 'x²·f(x)', '(x − μ)²·f(x)'].map((h) => <th key={h} className="border border-white/10 px-2 py-1 font-normal">{h}</th>)}</tr></thead>
+            <thead><tr className="text-ink-mute">{['x', 'f(x)', 'x·f(x)', 'x²·f(x)', '(x − μ)²·f(x)'].map((h) => <th key={h} className="border border-ink/10 px-2 py-1 font-normal">{h}</th>)}</tr></thead>
             <tbody>
-              {xs.map((x, i) => <tr key={i} className="text-ink">{[fx(x), pf(ps[i]), n4(x * ps[i]), n4(x * x * ps[i]), n4((x - mu) ** 2 * ps[i])].map((t, j) => <td key={j} className="border border-white/10 px-2 py-0.5 text-center">{t}</td>)}</tr>)}
-              <tr className="text-accent"><td className="border border-white/10 px-2 py-0.5 text-center text-ink-mute">sum</td><td className="border border-white/10 px-2 py-0.5 text-center">1</td><td className="border border-white/10 px-2 py-0.5 text-center">{n4(mu)}</td><td className="border border-white/10 px-2 py-0.5 text-center">{n4(e2)}</td><td className="border border-white/10 px-2 py-0.5 text-center">{n4(v)}</td></tr>
+              {xs.map((x, i) => <tr key={i} className="text-ink">{[fx(x), pf(ps[i]), n4(x * ps[i]), n4(x * x * ps[i]), n4((x - mu) ** 2 * ps[i])].map((t, j) => <td key={j} className="border border-ink/10 px-2 py-0.5 text-center">{t}</td>)}</tr>)}
+              <tr className="text-accent"><td className="border border-ink/10 px-2 py-0.5 text-center text-ink-mute">sum</td><td className="border border-ink/10 px-2 py-0.5 text-center">1</td><td className="border border-ink/10 px-2 py-0.5 text-center">{n4(mu)}</td><td className="border border-ink/10 px-2 py-0.5 text-center">{n4(e2)}</td><td className="border border-ink/10 px-2 py-0.5 text-center">{n4(v)}</td></tr>
             </tbody>
           </table>
         </div>
@@ -111,7 +111,7 @@ function ContMean({ k, setK }: { k: string; setK: (k: string) => void }) {
       <div className="grid gap-4 lg:grid-cols-[minmax(0,1fr)_230px]">
         <Plot xr={d.xr} yr={[-(d.yr[1] * 0.12), d.yr[1]]} h={250} xl="x" yl="f(x)"
           areas={[{ pts: sample(d.f, Math.max(d.xr[0], mu - sd), Math.min(d.xr[1], mu + sd), 200), color: CY, opacity: 0.2 }]}
-          series={[{ pts: sample(d.f, d.xr[0], d.xr[1], 500), color: '#E6EDF3' }]}
+          series={[{ pts: sample(d.f, d.xr[0], d.xr[1], 500), color: 'rgb(var(--t-ink))' }]}
           vlines={[{ v: mu, color: ACC, label: `μ = ${n4(mu)}` }, { v: mu - sd, color: CY, dash: '2 4' }, { v: mu + sd, color: CY, dash: '2 4' }]}
           extra={(S) => <path d={`M${S.x(mu)},${S.y(0)} l-10,${S.y(-(d.yr[1] * 0.1)) - S.y(0)} h20 z`} fill={ACC} />} />
         <div className="grid grid-cols-2 gap-2 self-start lg:grid-cols-1">
@@ -159,7 +159,7 @@ function Transform({ k, setK, a0, b0 }: { k: string; setK: (k: string) => void; 
         <Readout label="SD(Y)" value={n4(sdY)} tone="ac" />
         <Readout label="Var(Y)" value={n4(sdY * sdY)} tone="ac" />
       </div>
-      <div className="rounded-lg border border-white/[0.07] bg-bg/50 px-3 py-2 text-[13px] text-ink-dim">
+      <div className="rounded-lg border border-ink/[0.07] bg-bg/50 px-3 py-2 text-[13px] text-ink-dim">
         {sq ? (
           <Inline text={`Squaring is **not** linear: $E(Y)=${n4(muY)}$ but $g(E(X))=(${fx(a)}\\cdot${n4(mu)}${b < 0 ? '-' : '+'}${fx(Math.abs(b))})^2=${n4((a * mu + b) ** 2)}$. Work out $E[g(X)]=\\sum g(x)f(x)$ value by value.`} />
         ) : (

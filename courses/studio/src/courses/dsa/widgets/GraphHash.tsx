@@ -31,24 +31,24 @@ export function GraphLab({ arg = '' }: { arg?: string }) {
       right={<Seg size="sm" value={mode} onChange={setMode} options={[{ v: 'rep', label: 'Representations' }, { v: 'bfs', label: 'BFS' }, { v: 'dfs', label: 'DFS' }]} />}
       foot={mode === 'rep' ? 'Click a cell of the matrix to add or remove that edge; the drawing and the list update with it. An undirected graph has a symmetric matrix.' : mode === 'bfs' ? 'Breadth-first: a queue, so the nearest vertices are visited first. Highlighted edges form the BFS tree (shortest paths in edges).' : 'Depth-first: go as deep as possible, back up when stuck — the recursion keeps a stack of the path.'}>
       <div className="mb-3 flex flex-wrap items-center gap-1.5">
-        {G.GRAPHS.map((gr, i) => <button key={gr.name} onClick={() => pick(i)} className={`rounded-full border px-2.5 py-0.5 text-[11.5px] ${i === gi ? 'border-accent/60 text-accent' : 'border-white/10 text-ink-dim hover:text-ink'}`}>{gr.name}</button>)}
-        {mode !== 'rep' && <span className="ml-2 flex items-center gap-1 text-[12px] text-ink-dim">start: {g.nodes.map((n) => <button key={n} onClick={() => setStart(n)} className={`h-6 w-6 rounded-full border font-mono text-[12px] ${n === start ? 'border-accent bg-accent/20 text-accent' : 'border-white/15'}`}>{n}</button>)}</span>}
+        {G.GRAPHS.map((gr, i) => <button key={gr.name} onClick={() => pick(i)} className={`rounded-full border px-2.5 py-0.5 text-[11.5px] ${i === gi ? 'border-accent/60 text-accent' : 'border-ink/10 text-ink-dim hover:text-ink'}`}>{gr.name}</button>)}
+        {mode !== 'rep' && <span className="ml-2 flex items-center gap-1 text-[12px] text-ink-dim">start: {g.nodes.map((n) => <button key={n} onClick={() => setStart(n)} className={`h-6 w-6 rounded-full border font-mono text-[12px] ${n === start ? 'border-accent bg-accent/20 text-accent' : 'border-ink/15'}`}>{n}</button>)}</span>}
       </div>
       <div className="grid gap-4 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)]">
         <div className="min-w-0">
-          <div className="rounded-xl border border-white/[0.06] bg-bg/50 p-2">
+          <div className="rounded-xl border border-ink/[0.06] bg-bg/50 p-2">
             <svg viewBox={`0 0 ${W} ${H}`} className="mx-auto block w-full" style={{ maxWidth: W * 1.3 }} role="img" aria-label="graph drawing">
-              <defs><marker id="garrow" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" fill="rgba(230,237,243,0.75)" /></marker></defs>
+              <defs><marker id="garrow" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" fill="rgb(var(--t-ink) / 0.75)" /></marker></defs>
               {edges.map(([u, v], i) => {
                 const [x1, y1] = P(u), [x2, y2] = P(v);
                 const hot = mode !== 'rep' && isTree(u, v);
                 const now = st?.edge && ((st.edge[0] === u && st.edge[1] === v) || (!g.directed && st.edge[0] === v && st.edge[1] === u));
-                if (u === v) return <circle key={i} cx={x1 + 16} cy={y1 - 16} r={11} fill="none" stroke="rgba(255,255,255,0.4)" strokeWidth={1.5} />;
+                if (u === v) return <circle key={i} cx={x1 + 16} cy={y1 - 16} r={11} fill="none" stroke="rgb(var(--t-ink) / 0.4)" strokeWidth={1.5} />;
                 const d = Math.hypot(x2 - x1, y2 - y1), r = 19;
                 const bend = g.directed && edges.some(([a, b]) => a === v && b === u) ? 14 : 0;
                 const mx = (x1 + x2) / 2 - ((y2 - y1) / d) * bend, my = (y1 + y2) / 2 + ((x2 - x1) / d) * bend;
                 const ex = x2 - ((x2 - mx) / Math.hypot(x2 - mx, y2 - my)) * r, ey = y2 - ((y2 - my) / Math.hypot(x2 - mx, y2 - my)) * r;
-                return <path key={i} d={`M${x1},${y1} Q${mx},${my} ${ex},${ey}`} fill="none" stroke={now ? '#F0C674' : hot ? 'rgb(var(--accent))' : 'rgba(255,255,255,0.32)'} strokeWidth={now || hot ? 2.8 : 1.6} markerEnd={g.directed ? 'url(#garrow)' : undefined} />;
+                return <path key={i} d={`M${x1},${y1} Q${mx},${my} ${ex},${ey}`} fill="none" stroke={now ? 'rgb(var(--t-au))' : hot ? 'rgb(var(--accent))' : 'rgb(var(--t-ink) / 0.32)'} strokeWidth={now || hot ? 2.8 : 1.6} markerEnd={g.directed ? 'url(#garrow)' : undefined} />;
               })}
               {g.nodes.map((n) => {
                 const [x, y] = P(n);
@@ -56,9 +56,9 @@ export function GraphLab({ arg = '' }: { arg?: string }) {
                 return (
                   <g key={n} transform={`translate(${x} ${y})`}>
                     {cur && <circle r={24} fill="none" stroke="rgb(var(--accent))" className="pulse-ring" />}
-                    <circle r={18} fill={cur ? 'rgb(var(--accent) / 0.3)' : vis ? 'rgba(131,193,103,0.22)' : fr ? 'rgba(240,198,116,0.18)' : '#1A1F29'} stroke={cur ? 'rgb(var(--accent))' : vis ? '#83C167' : fr ? '#F0C674' : 'rgba(255,255,255,0.35)'} strokeWidth={2} />
-                    <text y={5} textAnchor="middle" fontSize="14" fontWeight={700} fill="#E6EDF3" fontFamily="JetBrains Mono, monospace">{n}</text>
-                    {vis && st && <text y={-24} textAnchor="middle" fontSize="10" fill="#83C167" fontFamily="JetBrains Mono, monospace">#{st.visited.indexOf(n) + 1}</text>}
+                    <circle r={18} fill={cur ? 'rgb(var(--accent) / 0.3)' : vis ? 'rgb(var(--t-mi) / 0.22)' : fr ? 'rgb(var(--t-au) / 0.18)' : 'rgb(var(--t-raise))'} stroke={cur ? 'rgb(var(--accent))' : vis ? 'rgb(var(--t-mi))' : fr ? 'rgb(var(--t-au))' : 'rgb(var(--t-ink) / 0.35)'} strokeWidth={2} />
+                    <text y={5} textAnchor="middle" fontSize="14" fontWeight={700} fill="rgb(var(--t-ink))" fontFamily="JetBrains Mono, monospace">{n}</text>
+                    {vis && st && <text y={-24} textAnchor="middle" fontSize="10" fill="rgb(var(--t-mi))" fontFamily="JetBrains Mono, monospace">#{st.visited.indexOf(n) + 1}</text>}
                   </g>
                 );
               })}
@@ -75,17 +75,17 @@ export function GraphLab({ arg = '' }: { arg?: string }) {
           {mode === 'rep' ? (
             <>
               <div>
-                <div className="mb-1 text-[10.5px] uppercase tracking-[0.1em] text-ink-mute">Adjacency matrix (row → column)</div>
+                <div className="mb-1 text-[12.5px] text-ink-mute">Adjacency matrix (row → column)</div>
                 <table className="font-mono text-[13px]">
                   <thead><tr><th className="w-8" />{g.nodes.map((n) => <th key={n} className="w-9 pb-1 text-ink-dim">{n}</th>)}</tr></thead>
-                  <tbody>{g.nodes.map((u, i) => <tr key={u}><th className="pr-2 text-right text-ink-dim">{u}</th>{g.nodes.map((v, j) => <td key={v} className="p-0.5"><button onClick={() => toggle(i, j)} className={`h-8 w-8 rounded-md border ${M[i][j] ? 'border-accent/60 bg-accent/20 text-ink' : 'border-white/10 text-ink-mute hover:border-white/30'}`}>{M[i][j]}</button></td>)}</tr>)}</tbody>
+                  <tbody>{g.nodes.map((u, i) => <tr key={u}><th className="pr-2 text-right text-ink-dim">{u}</th>{g.nodes.map((v, j) => <td key={v} className="p-0.5"><button onClick={() => toggle(i, j)} className={`h-8 w-8 rounded-md border ${M[i][j] ? 'border-accent/60 bg-accent/20 text-ink' : 'border-ink/10 text-ink-mute hover:border-ink/30'}`}>{M[i][j]}</button></td>)}</tr>)}</tbody>
                 </table>
                 <div className="mt-1 text-[11.5px] text-ink-mute">{g.nodes.length}×{g.nodes.length} = {g.nodes.length ** 2} cells whatever the number of edges: O(V²) space, O(1) to test one edge.</div>
               </div>
               <div>
-                <div className="mb-1 text-[10.5px] uppercase tracking-[0.1em] text-ink-mute">Adjacency list</div>
+                <div className="mb-1 text-[12.5px] text-ink-mute">Adjacency list</div>
                 <div className="space-y-1 font-mono text-[13px]">
-                  {g.nodes.map((u) => <div key={u} className="flex items-center gap-1.5"><span className="flex h-7 w-7 items-center justify-center rounded-md border border-accent/50 text-accent">{u}</span><span className="text-ink-mute">→</span>{adj[u].map((v, k) => <span key={k} className="rounded-md border border-white/15 bg-[#1A1F29] px-2 py-0.5">{v}</span>)}{!adj[u].length && <span className="text-ink-mute">null</span>}</div>)}
+                  {g.nodes.map((u) => <div key={u} className="flex items-center gap-1.5"><span className="flex h-7 w-7 items-center justify-center rounded-md border border-accent/50 text-accent">{u}</span><span className="text-ink-mute">→</span>{adj[u].map((v, k) => <span key={k} className="rounded-md border border-ink/15 bg-bg-raise px-2 py-0.5">{v}</span>)}{!adj[u].length && <span className="text-ink-mute">null</span>}</div>)}
                 </div>
                 <div className="mt-1 text-[11.5px] text-ink-mute">One list per vertex: O(V + E) space — better for sparse graphs.</div>
               </div>
@@ -125,7 +125,7 @@ export function HashLab({ arg = '' }: { arg?: string }) {
       <div className="flex flex-wrap items-center gap-2">
         <Seg size="sm" value={data} onChange={(d) => { setData(d); setCustom(''); if (d === 'phone') { setM(7); setFn('fold'); } else { setM(11); setFn('mod'); } }} options={[{ v: 'phone', label: 'Phone book (notes)' }, { v: 'numbers', label: 'Integer keys' }]} />
         <Seg size="sm" value={fn} onChange={setFn} options={[{ v: 'mod', label: 'k mod m' }, { v: 'fold', label: 'Folding' }, { v: 'fold-rev', label: 'Folding, reversed' }]} />
-        <label className="flex items-center gap-1.5 text-[12.5px] text-ink-dim">m = <select value={m} onChange={(e) => setM(Number(e.target.value))} className="rounded-md border border-white/[0.12] bg-bg px-1.5 py-0.5 font-mono text-ink">{[5, 7, 10, 11, 13, 17].map((v) => <option key={v}>{v}</option>)}</select></label>
+        <label className="flex items-center gap-1.5 text-[12.5px] text-ink-dim">m = <select value={m} onChange={(e) => setM(Number(e.target.value))} className="rounded-md border border-ink/[0.12] bg-bg px-1.5 py-0.5 font-mono text-ink">{[5, 7, 10, 11, 13, 17].map((v) => <option key={v}>{v}</option>)}</select></label>
       </div>
       <div className="mt-2 flex flex-wrap items-center gap-2">
         <Seg size="sm" value={how} onChange={setHow} options={[{ v: 'chain', label: 'Separate chaining' }, { v: 'linear', label: 'Linear probing' }, { v: 'quadratic', label: 'Quadratic probing' }, { v: 'double', label: 'Double hashing' }]} />
@@ -139,10 +139,10 @@ export function HashLab({ arg = '' }: { arg?: string }) {
             return (
               <div key={i} className="flex items-center gap-2">
                 <span className={`w-7 text-right font-mono text-[12px] ${hot ? 'text-accent' : 'text-ink-mute'}`}>{i}</span>
-                <div className={`flex min-h-[34px] flex-1 flex-wrap items-center gap-1.5 rounded-lg border px-2 py-1 transition-colors ${bad ? 'border-co/70 bg-co/10' : hot ? 'border-accent bg-accent/[0.12]' : inProbe ? 'border-au/50 bg-au/[0.06]' : 'border-white/10 bg-[#141820]'}`}>
+                <div className={`flex min-h-[34px] flex-1 flex-wrap items-center gap-1.5 rounded-lg border px-2 py-1 transition-colors ${bad ? 'border-co/70 bg-co/10' : hot ? 'border-accent bg-accent/[0.12]' : inProbe ? 'border-au/50 bg-au/[0.06]' : 'border-ink/10 bg-bg-panel'}`}>
                   {how === 'chain'
-                    ? st.chains[i].map((e, k) => <span key={k} className="flex items-center gap-1.5">{k > 0 && <span className="text-ink-mute">→</span>}<span className={`rounded-md border px-2 py-0.5 text-[12.5px] ${hot && k === st.chains[i].length - 1 ? 'pop border-mi/70 bg-mi/15 text-ink' : 'border-white/15 text-ink'}`}>{name(e)}</span></span>)
-                    : st.table[i] && <span className={`rounded-md border px-2 py-0.5 text-[12.5px] ${hot && st.placed === i ? 'pop border-mi/70 bg-mi/15' : 'border-white/15'} text-ink`}>{name(st.table[i]!)}</span>}
+                    ? st.chains[i].map((e, k) => <span key={k} className="flex items-center gap-1.5">{k > 0 && <span className="text-ink-mute">→</span>}<span className={`rounded-md border px-2 py-0.5 text-[12.5px] ${hot && k === st.chains[i].length - 1 ? 'pop border-mi/70 bg-mi/15 text-ink' : 'border-ink/15 text-ink'}`}>{name(e)}</span></span>)
+                    : st.table[i] && <span className={`rounded-md border px-2 py-0.5 text-[12.5px] ${hot && st.placed === i ? 'pop border-mi/70 bg-mi/15' : 'border-ink/15'} text-ink`}>{name(st.table[i]!)}</span>}
                 </div>
               </div>
             );

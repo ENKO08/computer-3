@@ -23,14 +23,14 @@ function DataPlot({ idx, poly, t, extra, yr = [0, 950] }: { idx: number[]; poly:
   return (
     <Plot xr={[0, 30]} yr={yr} h={250} xl="t (s)" yl="v (m/s)" xstep={5}
       series={[
-        { pts: sample(poly, 0, 30, 240), color: 'rgba(255,126,182,0.35)', width: 1.4, dash: '4 4' },
+        { pts: sample(poly, 0, 30, 240), color: 'rgb(var(--t-deep) / 0.35)', width: 1.4, dash: '4 4' },
         { pts: sample(poly, lo, hi, 160), color: ACC, width: 2.4 },
       ]}
       dots={[
-        ...T.map((x, i) => ({ x, y: V[i], color: idx.includes(i) ? AU : 'rgba(255,255,255,0.45)', r: idx.includes(i) ? 5 : 3.5 })),
+        ...T.map((x, i) => ({ x, y: V[i], color: idx.includes(i) ? AU : 'rgb(var(--t-ink) / 0.45)', r: idx.includes(i) ? 5 : 3.5 })),
         { x: t, y: poly(t), color: GR, r: 5.5 },
       ]}
-      vlines={[{ v: t, color: 'rgba(131,193,103,0.5)', dash: '3 3', label: `t = ${fmt(t, 4)}` }]}
+      vlines={[{ v: t, color: 'rgb(var(--t-mi) / 0.5)', dash: '3 3', label: `t = ${fmt(t, 4)}` }]}
       extra={extra}
     />
   );
@@ -56,7 +56,7 @@ export function DirectLab({ arg }: { arg: string }) {
     if (!(hi > lo)) return <g />;
     const P = sample(poly, lo, hi, 60);
     const d = `M${s.x(lo)},${s.y(0)} ` + P.map(([x, y]) => `L${s.x(x)},${s.y(y)}`).join(' ') + ` L${s.x(hi)},${s.y(0)} Z`;
-    return <path d={d} fill="rgba(88,196,221,0.14)" stroke="none" />;
+    return <path d={d} fill="rgb(var(--t-blue) / 0.14)" stroke="none" />;
   };
 
   return (
@@ -83,10 +83,10 @@ export function DirectLab({ arg }: { arg: string }) {
             {a.map((c, i) => <span key={i} className="text-ink">a{i} = {fmt(c, 6)}</span>)}
           </div>
           <div className="grid grid-cols-2 gap-2">
-            <div className="rounded-lg border border-white/[0.07] bg-bg/60 px-2.5 py-1.5"><div className="text-[11px] text-ink-mute">v({fmt(t, 4)})</div><div className="font-mono text-[14px] text-mi">{fmt(vt, 6)} m/s</div></div>
-            <div className="rounded-lg border border-white/[0.07] bg-bg/60 px-2.5 py-1.5"><div className="text-[11px] text-ink-mute">error vs order {o - 1}</div><div className="font-mono text-[14px] text-ink">{prev === null ? '—' : `${fmt(approxErr(vt, prev), 4)} %`}</div></div>
-            <div className="rounded-lg border border-white/[0.07] bg-bg/60 px-2.5 py-1.5"><div className="text-[11px] text-ink-mute">acceleration v′({fmt(t, 4)})</div><div className="font-mono text-[14px] text-ink">{fmt(acc, 5)} m/s²</div></div>
-            <div className="rounded-lg border border-white/[0.07] bg-bg/60 px-2.5 py-1.5"><div className="text-[11px] text-ink-mute">distance {fmt(lo, 4)} → {fmt(hi, 4)} s</div><div className="font-mono text-[14px] text-cy">{hi > lo ? `${fmt(dist, 5)} m` : 'outside the points'}</div></div>
+            <div className="rounded-lg border border-ink/[0.07] bg-bg/60 px-2.5 py-1.5"><div className="text-[11px] text-ink-mute">v({fmt(t, 4)})</div><div className="font-mono text-[14px] text-mi">{fmt(vt, 6)} m/s</div></div>
+            <div className="rounded-lg border border-ink/[0.07] bg-bg/60 px-2.5 py-1.5"><div className="text-[11px] text-ink-mute">error vs order {o - 1}</div><div className="font-mono text-[14px] text-ink">{prev === null ? '—' : `${fmt(approxErr(vt, prev), 4)} %`}</div></div>
+            <div className="rounded-lg border border-ink/[0.07] bg-bg/60 px-2.5 py-1.5"><div className="text-[11px] text-ink-mute">acceleration v′({fmt(t, 4)})</div><div className="font-mono text-[14px] text-ink">{fmt(acc, 5)} m/s²</div></div>
+            <div className="rounded-lg border border-ink/[0.07] bg-bg/60 px-2.5 py-1.5"><div className="text-[11px] text-ink-mute">distance {fmt(lo, 4)} → {fmt(hi, 4)} s</div><div className="font-mono text-[14px] text-cy">{hi > lo ? `${fmt(dist, 5)} m` : 'outside the points'}</div></div>
           </div>
         </div>
       </div>
@@ -123,22 +123,22 @@ export function LagrangeLab({ arg }: { arg: string }) {
           <Plot xr={[lo, hi]} yr={wr} h={230} xl="t (s)" yl="Lᵢ(t)"
             series={xs.map((_, i) => ({ pts: sample((x) => lagrangeWeights(xs, x)[i], lo, hi, 160), color: WCOL[i], width: 2, label: `L${i}` }))}
             dots={w.map((wi, i) => ({ x: t, y: wi, color: WCOL[i], r: 4.5 }))}
-            vlines={t >= lo && t <= hi ? [{ v: t, color: 'rgba(255,255,255,0.35)', dash: '3 3' }] : []}
-            hlines={[{ v: 0, color: 'rgba(255,255,255,0.25)' }, { v: 1, color: 'rgba(255,255,255,0.15)', dash: '2 4' }]} />
+            vlines={t >= lo && t <= hi ? [{ v: t, color: 'rgb(var(--t-ink) / 0.35)', dash: '3 3' }] : []}
+            hlines={[{ v: 0, color: 'rgb(var(--t-ink) / 0.25)' }, { v: 1, color: 'rgb(var(--t-ink) / 0.15)', dash: '2 4' }]} />
         </div>
         <div className="flex min-w-0 flex-col gap-2">
           <Sub>At t = {fmt(t, 4)} s</Sub>
           {xs.map((x, i) => (
             <div key={i} className="grid grid-cols-[6.5rem_1fr_6rem] items-center gap-2 font-mono text-[12px]">
               <span style={{ color: WCOL[i] }}>L{i}({fmt(t, 4)}) = {fmt(w[i], 4)}</span>
-              <div className="relative h-3 rounded bg-white/[0.05]">
+              <div className="relative h-3 rounded bg-ink/[0.05]">
                 <div className="absolute top-0 h-3 rounded" style={{ left: w[i] >= 0 ? '50%' : `${50 + Math.max(-50, w[i] * 50)}%`, width: `${Math.min(50, Math.abs(w[i]) * 50)}%`, background: WCOL[i] }} />
-                <div className="absolute left-1/2 top-[-2px] h-4 w-px bg-white/30" />
+                <div className="absolute left-1/2 top-[-2px] h-4 w-px bg-ink/30" />
               </div>
               <span className="text-right text-ink-dim">× {fmt(ys[i], 6)}</span>
             </div>
           ))}
-          <div className="mt-1 rounded-lg border border-white/[0.07] bg-bg/60 px-2.5 py-2 font-mono text-[12.5px] leading-relaxed">
+          <div className="mt-1 rounded-lg border border-ink/[0.07] bg-bg/60 px-2.5 py-2 font-mono text-[12.5px] leading-relaxed">
             <div className="text-ink-dim">Σ Lᵢ = {fmt(w.reduce((s, v) => s + v, 0), 6)}</div>
             <div className="text-ink">v({fmt(t, 4)}) = {w.map((wi, i) => `(${fmt(wi, 4)})(${fmt(ys[i], 5)})`).join(' + ')}</div>
             <div className="text-mi">= {fmt(value, 6)} m/s</div>
@@ -199,7 +199,7 @@ export function DividedLab({ arg }: { arg: string }) {
         </Narration>
       </div>
       <div className="mt-3 flex flex-wrap gap-2 font-mono text-[12px]">
-        {b.map((bm, m) => <span key={m} className={`rounded-md border px-2 py-1 ${m < terms ? 'border-accent/40 text-accent' : 'border-white/[0.08] text-ink-mute'}`}>b{m} = {fmt(bm, 6)}</span>)}
+        {b.map((bm, m) => <span key={m} className={`rounded-md border px-2 py-1 ${m < terms ? 'border-accent/40 text-accent' : 'border-ink/[0.08] text-ink-mute'}`}>b{m} = {fmt(bm, 6)}</span>)}
       </div>
     </Panel>
   );

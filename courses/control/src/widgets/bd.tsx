@@ -76,14 +76,14 @@ export function BDDiagram({ spec, maxScale = 1.25 }: { spec: BDSpec; maxScale?: 
   const signs: JSX.Element[] = [];
   const sign = (key: string, sx: number, sy: number, s: string) => {
     const neg = s === '-' || s === '−';
-    signs.push(<text key={key} x={sx} y={sy} fill={neg ? '#FC6255' : '#83C167'} fontSize={10.5} fontWeight={700}>{neg ? '−' : '+'}</text>);
+    signs.push(<text key={key} x={sx} y={sy} fill={neg ? 'rgb(var(--t-co))' : 'rgb(var(--t-mi))'} fontSize={10.5} fontWeight={700}>{neg ? '−' : '+'}</text>);
   };
-  parts.push(<Sig key="in" x={24} y={y - 15} tex={spec.inTex ?? 'R(s)'} color="#58C4DD" />);
+  parts.push(<Sig key="in" x={24} y={y - 15} tex={spec.inTex ?? 'R(s)'} color="rgb(var(--t-deep))" />);
   let cx = 6;
   items.forEach(({ el, x: ex, w }, i) => {
     if (el.k === 'pick') {
       parts.push(<Wire key={`w${i}`} pts={[[cx, y], [ex, y]]} arrow={false} />);
-      if (el.label) parts.push(<text key={`t${i}`} x={ex + 4} y={y - 7} fill="rgba(230,237,243,0.55)" fontSize={10}>{el.label}</text>);
+      if (el.label) parts.push(<text key={`t${i}`} x={ex + 4} y={y - 7} fill="rgb(var(--t-ink) / 0.55)" fontSize={10}>{el.label}</text>);
       cx = ex;
     } else if (el.k === 'sum') {
       parts.push(<Wire key={`w${i}`} pts={[[cx, y], [ex - 8, y]]} />);
@@ -97,7 +97,7 @@ export function BDDiagram({ spec, maxScale = 1.25 }: { spec: BDSpec; maxScale?: 
     }
   });
   parts.push(<Wire key="out" pts={[[cx, y], [end, y]]} />);
-  parts.push(<Sig key="outl" x={end - 14} y={y - 15} tex={spec.outTex ?? 'C(s)'} color="#F0C674" />);
+  parts.push(<Sig key="outl" x={end - 14} y={y - 15} tex={spec.outTex ?? 'C(s)'} color="rgb(var(--t-au))" />);
 
   links.forEach((l, i) => {
     const below = side(l) === 'below';
@@ -128,7 +128,7 @@ export function BDDiagram({ spec, maxScale = 1.25 }: { spec: BDSpec; maxScale?: 
     if (xt === undefined) return;
     const o = off[`e${i}`] ?? 0;
     parts.push(<Wire key={`e${i}`} pts={[[xt + o, y - 38], [xt + o, y - rim(o)]]} />);
-    parts.push(<TexLabel key={`et${i}`} x={xt + o} y={y - 48} tex={e.tex} w={60} h={16} size={12} color="#9A72AC" />);
+    parts.push(<TexLabel key={`et${i}`} x={xt + o} y={y - 48} tex={e.tex} w={60} h={16} size={12} color="rgb(var(--t-pu))" />);
     sign(`es${i}`, xt + o + 4, y - 11, e.sign ?? '+');
   });
   // pickoff dots last, on top of the wires
@@ -146,7 +146,7 @@ export function BDFigure({ id }: { id: string }) {
   const spec = BD[id];
   if (!spec) return <div className="text-co">Unknown diagram: {id}</div>;
   return (
-    <figure className="my-4 overflow-x-auto rounded-xl border border-white/[0.08] bg-bg px-2 py-2">
+    <figure className="my-4 overflow-x-auto rounded-xl border border-ink/[0.08] bg-bg px-2 py-2">
       <BDDiagram spec={spec} />
     </figure>
   );
@@ -159,11 +159,11 @@ export function BDWalk({ id }: { id: string }) {
   if (!walk) return <div className="text-co">Unknown walk: {id}</div>;
   const st = walk[i];
   return (
-    <div className="my-6 rounded-xl border border-white/[0.08] bg-bg-panel p-3">
+    <div className="my-6 rounded-xl border border-ink/[0.08] bg-bg-panel p-3">
       <div className="flex flex-wrap items-center justify-between gap-2">
         <div className="text-[13px] font-semibold text-ink"><Inline text={st.title} /></div>
         <div className="flex items-center gap-1.5">
-          {walk.map((_, k) => <button key={k} onClick={() => setI(k)} className={`h-1.5 w-6 rounded-full transition-colors ${k <= i ? 'bg-au' : 'bg-white/10'}`} aria-label={`Stage ${k + 1}`} />)}
+          {walk.map((_, k) => <button key={k} onClick={() => setI(k)} className={`h-1.5 w-6 rounded-full transition-colors ${k <= i ? 'bg-au' : 'bg-ink/10'}`} aria-label={`Stage ${k + 1}`} />)}
         </div>
       </div>
       <div key={i} className="reveal mt-2 overflow-x-auto"><BDDiagram spec={BD[st.bd]} /></div>

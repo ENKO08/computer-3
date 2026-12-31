@@ -79,7 +79,7 @@ export function SearchLab({ arg = '' }: { arg?: string }) {
       </div>
       <div className="mt-4 grid gap-4 lg:grid-cols-[minmax(0,1.2fr)_minmax(0,1fr)]">
         <div className="min-w-0">
-          <div className="rounded-xl border border-white/[0.06] bg-bg/50 px-2 pt-4"><ArrayView values={A} tones={tones} ptrs={ptrs} cell={42} /></div>
+          <div className="rounded-xl border border-ink/[0.06] bg-bg/50 px-2 pt-4"><ArrayView values={A} tones={tones} ptrs={ptrs} cell={42} /></div>
           <div className="mt-3"><StepBar s={s} /></div>
           <div className="mt-2"><Narration tone={st.found !== undefined ? 'mi' : st.gone ? 'co' : 'ac'}>{st.msg}</Narration></div>
           <div className="mt-3 grid grid-cols-3 gap-2">
@@ -90,10 +90,10 @@ export function SearchLab({ arg = '' }: { arg?: string }) {
         </div>
         <div className="min-w-0 space-y-3">
           <Code code={S_CODE[mode].code} lang="python" active={S_CODE[mode].map[st.tag] ?? []} className="!my-0" />
-          <div className="rounded-xl border border-white/[0.06] bg-bg/50 p-1">
+          <div className="rounded-xl border border-ink/[0.06] bg-bg/50 p-1">
             <Plot xr={[0, 64]} yr={[0, 64]} h={190} xl="n (items)" yl="worst-case comparisons" ystep={16} xstep={16}
-              series={[{ pts: ns.map((k) => [k, k]), color: '#FC6255', label: 'linear: n', labelAt: 0.55 }, { pts: ns.map((k) => [k, Q.binaryWorst(k)]), label: 'binary: ⌊log₂n⌋+1', labelAt: 0.7 }]}
-              dots={[{ x: Math.min(n, 64), y: Math.min(n, 64), color: '#FC6255' }, { x: Math.min(n, 64), y: Q.binaryWorst(n) }]} />
+              series={[{ pts: ns.map((k) => [k, k]), color: 'rgb(var(--t-co))', label: 'linear: n', labelAt: 0.55 }, { pts: ns.map((k) => [k, Q.binaryWorst(k)]), label: 'binary: ⌊log₂n⌋+1', labelAt: 0.7 }]}
+              dots={[{ x: Math.min(n, 64), y: Math.min(n, 64), color: 'rgb(var(--t-co))' }, { x: Math.min(n, 64), y: Q.binaryWorst(n) }]} />
           </div>
         </div>
       </div>
@@ -124,13 +124,13 @@ export function StringLab({ arg = '' }: { arg?: string }) {
           </div>
           {st && P.length > 0 && P.length <= T.length ? (
             <>
-              <div className="mt-4 overflow-x-auto rounded-xl border border-white/[0.06] bg-bg/50 p-3">
+              <div className="mt-4 overflow-x-auto rounded-xl border border-ink/[0.06] bg-bg/50 p-3">
                 <div className="mx-auto w-max font-mono text-[15px]">
                   <div className="flex">{T.split('').map((c, i) => {
                     const inWin = i >= st.i && i < st.i + P.length;
                     const cmp = st.j !== undefined && i === st.i + st.j;
                     const hit = st.found?.some((f) => i >= f && i < f + P.length);
-                    return <span key={i} className={`flex h-8 w-7 items-center justify-center rounded ${cmp ? (st.match ? 'bg-mi/30 text-white' : 'bg-co/30 text-white') : hit ? 'bg-mi/15 text-ink' : inWin ? 'bg-accent/[0.12] text-ink' : 'text-ink-dim'}`}>{c}</span>;
+                    return <span key={i} className={`flex h-8 w-7 items-center justify-center rounded ${cmp ? (st.match ? 'bg-mi/30 text-ink' : 'bg-co/30 text-ink') : hit ? 'bg-mi/15 text-ink' : inWin ? 'bg-accent/[0.12] text-ink' : 'text-ink-dim'}`}>{c}</span>;
                   })}</div>
                   <div className="flex">{T.split('').map((_, i) => <span key={i} className="w-7 text-center text-[9.5px] text-ink-mute">{i}</span>)}</div>
                   <div className="mt-1 flex" style={{ paddingLeft: st.i * 28, transition: 'padding-left .35s' }}>{P.split('').map((c, j) => <span key={j} className={`flex h-8 w-7 items-center justify-center rounded border ${st.j === j ? (st.match ? 'border-mi bg-mi/20' : 'border-co bg-co/20') : st.j !== undefined && j < st.j ? 'border-mi/40' : 'border-accent/40'} text-ink`}>{c}</span>)}</div>
@@ -189,18 +189,18 @@ function TrieView({ words, raw, setWords }: { words: string[]; raw: string; setW
     <div>
       <div className="flex flex-wrap items-end gap-2">
         <Field label="words" value={raw} onChange={setWords} width="w-[18rem] max-w-full" mono={false} />
-        {['boats boat bat bats', 'a all als as', 'car cart care cat dog'].map((w) => <button key={w} onClick={() => setWords(w)} className="rounded-full border border-white/10 px-2.5 py-0.5 text-[11.5px] text-ink-dim hover:border-accent/50 hover:text-accent">{w}</button>)}
+        {['boats boat bat bats', 'a all als as', 'car cart care cat dog'].map((w) => <button key={w} onClick={() => setWords(w)} className="rounded-full border border-ink/10 px-2.5 py-0.5 text-[11.5px] text-ink-dim hover:border-accent/50 hover:text-accent">{w}</button>)}
         <Field label="look up" value={q} onChange={setQ} width="w-24" />
         <span className={`text-[12.5px] ${inT ? 'text-mi' : 'text-co'}`}>{q ? (inT ? `“${q}” is stored` : `“${q}” is not stored`) : ''}{inT !== inS ? ' (mismatch!)' : ''}</span>
       </div>
       <div className="mt-4 grid gap-4 lg:grid-cols-2">
-        <div className="rounded-xl border border-white/[0.06] bg-bg/50 p-2">
-          <div className="mb-1 text-[11px] font-semibold uppercase tracking-[0.12em] text-ink-dim">Trie · {STR.trieCount(tr)} nodes</div>
+        <div className="rounded-xl border border-ink/[0.06] bg-bg/50 p-2">
+          <div className="mb-1 text-[12.5px] font-semibold text-ink-dim">Trie · {STR.trieCount(tr)} nodes</div>
           <TreeView nodes={tn} colW={34} rowH={50} r={13} minW={260} label="trie" />
           <p className="px-1 text-[11.5px] text-ink-mute">One child per next letter; green nodes end a word. Search costs O(L) for a word of length L, but each node reserves a pointer per letter of the alphabet.</p>
         </div>
-        <div className="rounded-xl border border-white/[0.06] bg-bg/50 p-2">
-          <div className="mb-1 text-[11px] font-semibold uppercase tracking-[0.12em] text-ink-dim">Ternary search tree · {STR.tstCount(ts)} nodes</div>
+        <div className="rounded-xl border border-ink/[0.06] bg-bg/50 p-2">
+          <div className="mb-1 text-[12.5px] font-semibold text-ink-dim">Ternary search tree · {STR.tstCount(ts)} nodes</div>
           <TreeView nodes={sn} colW={34} rowH={50} r={13} minW={260} label="ternary search tree" />
           <p className="px-1 text-[11.5px] text-ink-mute">Three links per node: left (smaller letter), middle (same letter, next position), right (larger letter). As fast as a trie in practice, with BST-like memory use.</p>
         </div>
@@ -236,17 +236,17 @@ export function SortLab({ arg = '' }: { arg?: string }) {
       foot={<><b className="text-ink">{SORT_LABEL[alg]} sort:</b> {BIG_O[alg]}.{alg === 'quick' ? ' This follows the slides’ animation: the pivot itself is swapped back and forth until the pointers meet.' : alg === 'quick-code' ? ' This follows the Partition function on the implementation slide: both pointers stop, swap, and the pivot is placed at the end — the intermediate arrays differ from the slides’ animation, the result is the same.' : ''}</>}>
       <div className="flex flex-wrap items-end gap-2">
         <Field label="array" value={arr} onChange={setArr} width="w-[18rem] max-w-full" />
-        <button onClick={() => setArr(SORT_PRESETS[alg].join(', '))} className="rounded-full border border-white/10 px-2.5 py-0.5 text-[11.5px] text-ink-dim hover:text-ink">notes example</button>
-        <button onClick={() => setArr(Array.from({ length: 10 }, () => 1 + Math.floor(Math.random() * 60)).join(', '))} className="rounded-full border border-white/10 px-2.5 py-0.5 text-[11.5px] text-ink-dim hover:text-ink">random 10</button>
-        <button onClick={() => setArr([...A].sort((a, b) => a - b).join(', '))} className="rounded-full border border-white/10 px-2.5 py-0.5 text-[11.5px] text-ink-dim hover:text-ink">already sorted</button>
+        <button onClick={() => setArr(SORT_PRESETS[alg].join(', '))} className="rounded-full border border-ink/10 px-2.5 py-0.5 text-[11.5px] text-ink-dim hover:text-ink">notes example</button>
+        <button onClick={() => setArr(Array.from({ length: 10 }, () => 1 + Math.floor(Math.random() * 60)).join(', '))} className="rounded-full border border-ink/10 px-2.5 py-0.5 text-[11.5px] text-ink-dim hover:text-ink">random 10</button>
+        <button onClick={() => setArr([...A].sort((a, b) => a - b).join(', '))} className="rounded-full border border-ink/10 px-2.5 py-0.5 text-[11.5px] text-ink-dim hover:text-ink">already sorted</button>
       </div>
-      <div className="mt-4 rounded-xl border border-white/[0.06] bg-bg/50 px-3 pb-2 pt-4">
+      <div className="mt-4 rounded-xl border border-ink/[0.06] bg-bg/50 px-3 pb-2 pt-4">
         <div className="mx-auto flex h-44 max-w-[640px] items-end justify-center gap-1.5">
           {st.a.map((v, i) => {
             const inRange = !st.range || (i >= st.range[0] && i <= st.range[1]);
             const left = st.halves && i >= st.halves[0][0] && i <= st.halves[0][1];
             const right = st.halves && i >= st.halves[1][0] && i <= st.halves[1][1];
-            const c = st.pivot === i ? 'bg-pu/70 border-[#C9A6DA]' : st.sw?.includes(i) ? 'bg-au/60 border-au' : st.hl?.includes(i) ? 'bg-accent/70 border-accent' : st.done?.includes(i) ? 'bg-mi/45 border-mi/70' : left ? 'bg-cy/35 border-cy/60' : right ? 'bg-accent/30 border-accent/50' : 'bg-white/15 border-white/20';
+            const c = st.pivot === i ? 'bg-pu/70 border-pu' : st.sw?.includes(i) ? 'bg-au/60 border-au' : st.hl?.includes(i) ? 'bg-accent/70 border-accent' : st.done?.includes(i) ? 'bg-mi/45 border-mi/70' : left ? 'bg-cy/35 border-cy/60' : right ? 'bg-accent/30 border-accent/50' : 'bg-ink/15 border-ink/20';
             const ptr = Object.entries(st.ptr ?? {}).filter(([, v2]) => v2 === i).map(([k]) => k);
             return (
               <div key={i} className={`flex flex-1 flex-col items-center ${inRange ? '' : 'opacity-35'}`} style={{ maxWidth: 52 }}>

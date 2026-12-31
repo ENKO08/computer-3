@@ -6,8 +6,7 @@ import { createSimStore } from '../store/sim';
 import { SPlane } from '../components/SPlane';
 import { ResponsePlot } from '../components/ResponsePlot';
 import { PROBLEMS } from '../lab/problems';
-import { CHALLENGES } from '../lab/challenges';
-import { Icon } from '../components/ui';
+import { CourseHero } from '../components/CourseHero';
 import { Roadmap } from './Roadmap';
 
 /** Hero: a real simulation whose damping ratio sweeps slowly, so the poles orbit the ωn circle. */
@@ -31,98 +30,54 @@ function HeroAnim() {
     return () => cancelAnimationFrame(raf);
   }, [store]);
   return (
-    <div className="grid grid-cols-2 gap-2 rounded-2xl border border-white/[0.08] bg-bg-panel/80 p-2 shadow-glow backdrop-blur">
+    <div className="grid grid-cols-2 gap-2 rounded-2xl border border-ink/[0.08] bg-bg-panel p-2">
       <SPlane store={store} height={250} interactive={false} compact />
       <ResponsePlot store={store} height={250} compact playhead={false} />
     </div>
   );
 }
 
+const MIDSEM = [
+  { l: 'bd-practice', t: 'midsem-bd', label: 'Reduce feedback diagrams', d: 'A routine that works on every diagram.' },
+  { l: 'find-the-time', t: 'midsem-time', label: 'Find the time', d: 'From the diagram to rise, peak and settling times.' },
+  { l: 'rlc-impedance', t: 'midsem-rlc', label: 'Model RLC circuits', d: 'Impedances and the voltage divider.' },
+];
+
 export function Home() {
   const prog = useStore(progress, (p) => p);
-  useEffect(() => { document.title = 'Classical Control Systems · CALMA'; }, []);
-  const doneLessons = LESSONS.filter((l) => prog.lessons[l.id]).length;
-  const solved = Object.values(prog.problems).filter((v) => v === 'correct').length;
-  const chDone = Object.keys(prog.challenges).length;
+  useEffect(() => { document.title = 'Classical Control Systems | CALM'; }, []);
+  const started = LESSONS.some((l) => prog.lessons[l.id]);
   const firstOpen = LESSONS.find((l) => !prog.lessons[l.id]) ?? LESSONS[0];
-  const midsem = PROBLEMS.filter((p) => p.topic.startsWith('midsem'));
-  const midsemSolved = midsem.filter((p) => prog.problems[p.id] === 'correct').length;
   return (
     <div>
-      <section className="backdrop-grid relative overflow-hidden border-b border-white/[0.06]">
-        <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_70%_20%,rgba(88,196,221,0.10),transparent_55%),radial-gradient(ellipse_at_10%_90%,rgba(240,198,116,0.07),transparent_50%)]" />
-        <div className="relative mx-auto grid max-w-[1240px] items-center gap-10 px-5 py-14 lg:grid-cols-[1fr_1.05fr] lg:py-20">
-          <div>
-            <div className="reveal text-[12px] font-semibold uppercase tracking-[0.18em] text-cy">Classical Control Systems</div>
-            <h1 className="reveal mt-4 font-serif text-[3.2rem] leading-[1.04] text-ink sm:text-[3.8rem]" style={{ animationDelay: '80ms' }}>
-              See the poles.<br /><span className="text-au glow-text">Feel the response.</span>
-            </h1>
-            <p className="reveal mt-5 max-w-xl text-[1.06rem] leading-relaxed text-ink-dim" style={{ animationDelay: '160ms' }}>
-              An animated companion to your lecture notes — from Laplace transforms to root locus. Every curve is computed live: drag a pole and the step response, the specs and a mass–spring–damper all move with it.
-            </p>
-            <div className="reveal mt-7 flex flex-wrap gap-2.5" style={{ animationDelay: '240ms' }}>
-              <a href={`#l-${firstOpen.id}`} className="inline-flex items-center gap-2 rounded-lg border border-au/60 bg-au/15 px-4 py-2.5 text-[14px] font-semibold text-au shadow-[0_0_24px_-8px_rgba(240,198,116,0.8)] hover:bg-au/25">{doneLessons ? 'Continue the lessons' : 'Start the lessons'}{Icon.next}</a>
-              <a href="#sim" className="inline-flex items-center gap-2 rounded-lg border border-cy/50 bg-cy/10 px-4 py-2.5 text-[14px] font-semibold text-cy hover:bg-cy/20">{Icon.sim}Open the simulator</a>
-              <a href="#lab" className="inline-flex items-center gap-2 rounded-lg border border-white/12 px-4 py-2.5 text-[14px] font-semibold text-ink hover:bg-white/5">Mastery Lab</a>
-            </div>
-            <div className="reveal mt-7 flex flex-wrap gap-5 font-mono text-[12px] text-ink-mute" style={{ animationDelay: '300ms' }}>
-              <span><span className="text-ink">{doneLessons}</span>/{LESSONS.length} lessons</span>
-              <span><span className="text-ink">{solved}</span>/{PROBLEMS.length} problems</span>
-              <span><span className="text-ink">{chDone}</span>/{CHALLENGES.length} challenges</span>
-            </div>
-          </div>
-          <div className="reveal" style={{ animationDelay: '200ms' }}>
-            <HeroAnim />
-            <p className="mt-2 text-center text-[12px] text-ink-mute">ζ sweeping from 0.12 to 1.12 at ωn = 3: the poles circle the origin, meet on the real axis and split.</p>
-          </div>
-        </div>
-      </section>
+      <CourseHero lines={['See the poles.', 'Feel the response.']}
+        text="Classical control from Laplace transforms to root locus. Drag a pole and watch the step response follow."
+        action={{ href: `#l-${firstOpen.id}`, label: started ? 'Continue the lessons' : 'Start the lessons' }}
+        second={{ href: '#sim', label: 'Open the simulator' }}
+        stats={{ done: LESSONS.filter((l) => prog.lessons[l.id]).length, total: LESSONS.length, solved: PROBLEMS.filter((p) => prog.problems[p.id] === 'correct').length, problems: PROBLEMS.length }}
+        picture={<HeroAnim />}
+        caption="Damping ratio ζ sweeping from 0.12 to 1.12 at ωn = 3. The poles circle the origin, meet on the real axis and split." />
 
-      <section className="mx-auto max-w-[1240px] px-5 pt-12">
-        <div className="rounded-2xl border border-au/30 bg-gradient-to-r from-au/[0.08] via-transparent to-cy/[0.05] p-5">
-          <div className="flex flex-wrap items-baseline justify-between gap-2">
-            <div>
-              <div className="text-[11.5px] font-semibold uppercase tracking-[0.16em] text-au">Midsem prep</div>
-              <h2 className="mt-1 font-serif text-[1.7rem] leading-tight text-ink">Feedback diagrams, finding the time, RLC circuits</h2>
-            </div>
-            <span className="font-mono text-[12px] text-ink-mute">{midsemSolved}/{midsem.length} solved</span>
-          </div>
-          <p className="mt-2 max-w-3xl text-[14px] leading-relaxed text-ink-dim">The three kinds of question that came up most: reduce a feedback diagram, use it to find the rise, peak and settling times, and model an RLC circuit. Each has a lesson that works the method from the ground up and a practice set with step-by-step solutions you can open one step at a time.</p>
-          <div className="mt-4 grid gap-3 md:grid-cols-3">
-            {[
-              { l: 'bd-practice', t: 'midsem-bd', label: 'Reduce feedback diagrams', d: 'A routine for every diagram, eight worked reductions.' },
-              { l: 'find-the-time', t: 'midsem-time', label: 'Find the time', d: 'Diagram → T(s) → ζ, ωn → tr, tp, %OS, ts and c(t).' },
-              { l: 'rlc-impedance', t: 'midsem-rlc', label: 'Model RLC circuits', d: 'Impedances R, Ls, 1/(Cs) and the voltage divider.' },
-            ].map((x) => (
-              <div key={x.l} className="rounded-xl border border-white/[0.08] bg-bg/60 p-4">
-                <div className="text-[15px] font-semibold text-ink">{x.label}</div>
-                <p className="mt-1 text-[12.5px] leading-snug text-ink-mute">{x.d}</p>
-                <div className="mt-3 flex flex-wrap gap-3 text-[13px]">
-                  <a href={`#l-${x.l}`} className="text-au hover:underline">Lesson →</a>
-                  <a href={`#lab-${x.t}`} className="text-cy hover:underline">Practice ({PROBLEMS.filter((p) => p.topic === x.t).length}) →</a>
+      <section className="mx-auto max-w-[1000px] px-5 pt-16 max-[860px]:pt-10 sm:px-8 sm:pt-20">
+        <h2 className="font-serif text-[2.1rem] leading-tight text-ink">Midsem prep</h2>
+        <p className="mt-2 max-w-[62ch] text-[15px] leading-relaxed text-ink-dim">The three kinds of question that came up most. Each has a lesson and a practice set with step-by-step solutions.</p>
+        <ul className="phone-cards mt-5 border-t border-ink/[0.12]">
+          {MIDSEM.map((x) => {
+            const ps = PROBLEMS.filter((p) => p.topic === x.t);
+            return (
+              <li key={x.l} className="phone-card flex flex-wrap items-baseline justify-between gap-x-8 gap-y-1 border-b border-ink/[0.12] py-4">
+                <div><h3 className="text-[1.05rem] font-semibold text-ink">{x.label}</h3><p className="text-[14.5px] text-ink-dim">{x.d}</p></div>
+                <div className="phone-pills flex gap-6 text-[14.5px] text-brand-deep">
+                  <a href={`#l-${x.l}`} className="py-1.5 underline-offset-4 hover:underline">Lesson</a>
+                  <a href={`#lab-${x.t}`} className="py-1.5 underline-offset-4 hover:underline">Practice <span className="tabular-nums text-ink-mute">{ps.filter((p) => prog.problems[p.id] === 'correct').length}/{ps.length}</span></a>
                 </div>
-              </div>
-            ))}
-          </div>
-        </div>
+              </li>
+            );
+          })}
+        </ul>
       </section>
 
       <Roadmap />
-
-      <section className="border-t border-white/[0.06] bg-bg-panel/40">
-        <div className="mx-auto grid max-w-[1240px] gap-4 px-5 py-14 md:grid-cols-3">
-          {[
-            { t: 'Real math, nothing faked', d: 'Responses come from closed-form solutions for first and second order and fourth-order Runge–Kutta for everything else. Root loci, Routh tables, partial fractions and Mason’s formula are all computed, not drawn.', c: 'text-au' },
-            { t: 'Grounded in your notes', d: 'Every lesson follows the lecture notes — Laplace and models, block diagrams and signal flow, time response, stability, steady-state error, root locus and compensation — with the same worked examples.', c: 'text-cy' },
-            { t: 'Practise until it sticks', d: `${PROBLEMS.length} problems from the notes' examples and midsem-style questions — numbers or whole expressions, checked instantly, with step-by-step solutions — plus ${CHALLENGES.length} sandbox challenges that check your pole placement live, and a video list after every lesson.`, c: 'text-mi' },
-          ].map((x) => (
-            <div key={x.t} className="rounded-2xl border border-white/[0.08] bg-bg p-5">
-              <div className={`text-[15px] font-semibold ${x.c}`}>{x.t}</div>
-              <p className="mt-2 text-[13.5px] leading-relaxed text-ink-dim">{x.d}</p>
-            </div>
-          ))}
-        </div>
-      </section>
     </div>
   );
 }

@@ -2,18 +2,19 @@
 import { ReactNode } from 'react';
 import { Inline } from '../../../kit/components/Rich';
 
-/** The course accent (#3FB950, as in MPU.accent; the test checks they match). A plain hex colour, so the
- *  widgets can add an alpha suffix such as `${ACC}55`, which a CSS variable would not allow. */
-export const ACC = '#3FB950';
-export const CY = '#58C4DD';
-export const CO = '#FC6255';
-export const AU = '#F0C674';
-export const PU = '#B48EDB';
-export const PK = '#FF7EB6';
-export const DIM = 'rgba(255,255,255,0.32)';
-export const FAINT = 'rgba(255,255,255,0.12)';
-export const INK = '#E6EDF3';
-export const MUTE = '#8B949E';
+/** The course accent, set for the page as --accent. */
+export const ACC = 'rgb(var(--accent))';
+/** One of these colours at a given opacity. */
+export const fade = (color: string, a: number) => color.replace(/\)$/, ` / ${a})`);
+export const CY = 'rgb(var(--t-blue))';
+export const CO = 'rgb(var(--t-co))';
+export const AU = 'rgb(var(--t-au))';
+export const PU = 'rgb(var(--t-violet))';
+export const PK = 'rgb(var(--t-pink))';
+export const DIM = 'rgb(var(--t-ink) / 0.32)';
+export const FAINT = 'rgb(var(--t-ink) / 0.12)';
+export const INK = 'rgb(var(--t-ink))';
+export const MUTE = 'rgb(var(--t-mute))';
 export const MONO = 'JetBrains Mono, ui-monospace, monospace';
 
 /** A compact drop-down for choosing an example from the notes. */
@@ -24,7 +25,7 @@ export function Picker<T extends string>({ value, options, onChange, label = 'Ex
       <select
         value={value}
         onChange={(e) => onChange(e.target.value as T)}
-        className="max-w-[17rem] rounded-lg border border-white/[0.12] bg-bg px-2 py-1 text-[12.5px] text-ink outline-none focus:border-accent/60"
+        className="max-w-[17rem] rounded-lg border border-ink/[0.12] bg-bg px-2 py-1 text-[12.5px] text-ink outline-none focus:border-accent/60"
       >
         {options.map((o) => <option key={o.v} value={o.v}>{o.label}</option>)}
       </select>
@@ -35,13 +36,13 @@ export function Picker<T extends string>({ value, options, onChange, label = 'Ex
 /** One digit or bit in a box; tone picks the colour. */
 export function Cell({ children, tone = 'ink', size = 'md', title, dim = false, onClick }: { children: ReactNode; tone?: 'ink' | 'ac' | 'cy' | 'au' | 'co' | 'pu' | 'mute'; size?: 'sm' | 'md' | 'lg'; title?: string; dim?: boolean; onClick?: () => void }) {
   const tones = {
-    ink: 'border-white/15 text-ink bg-white/[0.03]',
+    ink: 'border-ink/15 text-ink bg-ink/[0.03]',
     ac: 'border-accent/60 text-accent bg-accent/10',
     cy: 'border-cy/55 text-cy bg-cy/10',
     au: 'border-au/55 text-au bg-au/10',
     co: 'border-co/55 text-co bg-co/10',
-    pu: 'border-pu/60 text-[#C9A6DA] bg-pu/[0.12]',
-    mute: 'border-white/10 text-ink-mute bg-transparent',
+    pu: 'border-pu/60 text-pu bg-pu/[0.12]',
+    mute: 'border-ink/10 text-ink-mute bg-transparent',
   }[tone];
   const sz = { sm: 'min-w-[1.35rem] h-6 text-[12px] px-1', md: 'min-w-[1.7rem] h-8 text-[14px] px-1.5', lg: 'min-w-[2.2rem] h-10 text-[18px] px-2' }[size];
   return (

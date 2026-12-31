@@ -150,7 +150,7 @@ function Share({ label, parts }: { label: string; parts: [string, number][] }) {
       <div className="flex h-7 gap-0.5">
         {parts.map(([name, v], i) =>
           v > 0 ? (
-            <div key={name} title={`${name}: ${trim(v * 100, 3)}%`} className="grid min-w-0 place-items-center overflow-hidden rounded-sm font-mono text-sm font-bold text-white" style={{ flexGrow: v, flexBasis: 0, background: FILL[i] }}>
+            <div key={name} title={`${name}: ${trim(v * 100, 3)}%`} className="grid min-w-0 place-items-center overflow-hidden rounded-sm font-mono text-sm font-bold text-card" style={{ flexGrow: v, flexBasis: 0, background: FILL[i] }}>
               {v >= 0.08 ? `${Math.round(v * 100)}%` : ''}
             </div>
           ) : null,

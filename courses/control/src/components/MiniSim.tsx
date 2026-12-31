@@ -56,7 +56,7 @@ export function MiniSim({ preset, init, controls = [], msd = false, height = 260
     go('sim');
   };
   return (
-    <figure className="not-prose my-6 rounded-xl border border-white/[0.08] bg-bg-panel p-2.5 shadow-glow">
+    <figure className="not-prose my-6 rounded-xl border border-ink/[0.08] bg-bg-panel p-2.5">
       <div className="grid gap-2 md:grid-cols-[minmax(0,1fr)_minmax(0,1.15fr)]">
         <SPlane store={store} height={height} compact />
         <ResponsePlot store={store} height={height} compact />

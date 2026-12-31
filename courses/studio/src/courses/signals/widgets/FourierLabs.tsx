@@ -198,7 +198,7 @@ export function FtLab({ arg = '' }: { arg?: string }) {
         {view === 'mag' ? (
           <Plot xr={[-W, W]} yr={[0, peak]} h={200} xl="ω (rad/s)"
             series={[{ pts: mags, color: CY, width: 2.2 }]}
-            vlines={[{ v: wc, color: 'rgba(255,255,255,0.4)' }, ...(kind === 'rect' ? [{ v: w0 + (2 * Math.PI) / p, color: CO, label: '2π/τ' }, { v: w0 - (2 * Math.PI) / p, color: CO }] : [])]}
+            vlines={[{ v: wc, color: 'rgb(var(--t-ink) / 0.4)' }, ...(kind === 'rect' ? [{ v: w0 + (2 * Math.PI) / p, color: CO, label: '2π/τ' }, { v: w0 - (2 * Math.PI) / p, color: CO }] : [])]}
             dots={[{ x: wc, y: cAbs(cur), color: CY }]} />
         ) : (
           <Plot xr={[-W, W]} yr={[-3.5, 3.5]} h={200} xl="ω (rad/s)" yticks={[{ v: -Math.PI, label: '−π' }, { v: 0, label: '0' }, { v: Math.PI, label: 'π' }]}

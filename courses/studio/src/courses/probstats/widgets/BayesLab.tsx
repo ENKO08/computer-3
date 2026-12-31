@@ -65,10 +65,10 @@ export function BayesLab({ arg = '' }: { arg?: string }) {
         const hot = step >= 3 && i === ask;
         return (
           <g key={i}>
-            <line x1={rx} y1={ry} x2={sx - 36} y2={y} stroke={hot ? ACC : 'rgba(255,255,255,0.3)'} strokeWidth={hot ? 2.4 : 1.5} />
+            <line x1={rx} y1={ry} x2={sx - 36} y2={y} stroke={hot ? ACC : 'rgb(var(--t-ink) / 0.3)'} strokeWidth={hot ? 2.4 : 1.5} />
             <text x={(rx + sx - 36) / 2 - 6} y={(ry + y) / 2 - 6} fontSize="12" fill={CY} fontFamily="JetBrains Mono, monospace" textAnchor="middle">{n4(pri[i])}</text>
-            <rect x={sx - 36} y={y - 13} width={74} height={26} rx={7} fill={hot ? 'rgb(var(--accent) / 0.16)' : '#1A1F29'} stroke={hot ? ACC : 'rgba(255,255,255,0.14)'} />
-            <text x={sx + 1} y={y + 4.5} fontSize="12" fill="#E6EDF3" textAnchor="middle">{w}</text>
+            <rect x={sx - 36} y={y - 13} width={74} height={26} rx={7} fill={hot ? 'rgb(var(--accent) / 0.16)' : 'rgb(var(--t-raise))'} stroke={hot ? ACC : 'rgb(var(--t-ink) / 0.14)'} />
+            <text x={sx + 1} y={y + 4.5} fontSize="12" fill="rgb(var(--t-ink))" textAnchor="middle">{w}</text>
             {[0, 1].map((d) => {
               const yy = y + (d ? 24 : -24);
               const isE = d === 0;
@@ -76,13 +76,13 @@ export function BayesLab({ arg = '' }: { arg?: string }) {
               const lit = isE && step >= 1;
               return (
                 <g key={d}>
-                  <line x1={sx + 38} y1={y} x2={lx - 14} y2={yy} stroke={lit ? ACC : 'rgba(255,255,255,0.22)'} strokeWidth={lit ? 2 : 1.2} />
-                  <text x={(sx + 38 + lx - 14) / 2} y={(y + yy) / 2 + (d ? 13 : -5)} fontSize="11" fill={isE ? '#E6EDF3' : '#7D8590'} fontFamily="JetBrains Mono, monospace" textAnchor="middle">{isE ? pct(p) : pct(p)}</text>
-                  <text x={lx} y={yy + 4} fontSize="12.5" fill={isE ? ACC : '#7D8590'} textAnchor="middle" fontWeight={isE ? 600 : 400}>{isE ? E : `${E}′`}</text>
+                  <line x1={sx + 38} y1={y} x2={lx - 14} y2={yy} stroke={lit ? ACC : 'rgb(var(--t-ink) / 0.22)'} strokeWidth={lit ? 2 : 1.2} />
+                  <text x={(sx + 38 + lx - 14) / 2} y={(y + yy) / 2 + (d ? 13 : -5)} fontSize="11" fill={isE ? 'rgb(var(--t-ink))' : 'rgb(var(--t-mute))'} fontFamily="JetBrains Mono, monospace" textAnchor="middle">{isE ? pct(p) : pct(p)}</text>
+                  <text x={lx} y={yy + 4} fontSize="12.5" fill={isE ? ACC : 'rgb(var(--t-mute))'} textAnchor="middle" fontWeight={isE ? 600 : 400}>{isE ? E : `${E}′`}</text>
                   {isE && step >= 1 && (
-                    <text x={px} y={yy + 4} fontSize="12" fill={step >= 2 ? ACC : '#E6EDF3'} fontFamily="JetBrains Mono, monospace" className="pop">{n4(joint[i])}</text>
+                    <text x={px} y={yy + 4} fontSize="12" fill={step >= 2 ? ACC : 'rgb(var(--t-ink))'} fontFamily="JetBrains Mono, monospace" className="pop">{n4(joint[i])}</text>
                   )}
-                  {!isE && step >= 1 && <text x={px} y={yy + 4} fontSize="11" fill="#5A626C" fontFamily="JetBrains Mono, monospace">{n4(pri[i] * (1 - lik[i]))}</text>}
+                  {!isE && step >= 1 && <text x={px} y={yy + 4} fontSize="11" fill="rgb(var(--t-faint))" fontFamily="JetBrains Mono, monospace">{n4(pri[i] * (1 - lik[i]))}</text>}
                 </g>
               );
             })}
@@ -92,14 +92,14 @@ export function BayesLab({ arg = '' }: { arg?: string }) {
       {step >= 2 && (
         <g className="pop">
           <path d={`M${px + 64},${ys[0] - 30} q10,0 10,10 V${ys[2] - 34} q0,10 -10,10`} fill="none" stroke={ACC} strokeWidth={1.5} />
-          <text x={px + 82} y={(ys[0] + ys[2]) / 2 - 8} fontSize="11" fill="#AAB4BF">sum of</text>
-          <text x={px + 82} y={(ys[0] + ys[2]) / 2 + 6} fontSize="11" fill="#AAB4BF">{E} leaves</text>
+          <text x={px + 82} y={(ys[0] + ys[2]) / 2 - 8} fontSize="11" fill="rgb(var(--t-dim))">sum of</text>
+          <text x={px + 82} y={(ys[0] + ys[2]) / 2 + 6} fontSize="11" fill="rgb(var(--t-dim))">{E} leaves</text>
           <text x={px + 82} y={(ys[0] + ys[2]) / 2 + 24} fontSize="13" fill={ACC} fontFamily="JetBrains Mono, monospace" fontWeight={600}>{n4(PD)}</text>
         </g>
       )}
-      <text x={sx} y={20} fontSize="10.5" fill="#7D8590" textAnchor="middle" letterSpacing="1.2">SOURCE  P(Bᵢ)</text>
-      <text x={lx} y={20} fontSize="10.5" fill="#7D8590" textAnchor="middle" letterSpacing="1.2">{`P(${E} | Bᵢ)`}</text>
-      <text x={px + 18} y={20} fontSize="10.5" fill="#7D8590" textAnchor="middle" letterSpacing="1.2">PRODUCT</text>
+      <text x={sx} y={20} fontSize="10.5" fill="rgb(var(--t-mute))" textAnchor="middle" letterSpacing="1.2">SOURCE  P(Bᵢ)</text>
+      <text x={lx} y={20} fontSize="10.5" fill="rgb(var(--t-mute))" textAnchor="middle" letterSpacing="1.2">{`P(${E} | Bᵢ)`}</text>
+      <text x={px + 18} y={20} fontSize="10.5" fill="rgb(var(--t-mute))" textAnchor="middle" letterSpacing="1.2">PRODUCT</text>
     </svg>
   );
 
@@ -109,7 +109,7 @@ export function BayesLab({ arg = '' }: { arg?: string }) {
   let cx = ax;
   const areaPic = (
     <svg viewBox={`0 0 ${AW} ${AH}`} className="block w-full select-none" role="img" aria-label="area diagram">
-      <rect x={ax} y={ay} width={aw} height={ah} fill="#1A1F29" stroke="rgba(255,255,255,0.12)" />
+      <rect x={ax} y={ay} width={aw} height={ah} fill="rgb(var(--t-raise))" stroke="rgb(var(--t-ink) / 0.12)" />
       {pri.map((p, i) => {
         const w = p * aw, x0 = cx;
         cx += w;
@@ -117,16 +117,16 @@ export function BayesLab({ arg = '' }: { arg?: string }) {
         const hot = step >= 3 && i === ask;
         return (
           <g key={i}>
-            {i > 0 && <line x1={x0} x2={x0} y1={ay} y2={ay + ah} stroke="rgba(255,255,255,0.25)" />}
+            {i > 0 && <line x1={x0} x2={x0} y1={ay} y2={ay + ah} stroke="rgb(var(--t-ink) / 0.25)" />}
             <rect x={x0 + 1} y={ay + ah - hh} width={w - 2} height={hh} fill={ACC} opacity={step >= 1 ? (hot ? 0.95 : 0.6) : 0.35} />
-            <text x={x0 + w / 2} y={ay + ah + 16} fontSize="12" fill="#E6EDF3" textAnchor="middle">{base.who[i]}</text>
+            <text x={x0 + w / 2} y={ay + ah + 16} fontSize="12" fill="rgb(var(--t-ink))" textAnchor="middle">{base.who[i]}</text>
             <text x={x0 + w / 2} y={ay + ah + 30} fontSize="10.5" fill={CY} textAnchor="middle" fontFamily="JetBrains Mono, monospace">width {n4(p)}</text>
-            {step >= 1 && <text x={x0 + w / 2} y={ay + ah - hh - 6} fontSize="11" fill="#E6EDF3" textAnchor="middle" fontFamily="JetBrains Mono, monospace">{n4(joint[i])}</text>}
-            {step >= 3 && <text x={x0 + w / 2} y={ay + 18} fontSize="12" fill={hot ? ACC : '#AAB4BF'} textAnchor="middle" fontFamily="JetBrains Mono, monospace" fontWeight={hot ? 700 : 400}>{(post[i] * 100).toFixed(1)}% of {E}</text>}
+            {step >= 1 && <text x={x0 + w / 2} y={ay + ah - hh - 6} fontSize="11" fill="rgb(var(--t-ink))" textAnchor="middle" fontFamily="JetBrains Mono, monospace">{n4(joint[i])}</text>}
+            {step >= 3 && <text x={x0 + w / 2} y={ay + 18} fontSize="12" fill={hot ? ACC : 'rgb(var(--t-dim))'} textAnchor="middle" fontFamily="JetBrains Mono, monospace" fontWeight={hot ? 700 : 400}>{(post[i] * 100).toFixed(1)}% of {E}</text>}
           </g>
         );
       })}
-      <text x={ax + aw - 4} y={ay - 7} fontSize="10.5" fill="#7D8590" textAnchor="end">heights magnified ×{mag >= 10 ? Math.round(mag) : mag.toFixed(1)} so the {E} strips are visible</text>
+      <text x={ax + aw - 4} y={ay - 7} fontSize="10.5" fill="rgb(var(--t-mute))" textAnchor="end">heights magnified ×{mag >= 10 ? Math.round(mag) : mag.toFixed(1)} so the {E} strips are visible</text>
     </svg>
   );
 
@@ -148,22 +148,22 @@ export function BayesLab({ arg = '' }: { arg?: string }) {
             <Readout label={`P(${E})`} value={step >= 2 ? n4(PD) : '—'} tone="ac" />
             <Readout label={`P(${base.who[ask]} | ${E})`} value={step >= 3 ? n4(post[ask]) : '—'} tone="ac" />
           </div>
-          <div className="space-y-1.5 rounded-lg border border-white/[0.07] bg-bg/50 p-2.5">
-            <div className="text-[10.5px] uppercase tracking-[0.1em] text-ink-mute">After seeing {E}: who made it?</div>
+          <div className="space-y-1.5 rounded-lg border border-ink/[0.07] bg-bg/50 p-2.5">
+            <div className="text-[12.5px] text-ink-mute">After seeing {E}: who made it?</div>
             {base.who.map((w, i) => (
               <button key={i} onClick={() => setAsk(i)} className="block w-full text-left">
                 <div className="flex justify-between text-[12px]"><span className={i === ask ? 'text-accent' : 'text-ink-dim'}>{w}</span><span className="font-mono text-ink">{step >= 3 ? n4(post[i]) : '?'}</span></div>
-                <div className="mt-0.5 h-1.5 rounded-full bg-white/[0.06]"><div className="h-full rounded-full transition-all" style={{ width: `${(step >= 3 ? post[i] : pri[i]) * 100}%`, background: i === ask ? ACC : step >= 3 ? CY : 'rgba(255,255,255,0.25)' }} /></div>
+                <div className="mt-0.5 h-1.5 rounded-full bg-ink/[0.06]"><div className="h-full rounded-full transition-all" style={{ width: `${(step >= 3 ? post[i] : pri[i]) * 100}%`, background: i === ask ? ACC : step >= 3 ? CY : 'rgb(var(--t-ink) / 0.25)' }} /></div>
               </button>
             ))}
             <div className="pt-1 text-[11px] leading-snug text-ink-mute">{step >= 3 ? 'Bars: the posterior P(source | ' + E + ').' : 'Bars: the prior shares. Step to the end to see them update.'}</div>
           </div>
-          <details className="rounded-lg border border-white/[0.07] bg-bg/40 p-2.5 text-[12px]" open>
+          <details className="rounded-lg border border-ink/[0.07] bg-bg/40 p-2.5 text-[12px]" open>
             <summary className="cursor-pointer text-ink-dim">Change the numbers</summary>
             <div className="mt-2 space-y-1.5">
-              <div className="text-[10.5px] uppercase tracking-[0.1em] text-cy">Share {base.what.replace('share of ', 'of ')} · P(Bᵢ)</div>
+              <div className="text-[12.5px] text-cy">Share {base.what.replace('share of ', 'of ')} · P(Bᵢ)</div>
               {base.who.map((w, i) => <Slider key={`p${i}`} label={<span className="inline-block w-16 truncate">{w}</span>} value={pri[i]} min={0.01} max={0.98} step={0.01} onChange={(v) => setPrior(i, v)} display={n4(pri[i])} accent="cy" />)}
-              <div className="pt-1 text-[10.5px] uppercase tracking-[0.1em] text-accent">{E}-rate · P({E} | Bᵢ)</div>
+              <div className="pt-1 text-[12.5px] text-accent">{E}-rate · P({E} | Bᵢ)</div>
               {base.who.map((w, i) => <Slider key={`l${i}`} label={<span className="inline-block w-16 truncate">{w}</span>} value={lik[i]} min={0} max={maxLik} step={maxLik / 400} onChange={(v) => setLik(lik.map((l, j) => (j === i ? v : l)))} display={pct(lik[i])} />)}
               {changed && <Btn tone="quiet" onClick={reset}>{Icon.reset}Back to the question's numbers</Btn>}
             </div>

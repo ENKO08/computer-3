@@ -1,87 +1,74 @@
-import { Fragment, useEffect, useMemo, useRef, useState } from 'react';
-import { PROBLEMS, TOPICS, Problem, Topic, isExprField, Field } from '../lab/problems';
+import { useEffect, useMemo, useRef, useState } from 'react';
+import { PROBLEMS, TOPICS, Problem, isExprField, Field } from '../lab/problems';
 import { CHALLENGES, challengeById, Challenge } from '../lab/challenges';
 import { Rich, Inline, RichContext } from '../components/Rich';
 import { renderWidget } from '../widgets/registry';
 import { Tex } from '../components/Tex';
 import { Btn, Icon, Card } from '../components/ui';
+import { LabPath, type StepKind } from '../components/LabPath';
+import { PlayFrame, type Outcome, type Place } from '../components/PlayFrame';
 import { tryEvaluate, exprEquivalent, exprToTeX } from '../math/expr';
 import { useStore } from '../store/createStore';
 import { progress, markProblem, markChallenge } from '../store/progress';
-import { createSimStore, simStore, SimStore } from '../store/sim';
+import { createSimStore, simStore, SimStore, CLEAR_VIEW } from '../store/sim';
 import { Simulator, loadPreset } from '../components/Simulator';
 import { go } from '../hooks';
 import { setPlay } from '../store/playback';
 import { answers } from '../hot';
 import { lessonById } from '../lessons';
 
-export function LabView({ topic, tab }: { topic?: string; tab: 'practice' | 'challenges' }) {
-  const prog = useStore(progress, (p) => p);
-  const [t, setT] = useState<Topic | 'all'>((TOPICS.find((x) => x.id === topic)?.id as Topic) ?? 'all');
-  useEffect(() => { setT((TOPICS.find((x) => x.id === topic)?.id as Topic) ?? 'all'); }, [topic]);
-  useEffect(() => { document.title = 'Mastery Lab · Classical Control · CALMA'; }, []);
-  const list = PROBLEMS.filter((p) => t === 'all' || p.topic === t);
-  const solved = (ps: Problem[]) => ps.filter((p) => prog.problems[p.id] === 'correct').length;
-  return (
-    <RichContext.Provider value={{ widget: renderWidget }}>
-    <div className="mx-auto max-w-[1240px] px-4 pb-24 pt-8 lg:px-6">
-      <div className="flex flex-wrap items-end justify-between gap-4">
-        <div>
-          <h1 className="font-serif text-[2.2rem] text-ink">Mastery Lab</h1>
-          <p className="mt-1 max-w-2xl text-ink-dim">Problems from the worked examples in your notes, midsem-style practice and the foundations — numbers or whole expressions, checked instantly, with hints and step-by-step solutions — and sandbox challenges that check your pole placement live.</p>
-        </div>
-        <div className="inline-flex rounded-xl border border-white/10 bg-white/[0.02] p-1">
-          <a href="#lab" className={`rounded-lg px-4 py-1.5 text-[13.5px] font-medium ${tab === 'practice' ? 'bg-white/10 text-ink' : 'text-ink-mute hover:text-ink'}`}>Practice problems</a>
-          <a href="#challenges" className={`rounded-lg px-4 py-1.5 text-[13.5px] font-medium ${tab === 'challenges' ? 'bg-white/10 text-ink' : 'text-ink-mute hover:text-ink'}`}>Sandbox challenges</a>
-        </div>
-      </div>
+const kindOf = (p: Problem): StepKind => (p.kind === 'mcq' ? 'concept' : p.fields?.some(isExprField) ? 'expression' : 'number');
+const place = (list: Problem[], p: Problem, status: Record<string, string>): Place => {
+  const unit = list.filter((x) => x.topic === p.topic), next = list[list.indexOf(p) + 1];
+  return { id: p.id, unitId: p.topic, at: unit.indexOf(p) + 1, of: unit.length, done: unit.filter((x) => status[x.id] === 'correct').length, nextId: next?.topic === p.topic ? next.id : undefined };
+};
+const ORDERED = TOPICS.flatMap((t) => PROBLEMS.filter((p) => p.topic === t.id));
 
-      {tab === 'practice' ? (
-        <div className="mt-8 grid gap-6 lg:grid-cols-[230px_minmax(0,1fr)]">
-          <aside className="lg:sticky lg:top-20 lg:self-start">
-            <div className="flex flex-wrap gap-1.5 lg:flex-col">
-              {[{ id: 'all' as const, label: 'All topics', midsem: false }, ...TOPICS].map((x, i, arr) => {
-                const ps = PROBLEMS.filter((p) => x.id === 'all' || p.topic === x.id);
-                const head = x.midsem && !arr[i - 1]?.midsem;
-                return (
-                  <Fragment key={x.id}>
-                  {head && <div className="mt-3 w-full px-3 pb-0.5 text-[10.5px] font-semibold uppercase tracking-[0.14em] text-au">Midsem practice</div>}
-                  <a href={x.id === 'all' ? '#lab' : `#lab-${x.id}`} className={`flex items-center justify-between gap-3 rounded-lg px-3 py-1.5 text-[13px] ${t === x.id ? 'bg-white/[0.07] text-ink' : 'text-ink-dim hover:bg-white/[0.03] hover:text-ink'}`}>
-                    <span>{x.label}</span>
-                    <span className="font-mono text-[11px] text-ink-mute">{solved(ps)}/{ps.length}</span>
-                  </a>
-                  </Fragment>
-                );
-              })}
-            </div>
-            {t !== 'all' && (
-              <div className="mt-4 hidden text-[12px] text-ink-mute lg:block">
-                Lessons: {TOPICS.find((x) => x.id === t)!.lessons.map((l, i) => <span key={l}>{i ? ', ' : ''}<a className="text-cy hover:underline" href={`#l-${l}`}>{lessonById(l)?.title ?? l}</a></span>)}
-              </div>
-            )}
-          </aside>
-          <div className="space-y-4">
-            {list.map((p, i) => <ProblemCard key={p.id} p={p} n={i + 1} />)}
-          </div>
-        </div>
-      ) : (
-        <div className="mt-8 grid gap-4 md:grid-cols-2 xl:grid-cols-3">
-          {CHALLENGES.map((c, i) => (
-            <a key={c.id} href={`#ch-${c.id}`} className="group rounded-2xl border border-white/[0.08] bg-bg-panel p-5 transition-colors hover:border-cy/40">
-              <div className="flex items-center justify-between">
-                <span className="font-mono text-[11px] text-ink-mute">CHALLENGE {i + 1}</span>
-                {prog.challenges[c.id] ? <span className="flex items-center gap-1 text-[12px] font-semibold text-mi">{Icon.check}Done</span> : <span className="text-[12px] text-ink-mute">{c.specs.length} specs</span>}
-              </div>
-              <div className="mt-2 text-[16px] font-semibold text-ink group-hover:text-cy">{c.title}</div>
-              <div className="mt-1.5 text-[13.5px] leading-relaxed text-ink-dim"><Inline text={c.brief} /></div>
-              <div className="mt-3 text-[11.5px] text-ink-mute">{c.source}</div>
-            </a>
-          ))}
-        </div>
-      )}
-    </div>
-    </RichContext.Provider>
+function Heading({ tab }: { tab: 'practice' | 'challenges' }) {
+  const cls = (on: boolean) => `flex-1 whitespace-nowrap rounded-[10px] px-3 py-2 text-center text-[14px] font-semibold ${on ? 'bg-brand text-ink' : 'text-ink-dim hover:text-ink'}`;
+  return (
+    <>
+      <h1 className="font-serif text-[2.2rem] leading-tight text-ink">Mastery Lab</h1>
+      <div className="chunky mt-4 flex max-w-[280px] p-1">
+        <a href="#lab" aria-current={tab === 'practice' ? 'page' : undefined} className={cls(tab === 'practice')}>Problems</a>
+        <a href="#challenges" aria-current={tab === 'challenges' ? 'page' : undefined} className={cls(tab === 'challenges')}>Challenges</a>
+      </div>
+    </>
   );
+}
+
+export function LabView({ topic, tab }: { topic?: string; tab: 'practice' | 'challenges' }) {
+  const status = useStore(progress, (p) => p.problems);
+  const wins = useStore(progress, (p) => p.challenges);
+  useEffect(() => { document.title = 'Mastery Lab | Classical Control | CALM'; }, []);
+  const list = ORDERED;
+  const units = TOPICS.map((t) => ({
+    id: t.id, label: t.label, gold: t.midsem, lessons: t.lessons.flatMap((id) => { const l = lessonById(id); return l ? [{ href: `#l-${id}`, label: l.title }] : []; }),
+    steps: list.filter((p) => p.topic === t.id).map((p) => ({ id: p.id, title: p.title, kind: kindOf(p), hard: p.level !== 'core', status: status[p.id] })),
+  })).filter((u) => u.steps.length > 0);
+  if (tab === 'practice') return <LabPath units={units} topic={TOPICS.find((t) => t.id === topic)?.id} title={<Heading tab="practice" />} />;
+  return (
+    <div className="mx-auto max-w-[1000px] px-4 pb-24 pt-8 lg:px-8">
+      <Heading tab="challenges" />
+      <p className="mt-5 max-w-[60ch] text-ink-dim">Drag poles and zeros until the response meets every target. The simulator checks you live.</p>
+      <div className="mt-7 grid gap-5 md:grid-cols-2">
+        {CHALLENGES.map((c, i) => (
+          <a key={c.id} href={`#ch-${c.id}`} className="option flex gap-4">
+            <span className={`flex h-11 w-11 shrink-0 items-center justify-center rounded-full text-[17px] font-bold ${wins[c.id] ? 'bg-brand text-ink' : 'bg-[rgb(var(--t-line))] text-ink-dim'}`}>{wins[c.id] ? Icon.check : i + 1}</span>
+            <span className="min-w-0"><b className="font-semibold text-ink">{c.title}</b><span className="mt-1 block text-[14px] leading-relaxed text-ink-dim"><Inline text={c.brief} /></span></span>
+          </a>
+        ))}
+      </div>
+    </div>
+  );
+}
+
+export function ProblemPage({ id }: { id: string }) {
+  const status = useStore(progress, (s) => s.problems);
+  const p = PROBLEMS.find((x) => x.id === id);
+  useEffect(() => { document.title = 'Mastery Lab | Classical Control | CALM'; }, []);
+  if (!p) return <div className="mx-auto max-w-3xl px-5 py-20 text-ink-dim">Problem not found. <a className="text-cy" href="#lab">Back to the Mastery Lab</a></div>;
+  return <RichContext.Provider value={{ widget: renderWidget }}><ProblemCard p={p} place={place(ORDERED, p, status)} /></RichContext.Provider>;
 }
 
 // ------------------------------------------------------------------------------------------------
@@ -99,18 +86,18 @@ function ExprPreview({ typed, vars }: { typed: string; vars: string[] }) {
   const tex = exprToTeX(typed, vars);
   return (
     <div className="mt-1 min-h-[1.6em] overflow-x-auto text-[13.5px] text-ink-dim">
-      {tex ? <span className="flex items-center gap-2"><span className="text-[11px] uppercase tracking-[0.1em] text-ink-mute">reads as</span><Tex>{tex}</Tex></span>
-        : <span className="text-[12px] text-au">Can’t read that yet — use {vars.filter((v) => v.length < 3).slice(0, 6).join(', ')}, numbers, + − * / ^ and brackets.</span>}
+      {tex ? <span className="flex items-center gap-2"><span className="text-[12.5px] text-ink-mute">reads as</span><Tex>{tex}</Tex></span>
+        : <span className="text-[12px] text-au">Can’t read that yet. Use {vars.filter((v) => v.length < 3).slice(0, 6).join(', ')}, numbers, + − * / ^ and brackets.</span>}
     </div>
   );
 }
 
-function ProblemCard({ p, n }: { p: Problem; n: number }) {
-  const status = useStore(progress, (s) => s.problems[p.id]);
+function ProblemCard({ p, place }: { p: Problem; place: Place }) {
   const [vals, setValsRaw] = useState<string[]>(() => answers[p.id] ?? (p.fields ?? []).map(() => ''));
   const setVals = (v: string[]) => { answers[p.id] = v; setValsRaw(v); };
   const [res, setRes] = useState<(boolean | null)[] | null>(null);
   const [pick, setPick] = useState<number | null>(null);
+  const [marked, setMarked] = useState(false); // a multiple-choice pick has been checked
   const [hint, setHint] = useState(false);
   const [sol, setSol] = useState(false);
   const [shown, setShown] = useState(0); // steps revealed
@@ -121,87 +108,78 @@ function ProblemCard({ p, n }: { p: Problem; n: number }) {
     const all = r.every((x) => x === true);
     markProblem(p.id, all ? 'correct' : 'tried');
   };
-  const choose = (i: number) => {
-    setPick(i);
-    markProblem(p.id, i === p.correct ? 'correct' : 'tried');
+  const submit = () => {
+    if (p.kind !== 'mcq') return check();
+    if (pick === null) return;
+    setMarked(true);
+    markProblem(p.id, pick === p.correct ? 'correct' : 'tried');
   };
+  const retry = () => { setRes(null); setMarked(false); setPick(null); };
+  const outcome: Outcome = p.kind === 'mcq' ? (marked ? (pick === p.correct ? 'right' : 'wrong') : null)
+    : !res ? null : res.every((x) => x === true) ? 'right' : res.some((x) => x === null) ? 'unread' : 'wrong';
   const visualise = () => {
     if (!p.sim) return;
-    loadPreset(simStore, p.sim, { title: p.title, text: `From the Mastery Lab: ${p.source}.`, back: `#lab-${p.topic}`, backLabel: 'Back to the problems' });
+    loadPreset(simStore, p.sim, { title: p.title, text: `From the Mastery Lab: ${p.source}.`, back: `#p-${p.id}`, backLabel: 'Back to the problem' });
     go('sim');
   };
-  const correct = status === 'correct';
   const fields = p.fields ?? [];
   const hasExpr = fields.some(isExprField);
   const onlyExpr = hasExpr && fields.every(isExprField);
-  const lastExpr = fields.length - 1;
-  const input = (f: Field, i: number, trailing?: JSX.Element) => {
+  const input = (f: Field, i: number) => {
     const expr = isExprField(f);
     return (
       <label key={i} className={expr ? 'block w-full' : 'block'}>
-        <span className="mb-1 block text-[12.5px] text-ink-dim"><Inline text={f.label} big={expr} /></span>
+        <span className="mb-1.5 block text-[14px] text-ink-dim"><Inline text={f.label} big={expr} /></span>
         <span className="flex items-center gap-1.5">
           <input
             value={vals[i] ?? ''}
             onChange={(e) => { const v = vals.slice(); v[i] = e.target.value; setVals(v); setRes(null); }}
-            onKeyDown={(e) => e.key === 'Enter' && check()}
+            onKeyDown={(e) => { if (e.key === 'Enter') { e.preventDefault(); check(); } }}
             inputMode={expr ? 'text' : 'decimal'}
             autoCapitalize="off" autoCorrect="off" spellCheck={false}
             placeholder={expr ? (f.placeholder ?? 'an expression') : 'e.g. 0.5 or 5/21'}
-            className={`${expr ? 'w-full max-w-[30rem]' : 'w-36'} rounded-lg border bg-bg px-2.5 py-1.5 font-mono text-[13.5px] outline-none ${res?.[i] === true ? 'border-mi/70' : res?.[i] === false ? 'border-co/70' : res && res[i] === null ? 'border-au/60' : 'border-white/12 focus:border-cy/60'}`}
+            className={`${expr ? 'w-full max-w-[30rem]' : 'w-full sm:w-44'} rounded-xl border-2 bg-bg-panel px-3.5 py-2.5 font-mono text-[15px] outline-none ${res?.[i] === true ? 'border-mi/70' : res?.[i] === false ? 'border-co/70' : res && res[i] === null ? 'border-au/60' : 'border-ink/[0.12] focus:border-brand-deep'}`}
           />
           {res?.[i] === true && <span className="text-mi">{Icon.check}</span>}
           {res?.[i] === false && <span className="text-co">{Icon.cross}</span>}
-          {trailing}
         </span>
         {expr && <ExprPreview typed={vals[i] ?? ''} vars={f.vars} />}
       </label>
     );
   };
+  const message = p.kind === 'mcq' ? (outcome === 'wrong' ? 'Think it through again, or open the hint.' : undefined)
+    : !res || outcome === 'right' ? undefined
+      : res.some((x) => x === null) ? (hasExpr ? 'Could not read one of the answers. For expressions use the symbols shown, * or nothing for multiplication, / for fractions, ^ for powers and brackets, for example G1G2/(1+G1G2H).' : 'Could not read one of the answers. Use numbers, fractions or expressions such as 5/21, sqrt(10) or pi/4.')
+            : hasExpr ? 'Expressions are compared at random values, so any correct rearrangement is accepted; numbers within about 2 %. Try the next step of the solution.' : 'Answers are accepted within about 2 %. Try the hint.';
   return (
-    <div className={`rounded-2xl border bg-bg-panel p-5 ${correct ? 'border-mi/30' : 'border-white/[0.08]'}`}>
-      <div className="flex flex-wrap items-center gap-2 text-[11.5px]">
-        <span className="font-mono text-ink-mute">#{n}</span>
-        <span className="font-semibold text-ink"><Inline text={p.title} /></span>
-        <span className={`rounded px-1.5 py-0.5 font-semibold uppercase tracking-wider ${p.level === 'core' ? 'bg-cy/10 text-cy' : 'bg-pu/15 text-[#C9A6DA]'}`}>{p.level}</span>
-        <span className="rounded bg-white/5 px-1.5 py-0.5 uppercase tracking-wider text-ink-mute">{p.kind === 'mcq' ? 'concept' : hasExpr ? 'expression' : 'calculation'}</span>
-        {steps.length > 0 && <span className="rounded bg-au/10 px-1.5 py-0.5 uppercase tracking-wider text-au">step by step</span>}
-        {correct && <span className="ml-auto flex items-center gap-1 font-semibold text-mi">{Icon.check}Solved</span>}
-      </div>
-      <div className="mt-3 text-[15px]"><Rich src={p.prompt} big /></div>
+    <PlayFrame place={place} outcome={outcome} message={message} onCheck={submit} onRetry={retry}
+      ready={p.kind === 'mcq' ? pick !== null : fields.some((_, i) => !!vals[i]?.trim())}>
+      <h1 className="text-[1.45rem] font-bold leading-snug text-ink"><Inline text={p.title} /></h1>
+      <div className="mt-4 text-[17px]"><Rich src={p.prompt} big /></div>
       {p.kind === 'num' && (
-        <div className="mt-2 space-y-3">
-          {hasExpr && <div className="space-y-3">{fields.map((f, i) => (isExprField(f) ? input(f, i, onlyExpr && i === lastExpr ? <Btn tone="primary" onClick={check}>Check</Btn> : undefined) : null))}</div>}
+        <div className="mt-6 space-y-4">
+          {hasExpr && <div className="space-y-3">{fields.map((f, i) => (isExprField(f) ? input(f, i) : null))}</div>}
           {!onlyExpr && (
             <div className="flex flex-wrap items-end gap-3">
               {fields.map((f, i) => (isExprField(f) ? null : input(f, i)))}
-              <Btn tone="primary" onClick={check}>Check</Btn>
             </div>
           )}
         </div>
       )}
-      {p.kind === 'num' && res && (
-        <p className={`mt-2 text-[12.5px] ${res.every((x) => x === true) ? 'text-mi' : 'text-ink-dim'}`}>
-          {res.every((x) => x === true) ? 'Correct.'
-            : res.some((x) => x === null) ? (hasExpr ? 'Could not read one of the answers. For expressions use the symbols shown, * or nothing for multiplication, / for fractions, ^ for powers and brackets — e.g. G1G2/(1+G1G2H).' : 'Could not read one of the answers — use numbers, fractions or expressions such as 5/21, sqrt(10) or pi/4.')
-            : hasExpr ? 'Not quite. Expressions are compared at random values, so any correct rearrangement is accepted; numbers within about 2 %. Try the next step of the solution.' : 'Not quite. Answers are accepted within about 2 %. Try the hint.'}
-        </p>
-      )}
       {p.kind === 'mcq' && (
-        <div className="mt-2 grid gap-2 sm:grid-cols-2">
+        <div className="mt-6 grid gap-3">
           {p.options!.map((o, i) => {
             const chosen = pick === i;
             const isRight = i === p.correct;
             return (
-              <button key={i} onClick={() => choose(i)} className={`rounded-lg border px-3 py-2 text-left text-[14px] transition-colors ${chosen ? (isRight ? 'border-mi/70 bg-mi/10' : 'border-co/70 bg-co/10') : pick !== null && isRight ? 'border-mi/40' : 'border-white/10 hover:border-white/25 hover:bg-white/[0.03]'}`}>
+              <button key={i} type="button" disabled={marked} aria-pressed={pick === i} data-s={!marked ? (chosen ? 'picked' : undefined) : chosen ? (isRight ? 'right' : 'wrong') : undefined} onClick={() => setPick(i)} className="option">
                 <Inline text={o} big />
               </button>
             );
           })}
         </div>
       )}
-      {p.kind === 'mcq' && pick !== null && <p className={`mt-2 text-[12.5px] ${pick === p.correct ? 'text-mi' : 'text-co'}`}>{pick === p.correct ? 'Correct.' : 'Not that one — the correct option is outlined in green.'}</p>}
-      <div className="mt-3 flex flex-wrap items-center gap-1.5">
+      <div className="mt-7 flex flex-wrap items-center gap-1.5">
         <Btn tone="quiet" onClick={() => setHint(!hint)}>{hint ? 'Hide hint' : 'Hint'}</Btn>
         {steps.length > 0 ? (
           <>
@@ -213,35 +191,35 @@ function ProblemCard({ p, n }: { p: Problem; n: number }) {
           <Btn tone="quiet" onClick={() => setSol(!sol)}>{sol ? 'Hide solution' : 'Worked solution'}</Btn>
         )}
         {p.sim && <Btn tone="quiet" onClick={visualise}>{Icon.sim}See it in the Simulator</Btn>}
-        <span className="ml-auto text-[11.5px] text-ink-mute">{p.source}</span>
+        <span className="w-full pt-3 text-[13px] text-ink-mute">{p.source}</span>
       </div>
-      {hint && <div className="reveal mt-2 rounded-lg border border-au/25 bg-au/[0.05] px-3 py-2 text-[13.5px]"><Rich src={p.hint} big /></div>}
+      {hint && <div className="reveal mt-2 rounded-lg border border-au/25 bg-au/[0.05] px-3 py-2 text-[15px]"><Rich src={p.hint} big /></div>}
       {shown > 0 && (
         <ol className="mt-2 space-y-2">
           {steps.slice(0, shown).map((st, i) => (
-            <li key={i} className="reveal flex gap-3 rounded-lg border border-pu/30 bg-pu/[0.06] px-3 py-2 text-[13.5px]">
+            <li key={i} className="reveal flex gap-3 rounded-lg border border-pu/30 bg-pu/[0.06] px-4 py-3 text-[15px]">
               <span className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full border border-pu/50 font-mono text-[10px] text-pu">{i + 1}</span>
               <div className="min-w-0 flex-1"><Rich src={st} big /></div>
             </li>
           ))}
           {shown === steps.length && (
-            <li className="reveal rounded-lg border border-mi/30 bg-mi/[0.06] px-3 py-2 text-[13.5px]">
-              <div className="mb-0.5 text-[11px] font-semibold uppercase tracking-[0.12em] text-mi">Answer</div>
+            <li className="reveal rounded-lg border border-mi/30 bg-mi/[0.06] px-4 py-3 text-[15px]">
+              <div className="mb-0.5 text-[12.5px] font-semibold text-mi">Answer</div>
               <Rich src={p.solution} big />
             </li>
           )}
         </ol>
       )}
-      {sol && <div className="reveal mt-2 rounded-lg border border-pu/30 bg-pu/[0.06] px-3 py-2 text-[13.5px]"><Rich src={p.solution} big /></div>}
-    </div>
+      {sol && <div className="reveal mt-2 rounded-lg border border-pu/30 bg-pu/[0.06] px-4 py-3 text-[15px]"><Rich src={p.solution} big /></div>}
+    </PlayFrame>
   );
 }
 
 // ------------------------------------------------------------------------------------------------
 export function ChallengeView({ id }: { id: string }) {
   const ch = challengeById(id);
-  const store = useMemo(() => (ch ? createSimStore({ ...ch.setup(), showGeometry: true }) : null), [id]); // eslint-disable-line react-hooks/exhaustive-deps
-  useEffect(() => { document.title = ch ? `${ch.title} · Mastery Lab` : 'Mastery Lab'; }, [ch]);
+  const store = useMemo(() => (ch ? createSimStore({ ...CLEAR_VIEW, ...ch.setup(), showGeometry: true }) : null), [id]); // eslint-disable-line react-hooks/exhaustive-deps
+  useEffect(() => { document.title = ch ? `${ch.title} | Mastery Lab` : 'Mastery Lab'; }, [ch]);
   if (!ch || !store) return <div className="mx-auto max-w-3xl px-5 py-20 text-ink-dim">Challenge not found. <a className="text-cy" href="#challenges">All challenges</a></div>;
   const idx = CHALLENGES.findIndex((c) => c.id === id);
   const next = CHALLENGES[idx + 1];
@@ -249,7 +227,7 @@ export function ChallengeView({ id }: { id: string }) {
     <div className="mx-auto max-w-[1500px] px-4 pb-20 pt-6 lg:px-6">
       <div className="mb-4 flex flex-wrap items-center gap-3">
         <a href="#challenges" className="inline-flex items-center gap-1 text-[13px] text-ink-dim hover:text-ink">{Icon.back}All challenges</a>
-        <span className="font-mono text-[11px] text-ink-mute">CHALLENGE {idx + 1} OF {CHALLENGES.length}</span>
+        <span className="text-[13px] text-ink-mute">Challenge {idx + 1} of {CHALLENGES.length}</span>
       </div>
       <Simulator store={store} allowEdit={ch.allowEdit} allowMode={false} allowPresets={false} readouts={false} side={<SpecPanel ch={ch} store={store} next={next} />} splaneHeight={440} />
     </div>
@@ -283,8 +261,8 @@ function SpecPanel({ ch, store, next }: { ch: Challenge; store: SimStore; next?:
         <div className="text-[13.5px] leading-relaxed text-ink-dim"><Inline text={ch.brief} /></div>
         <ul className="space-y-1.5">
           {results.map(({ sp, r }, i) => (
-            <li key={i} className={`flex items-center gap-2 rounded-lg border px-2.5 py-1.5 text-[13px] transition-colors ${r.ok ? 'border-mi/40 bg-mi/[0.07]' : 'border-white/[0.08]'}`}>
-              <span className={`flex h-5 w-5 shrink-0 items-center justify-center rounded-full ${r.ok ? 'bg-mi/25 text-mi' : 'bg-white/5 text-ink-mute'}`}>{r.ok ? Icon.check : Icon.cross}</span>
+            <li key={i} className={`flex items-center gap-2 rounded-lg border px-2.5 py-1.5 text-[13px] transition-colors ${r.ok ? 'border-mi/40 bg-mi/[0.07]' : 'border-ink/[0.08]'}`}>
+              <span className={`flex h-5 w-5 shrink-0 items-center justify-center rounded-full ${r.ok ? 'bg-mi/25 text-mi' : 'bg-ink/5 text-ink-mute'}`}>{r.ok ? Icon.check : Icon.cross}</span>
               <span className="flex-1 text-ink">{sp.label}</span>
               <span className={`font-mono text-[12px] ${r.ok ? 'text-mi' : 'text-au'}`}>{r.value}</span>
             </li>
@@ -292,14 +270,14 @@ function SpecPanel({ ch, store, next }: { ch: Challenge; store: SimStore; next?:
         </ul>
         {(won || done) && all ? (
           <div className="reveal rounded-xl border border-mi/50 bg-mi/10 p-3 text-center">
-            <svg viewBox="0 0 40 40" className="mx-auto h-10 w-10"><circle cx="20" cy="20" r="17" fill="none" stroke="#83C167" strokeWidth="2" opacity=".4" /><path d="M12 21l6 6 11-13" fill="none" stroke="#83C167" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" style={{ strokeDasharray: 40, animation: 'drawcheck .6s ease-out both' }} /></svg>
+            <svg viewBox="0 0 40 40" className="mx-auto h-10 w-10"><circle cx="20" cy="20" r="17" fill="none" stroke="rgb(var(--t-mi))" strokeWidth="2" opacity=".4" /><path d="M12 21l6 6 11-13" fill="none" stroke="rgb(var(--t-mi))" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" style={{ strokeDasharray: 40, animation: 'drawcheck .6s ease-out both' }} /></svg>
             <div className="mt-1 text-[14px] font-semibold text-mi">All specs met</div>
             {next ? <a href={`#ch-${next.id}`} className="mt-2 inline-flex items-center gap-1 text-[13px] text-cy hover:underline">Next: {next.title}{Icon.next}</a> : <a href="#challenges" className="mt-2 inline-block text-[13px] text-cy hover:underline">Back to all challenges</a>}
           </div>
         ) : (
-          <p className="text-[12px] text-ink-mute">Checked live against the simulated response — not just the formulas. {all ? 'Hold it there…' : ''}</p>
+          <p className="text-[12px] text-ink-mute">Checked live against the simulated response, not just the formulas. {all ? 'Hold it there…' : ''}</p>
         )}
-        <details className="rounded-lg border border-white/[0.06] px-3 py-2 text-[12.5px] text-ink-dim">
+        <details className="rounded-lg border border-ink/[0.06] px-3 py-2 text-[12.5px] text-ink-dim">
           <summary className="cursor-pointer text-ink">Tip</summary>
           <p className="mt-1.5 leading-relaxed">{ch.tip}</p>
         </details>

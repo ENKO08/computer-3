@@ -56,13 +56,13 @@ export function RouthLab({ initial = 'ex2' }: { initial?: string }) {
   };
 
   return (
-    <div className="my-6 rounded-xl border border-white/[0.08] bg-bg-panel p-3">
+    <div className="my-6 rounded-xl border border-ink/[0.08] bg-bg-panel p-3">
       <div className="flex flex-wrap items-center gap-2">
-        <select className="max-w-full rounded-lg border border-white/10 bg-bg px-2 py-1.5 font-mono text-[12.5px] text-ink outline-none" value={ROUTH_EXAMPLES.find((e) => e.src === src)?.id ?? ''} onChange={(e) => pick(e.target.value)}>
+        <select className="max-w-full rounded-lg border border-ink/10 bg-bg px-2 py-1.5 font-mono text-[12.5px] text-ink outline-none" value={ROUTH_EXAMPLES.find((e) => e.src === src)?.id ?? ''} onChange={(e) => pick(e.target.value)}>
           <option value="">Your polynomial</option>
           {ROUTH_EXAMPLES.map((e) => <option key={e.id} value={e.id}>{e.label}</option>)}
         </select>
-        <input value={draft} onChange={(e) => setDraft(e.target.value)} onKeyDown={(e) => e.key === 'Enter' && apply()} className="min-w-[12rem] flex-1 rounded-lg border border-white/10 bg-bg px-2 py-1.5 font-mono text-[13px] outline-none focus:border-cy/50" aria-label="Coefficients" />
+        <input value={draft} onChange={(e) => setDraft(e.target.value)} onKeyDown={(e) => e.key === 'Enter' && apply()} className="min-w-[12rem] flex-1 rounded-lg border border-ink/10 bg-bg px-2 py-1.5 font-mono text-[13px] outline-none focus:border-cy/50" aria-label="Coefficients" />
         <button onClick={apply} className="rounded-lg border border-cy/50 bg-cy/15 px-3 py-1.5 text-[13px] text-cy hover:bg-cy/25">Build table</button>
       </div>
       {err && <p className="mt-1 text-[12px] text-co">{err}</p>}
@@ -95,17 +95,17 @@ function RouthTable({ R }: { R: RouthResult }) {
     return fmt(v, 4);
   };
   return (
-    <div className="overflow-x-auto rounded-lg border border-white/[0.08]">
+    <div className="overflow-x-auto rounded-lg border border-ink/[0.08]">
       <table className="w-full font-mono text-[13px]">
         <tbody>
           {R.rows.map((r, i) => {
             const prev = i > 0 ? R.firstColumn[i - 1] : r.cells[0];
             const change = i > 0 && Math.sign(prev) !== Math.sign(r.cells[0]);
             return (
-              <tr key={i} className="reveal border-t border-white/[0.05] first:border-0" style={{ animationDelay: `${i * 110}ms` }}>
+              <tr key={i} className="reveal border-t border-ink/[0.05] first:border-0" style={{ animationDelay: `${i * 110}ms` }}>
                 <td className="w-12 px-2 py-1.5 text-right font-serif italic text-ink-dim">s{sup(r.power)}</td>
                 {Array.from({ length: cols }, (_, j) => (
-                  <td key={j} className={`px-2 py-1.5 text-right ${j === 0 ? (r.cells[0] < 0 ? 'bg-co/10 text-co' : 'bg-white/[0.035] text-ink') : 'text-ink-dim'}`}>{cell(r.cells[j] ?? 0, r.kind, j)}</td>
+                  <td key={j} className={`px-2 py-1.5 text-right ${j === 0 ? (r.cells[0] < 0 ? 'bg-co/10 text-co' : 'bg-ink/[0.035] text-ink') : 'text-ink-dim'}`}>{cell(r.cells[j] ?? 0, r.kind, j)}</td>
                 ))}
                 <td className="whitespace-nowrap px-2 py-1.5 text-[11px] text-ink-mute">
                   {change && <span className="mr-2 text-co">↕ sign change</span>}
@@ -123,7 +123,7 @@ function RouthTable({ R }: { R: RouthResult }) {
 
 function Verdict({ R }: { R: RouthResult }) {
   return (
-    <div className="space-y-2 rounded-lg border border-white/[0.08] bg-bg p-3 text-[13px]">
+    <div className="space-y-2 rounded-lg border border-ink/[0.08] bg-bg p-3 text-[13px]">
       <div className="flex flex-wrap items-center gap-2">
         <Badge kind={R.verdict}>{R.verdict === 'stable' ? 'Stable' : R.verdict === 'marginal' ? 'Marginally stable' : 'Unstable'}</Badge>
         <span className="text-ink-dim">{R.signChanges} sign change{R.signChanges === 1 ? '' : 's'} in the first column</span>
@@ -172,7 +172,7 @@ function RootsPlane({ roots: rs }: { roots: { re: number; im: number }[] }) {
     const m = Math.max(1, ...rs.map((r) => Math.max(Math.abs(r.re), Math.abs(r.im)))) * 1.3;
     const sc = Math.min(w, h) / (2 * m);
     const X = (v: number) => w / 2 + v * sc, Y = (v: number) => h / 2 - v * sc;
-    ctx.fillStyle = 'rgba(252,98,85,0.05)';
+    ctx.fillStyle = 'rgb(var(--t-co) / 0.05)';
     ctx.fillRect(w / 2, 0, w / 2, h);
     const st = niceStep(m, 3);
     ctx.font = FONT.mono;
@@ -187,7 +187,6 @@ function RootsPlane({ roots: rs }: { roots: { re: number; im: number }[] }) {
     for (const r of rs) {
       const px = X(r.re), py = Y(r.im), s = 5;
       ctx.save();
-      ctx.shadowColor = COLORS.pole; ctx.shadowBlur = 8;
       ctx.strokeStyle = COLORS.pole; ctx.lineWidth = 2.2;
       ctx.beginPath(); ctx.moveTo(px - s, py - s); ctx.lineTo(px + s, py + s); ctx.moveTo(px + s, py - s); ctx.lineTo(px - s, py + s); ctx.stroke();
       ctx.restore();
@@ -195,7 +194,7 @@ function RootsPlane({ roots: rs }: { roots: { re: number; im: number }[] }) {
   };
   return (
     <>
-      <Canvas canvasRef={cv} draw={draw} className="rounded-lg border border-white/[0.06]" style={{ height: 170 }} />
+      <Canvas canvasRef={cv} draw={draw} className="rounded-lg border border-ink/[0.06]" style={{ height: 170 }} />
       <Redraw cv={cv} deps={[rs.map((r) => `${r.re},${r.im}`).join(';')]} />
     </>
   );

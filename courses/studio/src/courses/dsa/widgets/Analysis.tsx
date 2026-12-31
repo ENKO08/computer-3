@@ -10,14 +10,14 @@ import { Inline } from '../../../kit/components/Rich';
 const lg = (n: number) => Math.log2(Math.max(n, 1));
 const fact = (n: number) => { let f = 1; for (let i = 2; i <= n; i++) f *= i; return f; };
 export const GROWTH: { id: string; tex: string; name: string; f: (n: number) => number; color: string }[] = [
-  { id: '1', tex: '1', name: 'constant', f: () => 1, color: '#7D8590' },
-  { id: 'log', tex: 'log₂n', name: 'logarithmic', f: lg, color: '#83C167' },
-  { id: 'n', tex: 'n', name: 'linear', f: (n) => n, color: '#58C4DD' },
+  { id: '1', tex: '1', name: 'constant', f: () => 1, color: 'rgb(var(--t-mute))' },
+  { id: 'log', tex: 'log₂n', name: 'logarithmic', f: lg, color: 'rgb(var(--t-mi))' },
+  { id: 'n', tex: 'n', name: 'linear', f: (n) => n, color: 'rgb(var(--t-blue))' },
   { id: 'nlog', tex: 'n log₂n', name: 'linearithmic', f: (n) => n * lg(n), color: 'rgb(var(--accent))' },
-  { id: 'n2', tex: 'n²', name: 'quadratic', f: (n) => n * n, color: '#F0C674' },
-  { id: 'n3', tex: 'n³', name: 'cubic', f: (n) => n ** 3, color: '#C9A6DA' },
-  { id: '2n', tex: '2ⁿ', name: 'exponential', f: (n) => 2 ** n, color: '#FC6255' },
-  { id: 'fact', tex: 'n!', name: 'factorial', f: fact, color: '#FF7EB6' },
+  { id: 'n2', tex: 'n²', name: 'quadratic', f: (n) => n * n, color: 'rgb(var(--t-au))' },
+  { id: 'n3', tex: 'n³', name: 'cubic', f: (n) => n ** 3, color: 'rgb(var(--t-pu))' },
+  { id: '2n', tex: '2ⁿ', name: 'exponential', f: (n) => 2 ** n, color: 'rgb(var(--t-co))' },
+  { id: 'fact', tex: 'n!', name: 'factorial', f: fact, color: 'rgb(var(--t-deep))' },
 ];
 
 const human = (sec: number) => {
@@ -45,20 +45,20 @@ export function Growth() {
       <div className="mb-2 flex flex-wrap gap-1.5">
         {GROWTH.map((g) => <Chip key={g.id} on={!!on[g.id]} onClick={() => setOn({ ...on, [g.id]: !on[g.id] })}><span style={{ color: on[g.id] ? g.color : undefined }}>{g.tex}</span></Chip>)}
       </div>
-      <div className="rounded-xl border border-white/[0.06] bg-bg/50 p-1">
+      <div className="rounded-xl border border-ink/[0.06] bg-bg/50 p-1">
         <Plot xr={[1, N]} yr={[log ? 0 : 0, ymax]} h={300} xl="n" yl={log ? 'log₁₀(steps)' : 'steps'} series={series} />
       </div>
       <div className="mt-2"><Slider label="n up to" value={N} min={4} max={64} step={1} onChange={(v) => setN(Math.round(v))} display={N} /></div>
       <div className="mt-4">
         <div className="mb-1 flex flex-wrap items-center gap-2 text-[12.5px] text-ink-dim">If one step takes 1 µs, how long for n =
           {[10, 100, 1000, 1e6].map((v) => <Chip key={v} on={n === v} onClick={() => setNn(v)}>{v.toLocaleString()}</Chip>)}?</div>
-        <div className="overflow-x-auto rounded-lg border border-white/10">
+        <div className="overflow-x-auto rounded-lg border border-ink/10">
           <table className="w-full text-[13px]">
             <tbody>
               {GROWTH.map((g) => {
                 const steps = g.f(n);
                 return (
-                  <tr key={g.id} className="border-t border-white/5 first:border-0">
+                  <tr key={g.id} className="border-t border-ink/5 first:border-0">
                     <td className="px-3 py-1.5 font-mono" style={{ color: g.color }}>{g.tex}</td>
                     <td className="px-3 py-1.5 text-ink-dim">{g.name}</td>
                     <td className="px-3 py-1.5 text-right font-mono text-ink">{Number.isFinite(steps) && steps < 1e15 ? Math.round(steps).toLocaleString() : steps.toExponential ? (Number.isFinite(steps) ? steps.toExponential(2) : '∞') : ''}</td>
@@ -100,18 +100,18 @@ export function Bound() {
     <Panel title="Proving a bound" sub="Find constants that make the inequality true for every n from n₀ on" foot={<>The definitions only need <i>some</i> constants that work — many choices do. Drag c{B.kind === 'T' ? '₁, c₂' : ''} and n₀ until every point to the right of the dashed line passes. Shaded red = where the inequality fails.</>}>
       <div className="mb-3 flex flex-wrap gap-1.5">{BOUNDS.map((b, i) => <Chip key={b.id} on={i === bi} onClick={() => pick(i)}>{b.label}</Chip>)}</div>
       <div className="grid gap-4 lg:grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)]">
-        <div className="rounded-xl border border-white/[0.06] bg-bg/50 p-1">
+        <div className="rounded-xl border border-ink/[0.06] bg-bg/50 p-1">
           <Plot xr={[1, B.nmax]} yr={[0, ymax]} h={290} xl="n" yl="steps"
-            under={(S) => fails.map((n) => <rect key={n} x={S.x(n - 0.5)} y={S.box.t} width={Math.max(1, S.x(n + 0.5) - S.x(n - 0.5))} height={S.H - S.box.t - S.box.b} fill="rgba(252,98,85,0.12)" />)}
+            under={(S) => fails.map((n) => <rect key={n} x={S.x(n - 0.5)} y={S.box.t} width={Math.max(1, S.x(n + 0.5) - S.x(n - 0.5))} height={S.H - S.box.t - S.box.b} fill="rgb(var(--t-co) / 0.12)" />)}
             series={[
-              { pts: ns.map((n) => [n, B.f(n)]), color: '#E6EDF3', label: `f(n) = ${B.ftex}`, labelAt: 0.25 },
+              { pts: ns.map((n) => [n, B.f(n)]), color: 'rgb(var(--t-ink))', label: `f(n) = ${B.ftex}`, labelAt: 0.25 },
               { pts: ns.map((n) => [n, c * B.g(n)]), label: B.kind === 'T' ? 'c₁·g(n)' : 'c·g(n)', labelAt: 0.9 },
-              ...(B.kind === 'T' ? [{ pts: ns.map((n) => [n, c2 * B.g(n)] as Pt), color: '#F0C674', label: 'c₂·g(n)', labelAt: 0.9 }] : []),
+              ...(B.kind === 'T' ? [{ pts: ns.map((n) => [n, c2 * B.g(n)] as Pt), color: 'rgb(var(--t-au))', label: 'c₂·g(n)', labelAt: 0.9 }] : []),
             ]}
-            vlines={[{ v: n0, color: 'rgba(255,255,255,0.5)', label: 'n₀' }]} />
+            vlines={[{ v: n0, color: 'rgb(var(--t-ink) / 0.5)', label: 'n₀' }]} />
         </div>
         <div className="space-y-3">
-          <div className="rounded-lg border border-white/[0.08] bg-bg/60 px-3 py-2 font-mono text-[13px] text-ink">{rel} &nbsp;for all n ≥ n₀</div>
+          <div className="rounded-lg border border-ink/[0.08] bg-bg/60 px-3 py-2 font-mono text-[13px] text-ink">{rel} &nbsp;for all n ≥ n₀</div>
           <Slider label={B.kind === 'T' ? 'c₁' : 'c'} value={c} min={1} max={B.kind === 'W' ? 8 : 15} step={0.5} onChange={setC} display={c} />
           {B.kind === 'T' && <Slider label="c₂" value={c2} min={1} max={20} step={0.5} onChange={setC2} display={c2} accent="au" />}
           <Slider label="n₀" value={n0} min={1} max={B.nmax - 1} step={1} onChange={(v) => setN0(Math.round(v))} display={n0} />
@@ -152,7 +152,7 @@ export function Loops() {
             <Readout label="growth" value={L.big} tone="mi" />
           </div>
         </div>
-        <div className="rounded-xl border border-white/[0.06] bg-bg/50 p-1">
+        <div className="rounded-xl border border-ink/[0.06] bg-bg/50 p-1">
           <Plot xr={[0, 180]} yr={[0, Math.max(4, ...pts.map((p) => p[1])) * 1.1]} h={240} xl="n" yl="body runs" series={[{ pts }]} dots={n <= 180 ? [{ x: n, y: L.count(n) }] : []} />
         </div>
       </div>
@@ -228,12 +228,12 @@ export function TraceTable() {
           <div className="mt-2"><Narration>{r.msg}</Narration></div>
         </div>
         <div className="min-w-0 space-y-3">
-          <div className="rounded-lg border border-white/[0.08] bg-bg/60 p-3">
-            <div className="mb-1.5 text-[10.5px] uppercase tracking-[0.1em] text-ink-mute">Variables</div>
+          <div className="rounded-lg border border-ink/[0.08] bg-bg/60 p-3">
+            <div className="mb-1.5 text-[12.5px] text-ink-mute">Variables</div>
             <div className="flex flex-wrap gap-2">{Object.entries(r.vars).map(([k, v]) => <div key={k} className="rounded-md border border-accent/35 bg-accent/[0.07] px-2.5 py-1 font-mono text-[13px]"><span className="text-ink-dim">{k} = </span><span className="text-ink">{v}</span></div>)}{!Object.keys(r.vars).length && <span className="text-[12.5px] text-ink-mute">none yet</span>}</div>
           </div>
-          <div className="rounded-lg border border-white/[0.08] bg-[#0B0E13] p-3">
-            <div className="mb-1 text-[10.5px] uppercase tracking-[0.1em] text-ink-mute">Output</div>
+          <div className="rounded-lg border border-ink/[0.08] bg-bg-well p-3">
+            <div className="mb-1 text-[12.5px] text-ink-mute">Output</div>
             <pre className="min-h-[3rem] whitespace-pre-wrap font-mono text-[12.5px] text-mi">{r.out ?? ''}</pre>
           </div>
         </div>

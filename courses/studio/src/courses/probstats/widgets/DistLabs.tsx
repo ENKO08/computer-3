@@ -49,7 +49,7 @@ export function BinomLab({ arg = '' }: { arg?: string }) {
         <div className="min-w-0 space-y-2">
           <Plot xr={[-0.8, n + 0.8]} yr={[0, Math.max(...d.ps) * 1.25]} h={230} xticks={n <= 20 ? d.xs : undefined} xl="number of successes k" yl="P(X = k)"
             bars={d.xs.map((x, i) => ({ x, y: d.ps[i], w: 0.62, color: hit(x) ? ACC : CY, opacity: hit(x) ? 0.9 : 0.4, label: n <= 8 ? n4(d.ps[i]) : undefined }))}
-            vlines={[{ v: mu, color: '#E6EDF3', label: `np = ${n4(mu)}` }]}
+            vlines={[{ v: mu, color: 'rgb(var(--t-ink))', label: `np = ${n4(mu)}` }]}
             onPointer={(x, _y, kind) => { if (kind === 'down') setK(Math.max(0, Math.min(n, Math.round(x)))); }} />
           <div className="grid gap-x-6 gap-y-1.5 sm:grid-cols-2">
             <Slider label="n" value={n} min={1} max={40} step={1} onChange={(v) => { setN(v); setPreset(''); }} display={n} />
@@ -66,10 +66,10 @@ export function BinomLab({ arg = '' }: { arg?: string }) {
             <Readout label="E(X) = np" value={n4(mu)} />
             <Readout label="Var = np(1 − p)" value={n4(v)} tone="cy" />
           </div>
-          <div className="overflow-x-auto rounded-lg border border-white/[0.07] bg-bg/50 px-2 py-1.5 text-[12.5px]"><Tex>{`P(X=${kk})=${term}`}</Tex></div>
+          <div className="overflow-x-auto rounded-lg border border-ink/[0.07] bg-bg/50 px-2 py-1.5 text-[12.5px]"><Tex>{`P(X=${kk})=${term}`}</Tex></div>
           {paths.length > 0 && (
-            <div className="rounded-lg border border-white/[0.07] bg-bg/50 p-2">
-              <div className="mb-1 text-[10.5px] uppercase tracking-[0.1em] text-ink-mute">All {paths.length} sequences · {withK.length} with {kk} successes</div>
+            <div className="rounded-lg border border-ink/[0.07] bg-bg/50 p-2">
+              <div className="mb-1 text-[12.5px] text-ink-mute">All {paths.length} sequences · {withK.length} with {kk} successes</div>
               <div className="flex flex-wrap gap-1">
                 {paths.map((s) => {
                   const on = withK.includes(s);
@@ -112,12 +112,12 @@ export function UrnLab({ arg = '' }: { arg?: string }) {
     >
       <div className="grid gap-4 lg:grid-cols-[minmax(0,1fr)_270px]">
         <div className="min-w-0 space-y-2">
-          <div className="grid gap-1 rounded-xl border border-white/[0.07] bg-bg/40 p-2" style={{ gridTemplateColumns: `repeat(${cols}, minmax(0, 1fr))` }}>
+          <div className="grid gap-1 rounded-xl border border-ink/[0.07] bg-bg/40 p-2" style={{ gridTemplateColumns: `repeat(${cols}, minmax(0, 1fr))` }}>
             {Array.from({ length: N }, (_, i) => {
               const di = drawn.indexOf(i);
               const isM = marked(i);
               return (
-                <span key={i} title={isM ? 'compact' : 'other'} className={`flex aspect-square items-center justify-center rounded-full border text-[9px] font-semibold transition-all ${di >= 0 ? 'scale-90 opacity-35' : ''} ${isM ? 'border-accent/70 bg-accent/30 text-accent' : 'border-white/15 bg-white/[0.05] text-ink-mute'}`}>
+                <span key={i} title={isM ? 'compact' : 'other'} className={`flex aspect-square items-center justify-center rounded-full border text-[9px] font-semibold transition-all ${di >= 0 ? 'scale-90 opacity-35' : ''} ${isM ? 'border-accent/70 bg-accent/30 text-accent' : 'border-ink/15 bg-ink/[0.05] text-ink-mute'}`}>
                   {di >= 0 ? di + 1 : ''}
                 </span>
               );
@@ -130,9 +130,9 @@ export function UrnLab({ arg = '' }: { arg?: string }) {
         <div className="space-y-2">
           <Plot xr={[-0.7, nn + 0.7]} yr={[0, Math.max(...h.ps, ...b.ps) * 1.25]} h={210} w={340} xticks={h.xs} xl="compact cars k"
             bars={h.xs.map((x, i) => ({ x, y: h.ps[i], w: 0.55, color: x === kk ? ACC : CY, opacity: 0.8 }))}
-            dots={b.xs.map((x, i) => ({ x, y: b.ps[i], r: 3.5, color: '#E6EDF3' }))}
+            dots={b.xs.map((x, i) => ({ x, y: b.ps[i], r: 3.5, color: 'rgb(var(--t-ink))' }))}
             onPointer={(x, _y, kind) => { if (kind === 'down') setKk(Math.max(0, Math.min(nn, Math.round(x)))); }} />
-          <Legend items={[{ c: CY, label: 'hypergeometric', box: true }, { c: '#E6EDF3', label: 'binomial (with replacement)' }]} />
+          <Legend items={[{ c: CY, label: 'hypergeometric', box: true }, { c: 'rgb(var(--t-ink))', label: 'binomial (with replacement)' }]} />
           <div className="grid grid-cols-2 gap-2">
             <Readout label={`P(X = ${kk})`} value={n4(h.ps[kk] ?? 0)} tone="ac" />
             <Readout label="binomial would say" value={n4(b.ps[kk] ?? 0)} />
@@ -175,17 +175,17 @@ export function MultiLab() {
           {cells.map((c) => (
             <rect key={`${c.a}-${c.b}`} x={30 + c.a * S} y={4 + (n - c.b) * S} width={S - 2} height={S - 2} rx={3}
               fill={c.a === y1 && c.b === Y2 ? ACC : CY} opacity={c.a === y1 && c.b === Y2 ? 1 : 0.08 + 0.92 * Math.sqrt(c.p / maxP)}
-              stroke={c.a === y1 && c.b === Y2 ? '#fff' : 'none'} style={{ cursor: 'pointer' }} onClick={() => { setY1(c.a); setY2(c.b); }} />
+              stroke={c.a === y1 && c.b === Y2 ? 'rgb(var(--t-ink))' : 'none'} style={{ cursor: 'pointer' }} onClick={() => { setY1(c.a); setY2(c.b); }} />
           ))}
-          {[0, 5, 10].map((v) => <text key={`x${v}`} x={30 + v * S + S / 2} y={S * (n + 1) + 18} fontSize="10" fill="#7D8590" textAnchor="middle">{v}</text>)}
-          {[0, 5, 10].map((v) => <text key={`y${v}`} x={22} y={4 + (n - v) * S + S / 2 + 3} fontSize="10" fill="#7D8590" textAnchor="end">{v}</text>)}
-          <text x={30 + (S * (n + 1)) / 2} y={S * (n + 1) + 32} fontSize="10.5" fill="#AAB4BF" textAnchor="middle">defect-free y₁ →</text>
+          {[0, 5, 10].map((v) => <text key={`x${v}`} x={30 + v * S + S / 2} y={S * (n + 1) + 18} fontSize="10" fill="rgb(var(--t-mute))" textAnchor="middle">{v}</text>)}
+          {[0, 5, 10].map((v) => <text key={`y${v}`} x={22} y={4 + (n - v) * S + S / 2 + 3} fontSize="10" fill="rgb(var(--t-mute))" textAnchor="end">{v}</text>)}
+          <text x={30 + (S * (n + 1)) / 2} y={S * (n + 1) + 32} fontSize="10.5" fill="rgb(var(--t-dim))" textAnchor="middle">defect-free y₁ →</text>
         </svg>
         <div className="min-w-0 space-y-2">
           <Slider label="y₁ defect-free" value={y1} min={0} max={n} step={1} onChange={(v) => { setY1(v); setY2(Math.min(Y2, n - v)); }} display={y1} />
           <Slider label="y₂ type X" value={Y2} min={0} max={n - y1} step={1} onChange={setY2} display={Y2} accent="cy" />
           <div className="text-[12.5px] text-ink-dim">y₃ type Y = 10 − y₁ − y₂ = <span className="font-mono text-ink">{y3}</span></div>
-          <div className="overflow-x-auto rounded-lg border border-white/[0.07] bg-bg/50 px-2 py-1.5 text-[13px]"><Tex>{`\\frac{10!}{${y1}!\\,${Y2}!\\,${y3}!}(0.6)^{${y1}}(0.3)^{${Y2}}(0.1)^{${y3}} = ${coef}\\times ${D.fmtP(one, 4)} = ${n4(P)}`}</Tex></div>
+          <div className="overflow-x-auto rounded-lg border border-ink/[0.07] bg-bg/50 px-2 py-1.5 text-[13px]"><Tex>{`\\frac{10!}{${y1}!\\,${Y2}!\\,${y3}!}(0.6)^{${y1}}(0.3)^{${Y2}}(0.1)^{${y3}} = ${coef}\\times ${D.fmtP(one, 4)} = ${n4(P)}`}</Tex></div>
           <p className="text-[12.5px] text-ink-dim"><span className="font-mono text-accent">{coef}</span> orderings of the {n} items give these counts; each ordering has the same probability.</p>
           <div className="grid grid-cols-3 gap-2">
             {names.map((nm, i) => <Readout key={nm} label={nm} value={`E ${n4(n * probs[i])} · Var ${n4(n * probs[i] * (1 - probs[i]))}`} tone={i === 2 ? 'co' : 'ink'} />)}
@@ -240,7 +240,7 @@ export function WaitLab({ arg = '' }: { arg?: string }) {
           <Plot xr={[k - 0.8, maxX + 0.8]} yr={[0, Math.max(...ps) * 1.25]} h={220} xticks={xs.length <= 26 ? xs.map((x) => ({ v: x, label: label(x) })) : undefined}
             xl={count === 'trials' ? 'trial on which it happens' : 'failures before it happens'} yl="probability"
             bars={xs.map((x, i) => ({ x, y: ps[i], w: 0.62, color: hit(x) ? ACC : CY, opacity: hit(x) ? 0.9 : 0.4 }))}
-            vlines={[{ v: mean, color: '#E6EDF3', label: `mean ${n4(mean - shift)}` }]}
+            vlines={[{ v: mean, color: 'rgb(var(--t-ink))', label: `mean ${n4(mean - shift)}` }]}
             onPointer={(x, _y, kind) => { if (kind === 'down') setM(Math.max(0, Math.round(x) - shift)); }} />
           <div className="grid gap-x-6 gap-y-1.5 sm:grid-cols-2">
             <Slider label="p" value={p} min={0.05} max={0.9} step={0.01} onChange={(v) => { setP(v); setPreset(''); }} display={n4(p)} accent="cy" />
@@ -251,10 +251,10 @@ export function WaitLab({ arg = '' }: { arg?: string }) {
             <Slider value={m} min={0} max={maxX} step={1} onChange={setM} display={m} />
             <Seg size="sm" value={count} onChange={setCount} options={[{ v: 'trials', label: 'X = trials' }, { v: 'failures', label: 'X = failures' }]} />
           </div>
-          <div className="rounded-lg border border-white/[0.07] bg-bg/40 p-2">
-            <div className="mb-1 flex items-center justify-between text-[10.5px] uppercase tracking-[0.1em] text-ink-mute"><span>One simulated run · {run.length} trials</span><Btn tone="quiet" onClick={() => setSeed(seed + 1)}>{Icon.play}Run again</Btn></div>
+          <div className="rounded-lg border border-ink/[0.07] bg-bg/40 p-2">
+            <div className="mb-1 flex items-center justify-between text-[12.5px] text-ink-mute"><span>One simulated run · {run.length} trials</span><Btn tone="quiet" onClick={() => setSeed(seed + 1)}>{Icon.play}Run again</Btn></div>
             <div className="flex flex-wrap gap-[3px]">
-              {run.map((ok, i) => <span key={i} className={`h-3.5 w-3.5 rounded-[3px] ${ok ? 'bg-accent' : 'bg-white/[0.12]'}`} title={`trial ${i + 1}: ${ok ? 'success' : 'failure'}`} />)}
+              {run.map((ok, i) => <span key={i} className={`h-3.5 w-3.5 rounded-[3px] ${ok ? 'bg-accent' : 'bg-ink/[0.12]'}`} title={`trial ${i + 1}: ${ok ? 'success' : 'failure'}`} />)}
             </div>
           </div>
         </div>
@@ -264,7 +264,7 @@ export function WaitLab({ arg = '' }: { arg?: string }) {
             <Readout label={count === 'trials' ? 'E(X) = k/p' : 'E(X) = k(1−p)/p'} value={n4(mean - shift)} />
             <Readout label="Var = k(1−p)/p²" value={n4(v)} tone="cy" />
           </div>
-          {k === 1 && count === 'trials' && (rel === 'gt' || rel === 'ge') && <div className="overflow-x-auto rounded-lg border border-white/[0.07] bg-bg/50 px-2 py-1.5 text-[12.5px]"><Tex>{`P(X>${rel === 'ge' ? m - 1 : m})=(1-p)^{${rel === 'ge' ? m - 1 : m}}=${n4((1 - p) ** (rel === 'ge' ? m - 1 : m))}`}</Tex></div>}
+          {k === 1 && count === 'trials' && (rel === 'gt' || rel === 'ge') && <div className="overflow-x-auto rounded-lg border border-ink/[0.07] bg-bg/50 px-2 py-1.5 text-[12.5px]"><Tex>{`P(X>${rel === 'ge' ? m - 1 : m})=(1-p)^{${rel === 'ge' ? m - 1 : m}}=${n4((1 - p) ** (rel === 'ge' ? m - 1 : m))}`}</Tex></div>}
           {k === 1 && <p className="text-[12px] leading-relaxed text-ink-mute"><Inline text={`**No memory:** after 10 failures the chance of waiting more than ${m} further trials is still $(1-p)^{${m}}=${n4((1 - p) ** m)}$ — exactly as at the start.`} /></p>}
           {preset === 'oil' && <p className="text-[12px] leading-relaxed" style={{ color: MI }}>For five producing wells the question's mean and variance use k = 5: E = 5/0.3 ≈ 16.67 wells, Var = 5(0.7)/0.09 ≈ 38.89. (The slide works them with k = 4.)</p>}
         </div>
@@ -306,7 +306,7 @@ function PoisRate() {
       <div className="min-w-0 space-y-2">
         <Plot xr={[-0.8, maxX + 0.8]} yr={[0, Math.max(...d.ps) * 1.25]} h={220} xticks={maxX <= 24 ? d.xs : undefined} xl="number of events x" yl="P(X = x)"
           bars={d.xs.map((x, i) => ({ x, y: d.ps[i], w: 0.62, color: hit(x) ? ACC : CY, opacity: hit(x) ? 0.9 : 0.4, label: maxX <= 12 ? n4(d.ps[i]) : undefined }))}
-          vlines={[{ v: mu, color: '#E6EDF3', label: `μ = ${n4(mu)}` }]}
+          vlines={[{ v: mu, color: 'rgb(var(--t-ink))', label: `μ = ${n4(mu)}` }]}
           onPointer={(x, _y, kind) => { if (kind === 'down') setK(Math.max(0, Math.round(x))); }} />
         <div className="grid gap-x-6 gap-y-1.5 sm:grid-cols-2">
           <Slider label="rate / hour" value={rate} min={0.01} max={0.5} step={0.0025} onChange={setRate} display={rate === 1 / 12 ? '1/12' : n4(rate)} accent="cy" />
@@ -321,7 +321,7 @@ function PoisRate() {
         <Readout label="μ = rate × length" value={`${n4(rate)} × ${len} = ${n4(mu)}`} tone="cy" />
         <Readout label={`P(X ${REL[rel].s} ${k})`} value={both(pr)} tone="ac" />
         {(rel === 'le' || rel === 'gt') && k <= 4 && (
-          <div className="overflow-x-auto rounded-lg border border-white/[0.07] bg-bg/50 px-2 py-1.5 text-[12px]">
+          <div className="overflow-x-auto rounded-lg border border-ink/[0.07] bg-bg/50 px-2 py-1.5 text-[12px]">
             <Tex>{`P(X\\le ${k})=e^{-${n4(mu)}}\\left(${terms.map((x) => (x === 0 ? '1' : `\\tfrac{${n4(mu)}^{${x}}}{${x}!}`)).join('+')}\\right)=${n4(D.prob(d, (x) => x <= k))}`}</Tex>
           </div>
         )}
@@ -348,8 +348,8 @@ function PoisApprox() {
       <div className="min-w-0 space-y-2">
         <Plot xr={[-0.8, maxX + 0.8]} yr={[0, Math.max(...bp, ...pp) * 1.25]} h={220} xticks={maxX <= 24 ? xs : undefined} xl="x" yl="probability"
           bars={xs.map((x, i) => ({ x, y: bp[i], w: 0.6, color: x < 3 ? ACC : CY, opacity: 0.6 }))}
-          dots={xs.map((x, i) => ({ x, y: pp[i], r: 3.8, color: '#E6EDF3' }))} />
-        <Legend items={[{ c: CY, label: `binomial (n = ${n}, p = ${D.fmtP(p, 3)})`, box: true }, { c: '#E6EDF3', label: `Poisson (μ = ${n4(n * p)})` }]} />
+          dots={xs.map((x, i) => ({ x, y: pp[i], r: 3.8, color: 'rgb(var(--t-ink))' }))} />
+        <Legend items={[{ c: CY, label: `binomial (n = ${n}, p = ${D.fmtP(p, 3)})`, box: true }, { c: 'rgb(var(--t-ink))', label: `Poisson (μ = ${n4(n * p)})` }]} />
         <div className="grid gap-x-6 gap-y-1.5 sm:grid-cols-2">
           <Slider label="n" value={lgN} min={1} max={4.3} step={0.01} onChange={setLgN} display={n} accent="cy" />
           <Slider label="μ = np" value={mu} min={0.5} max={Math.min(20, n * 0.9)} step={0.1} onChange={setMu} display={n4(mu)} accent="mi" />

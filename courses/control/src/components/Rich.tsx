@@ -144,7 +144,7 @@ function fmtText(s: string): ReactNode[] {
     if (m.index > last) out.push(s.slice(last, m.index));
     const tok = m[0];
     if (tok.startsWith('**')) out.push(<strong key={k++} className="font-semibold text-ink">{fmtText(tok.slice(2, -2))}</strong>);
-    else if (tok.startsWith('`')) out.push(<code key={k++} className="font-mono text-[0.86em] px-1 py-0.5 rounded bg-white/5 text-ink-dim">{tok.slice(1, -1)}</code>);
+    else if (tok.startsWith('`')) out.push(<code key={k++} className="font-mono text-[0.86em] px-1 py-0.5 rounded bg-ink/5 text-ink-dim">{tok.slice(1, -1)}</code>);
     else if (tok.startsWith('[')) {
       const mm = /^\[([^\]]+)\]\(([^)]+)\)$/.exec(tok)!;
       const ext = /^https?:/.test(mm[2]);
@@ -161,7 +161,7 @@ function fmtText(s: string): ReactNode[] {
 
 // ------------------------------------------------------------------------------------------------
 const CALLOUT: Record<string, { label: string; cls: string; dot: string }> = {
-  note: { label: 'Note', cls: 'border-white/10 bg-white/[0.025]', dot: 'bg-ink-mute' },
+  note: { label: 'Note', cls: 'border-ink/10 bg-ink/[0.025]', dot: 'bg-ink-mute' },
   key: { label: 'Key idea', cls: 'border-au/30 bg-au/[0.05]', dot: 'bg-au' },
   example: { label: 'From your notes', cls: 'border-cy/30 bg-cy/[0.045]', dot: 'bg-cy' },
   worked: { label: 'Worked example', cls: 'border-cy/30 bg-cy/[0.045]', dot: 'bg-cy' },
@@ -186,7 +186,7 @@ function Blocks({ blocks, prefix, big = false }: { blocks: Block[]; prefix: stri
           case 'h2': return <h2 key={key} style={delay} className="reveal font-serif text-[1.55rem] leading-tight text-ink mt-10 mb-3"><Inline text={b.text} /></h2>;
           case 'h3': return <h3 key={key} style={delay} className="reveal font-semibold text-[1.02rem] text-ink mt-7 mb-2 tracking-tight"><Inline text={b.text} /></h3>;
           case 'math': return <div key={key} style={delay} className="reveal math-block"><Tex display>{b.tex}</Tex></div>;
-          case 'hr': return <hr key={key} className="my-8 border-white/10" />;
+          case 'hr': return <hr key={key} className="my-8 border-ink/10" />;
           case 'ul':
             return (
               <ul key={key} style={delay} className="reveal my-3 space-y-1.5 pl-1">
@@ -208,10 +208,10 @@ function Blocks({ blocks, prefix, big = false }: { blocks: Block[]; prefix: stri
             );
           case 'table':
             return (
-              <div key={key} style={delay} className="reveal my-4 overflow-x-auto rounded-lg border border-white/10">
+              <div key={key} style={delay} className="reveal my-4 overflow-x-auto rounded-lg border border-ink/10">
                 <table className="w-full text-sm">
-                  <thead><tr>{b.rows[0].map((c, j) => <th key={j} className="bg-white/[0.04] px-3 py-2 text-left font-semibold text-ink-dim"><Inline text={c} big /></th>)}</tr></thead>
-                  <tbody>{b.rows.slice(1).map((r, j) => <tr key={j} className="border-t border-white/5">{r.map((c, k) => <td key={k} className="px-3 py-2 align-top"><Inline text={c} big /></td>)}</tr>)}</tbody>
+                  <thead><tr>{b.rows[0].map((c, j) => <th key={j} className="bg-ink/[0.04] px-3 py-2 text-left font-semibold text-ink-dim"><Inline text={c} big /></th>)}</tr></thead>
+                  <tbody>{b.rows.slice(1).map((r, j) => <tr key={j} className="border-t border-ink/5">{r.map((c, k) => <td key={k} className="px-3 py-2 align-top"><Inline text={c} big /></td>)}</tr>)}</tbody>
                 </table>
               </div>
             );
@@ -219,7 +219,7 @@ function Blocks({ blocks, prefix, big = false }: { blocks: Block[]; prefix: stri
             const c = CALLOUT[b.kind] ?? CALLOUT.note;
             return (
               <div key={key} style={delay} className={`reveal my-5 rounded-xl border px-4 py-3.5 ${c.cls}`}>
-                <div className="mb-1.5 flex items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.12em] text-ink-dim">
+                <div className="mb-1.5 flex items-center gap-2 text-[12.5px] font-semibold text-ink-dim">
                   <span className={`h-1.5 w-1.5 rounded-full ${c.dot}`} />{c.label}{b.title && <span className="normal-case tracking-normal text-ink font-semibold text-[13px]">· <Inline text={b.title} /></span>}
                 </div>
                 <div className="callout-body"><Blocks blocks={b.body} prefix={key} big={big} /></div>

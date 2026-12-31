@@ -19,7 +19,7 @@ const pct = (now: number, before: number) => Math.abs((now - before) / now) * 10
 
 export function numTests() {
   structure(NUM);
-  ok(ACC.toUpperCase() === NUM.accent.toUpperCase(), `widget accent ${ACC} matches the course accent ${NUM.accent}`);
+  ok(ACC === 'rgb(var(--accent))', 'widgets draw with the page accent, so they follow the theme');
   ok(NUM.lessons.length === 18, `18 lessons (${NUM.lessons.length})`);
   ok(NUM.problems.length >= 120, `at least 120 problems (${NUM.problems.length})`);
 

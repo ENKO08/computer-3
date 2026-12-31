@@ -4,17 +4,24 @@ Study tools for seven courses in one site. Each course has lessons that follow i
 visuals or simulators, exam-style questions with worked solutions, and a study roadmap. Progress is saved
 in the student's browser.
 
-| Course | Accent | Where the code is | Built with |
-| --- | --- | --- | --- |
-| Classical Control Systems | cyan `#58C4DD` | `courses/control/` | Vite 5, React 18, Tailwind 3 |
-| TE 385 Signals and Systems | blue `#6E8BFF` | lessons in `courses/studio/`, trainer in `courses/te385/` | studio kit; trainer: Vite 8, React 19, Tailwind 4 |
-| COE 381 Microprocessors | green `#3FB950` | lessons in `courses/studio/`, trainer in `courses/coe381/` | studio kit; trainer: Vite 8, React 19, Tailwind 4 |
-| MATH 351 Numerical Analysis | pink `#FF7EB6` | lessons in `courses/studio/`, practice CBE in `courses/math351/` | studio kit; CBE: plain HTML and JavaScript |
-| COE 363 Data Structures and Algorithms | orange `#FF9B4A` | `courses/studio/` | studio kit |
-| STAT 392 Probability and Statistics | yellow `#EBD14E` | `courses/studio/` | studio kit |
-| COE 371 Linear Electronics | purple `#C297FF` | `courses/coe371/` | Vite 5, React 18, Tailwind 3 |
+| Course | Where the code is | Built with |
+| --- | --- | --- |
+| Classical Control Systems | `courses/control/` | Vite 5, React 18, Tailwind 3 |
+| TE 385 Signals and Systems | lessons in `courses/studio/`, trainer in `courses/te385/` | studio kit; trainer: Vite 8, React 19, Tailwind 4 |
+| COE 381 Microprocessors | lessons in `courses/studio/`, trainer in `courses/coe381/` | studio kit; trainer: Vite 8, React 19, Tailwind 4 |
+| MATH 351 Numerical Analysis | lessons in `courses/studio/`, practice CBE in `courses/math351/` | studio kit; CBE: plain HTML and JavaScript |
+| COE 363 Data Structures and Algorithms | `courses/studio/` | studio kit |
+| STAT 392 Probability and Statistics | `courses/studio/` | studio kit |
+| COE 371 Microelectronics | `courses/coe371/` | Vite 5, React 18, Tailwind 3 |
 
-The home page is `hub/index.html` (plain HTML).
+The home page is `hub/index.html` (plain HTML). Light and dark colours live in `theme/theme.css`, and the theme button in `theme/theme.js`; the build puts both into every page. The phone layout (screens up to 860px: bottom tab bar, tiles, pills) lives in `theme/phone.css`.
+
+## Colours
+
+Every page uses the colours of the CALM logo: cyan `#58C4DD` for banners, buttons and the selected page, gold `#F0C674`
+for highlights and near-black `#0E1117` for text. Cyan is too light to read as text on white, so text and thin lines use
+a darker cyan, `#0B6F87`, and a darker gold, `#946200`. Inside diagrams, red, green, blue and purple keep their meanings.
+The tokens are in each app’s `tailwind.config.js` (`brand`, `gold`), or `src/index.css` for the two trainers.
 
 Signals and Systems and Classical Control Systems also have a **MATLAB Lab** (`#matlab` in each course): students
 type a function or a MATLAB script and see the figure as MATLAB draws it. It is a MATLAB-syntax interpreter that
@@ -92,5 +99,5 @@ to `../index.html`, and add its card to the home page.
 
 ## Credits
 
-The home page uses Inter (SIL Open Font License 1.1) and KaTeX's Main font (MIT). Their licences are in `hub/fonts/`.
+The home page uses Inter (SIL Open Font License 1.1); KaTeX's Main font (MIT) is also in the folder. Their licences are in `hub/fonts/`.
 Videos linked from the lessons belong to their creators and open on YouTube.

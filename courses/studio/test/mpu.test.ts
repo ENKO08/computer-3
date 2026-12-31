@@ -24,7 +24,7 @@ const close = (a: number, b: number, rel = 1e-9, abs = 1e-9) => Math.abs(a - b) 
 
 export function mpuTests() {
   structure(MPU);
-  ok(ACC.toUpperCase() === MPU.accent.toUpperCase(), `widget accent ${ACC} matches the course accent ${MPU.accent}`);
+  ok(ACC === 'rgb(var(--accent))', 'widgets draw with the page accent, so they follow the theme');
   const P = Object.fromEntries(MPU.problems.map((p) => [p.id, p]));
   const f = (id: string, k: number): Field => {
     const p = P[id];

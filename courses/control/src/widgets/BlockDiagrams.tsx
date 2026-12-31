@@ -109,7 +109,7 @@ const RULES: Rule[] = [
     </>),
     after: (<>
       <Sig x={14} y={Y0 - 14} tex="R" /><Wire pts={[[6, Y0], [74, Y0]]} /><Block x={120} y={Y0} w={90} h={36} tex={'\\dfrac{G}{1+GH}'} hl /><Wire pts={[[165, Y0], [232, Y0]]} /><Sig x={226} y={Y0 - 14} tex="Y" />
-      <text x={120} y={82} textAnchor="middle" fill="rgba(230,237,243,0.5)" fontSize={10}>unity feedback (H = 1): G/(1+G)</text>
+      <text x={120} y={82} textAnchor="middle" fill="rgb(var(--t-ink) / 0.5)" fontSize={10}>unity feedback (H = 1): G/(1+G)</text>
     </>),
     eq: 'Y=G(R-HY)\\;\\Rightarrow\\;\\frac{Y}{R}=\\frac{G}{1+GH}',
     why: 'For positive feedback the sign in the denominator flips: G/(1 − GH).',
@@ -124,9 +124,9 @@ const RULES: Rule[] = [
     </>),
     after: (<>
       <Sig x={12} y={Y0 - 14} tex="R" /><Wire pts={[[4, Y0], [72, Y0]]} /><Sum x={80} y={Y0} signs={[{ at: 'l', s: '+' }, { at: 'b', s: '±' }]} hl />
-      <Wire pts={[[80, 84], [80, 48]]} /><Sig x={94} y={82} tex="B" color="#F0C674" />
+      <Wire pts={[[80, 84], [80, 48]]} /><Sig x={94} y={82} tex="B" color="rgb(var(--t-au))" />
       <Wire pts={[[88, Y0], [142, Y0]]} /><Sum x={150} y={Y0} signs={[{ at: 'l', s: '+' }, { at: 'b', s: '±' }]} hl />
-      <Wire pts={[[150, 84], [150, 48]]} /><Sig x={164} y={82} tex="A" color="#F0C674" /><Wire pts={[[158, Y0], [232, Y0]]} /><Sig x={226} y={Y0 - 14} tex="Y" />
+      <Wire pts={[[150, 84], [150, 48]]} /><Sig x={164} y={82} tex="A" color="rgb(var(--t-au))" /><Wire pts={[[158, Y0], [232, Y0]]} /><Sig x={226} y={Y0 - 14} tex="Y" />
     </>),
     eq: 'Y=(R\\pm A)\\pm B=(R\\pm B)\\pm A',
     why: 'Addition is commutative, so adjacent summing points can be exchanged.',
@@ -137,7 +137,7 @@ export function BlockRules() {
   return (
     <div className="my-6 grid gap-3">
       {RULES.map((r, i) => (
-        <div key={i} className="rounded-xl border border-white/[0.08] bg-bg-panel p-3">
+        <div key={i} className="rounded-xl border border-ink/[0.08] bg-bg-panel p-3">
           <div className="text-[13px] font-semibold text-ink">{r.title}</div>
           <div className="mt-2 grid grid-cols-[1fr_auto_1fr] items-center gap-3">
             <Diagram w={W} h={H}>{r.before}</Diagram>
@@ -215,14 +215,14 @@ function ChainDiagram({ st }: { st: Stage }) {
   void scale;
   const end = Math.max(x + 50, Wd - 20);
   const parts: JSX.Element[] = [];
-  parts.push(<Sig key="R" x={18} y={y - 14} tex="R(s)" color="#58C4DD" />);
+  parts.push(<Sig key="R" x={18} y={y - 14} tex="R(s)" color="rgb(var(--t-deep))" />);
   let cx = 8;
   els.forEach(({ el, x: ex, w }, i) => {
     const left = ex - w / 2;
     if (el.k === 'pick') {
       parts.push(<Wire key={`w${i}`} pts={[[cx, y], [ex, y]]} arrow={false} />);
       parts.push(<Dot key={`d${i}`} x={ex} y={y} />);
-      parts.push(<text key={`t${i}`} x={ex - 4} y={y - 8} fill="rgba(230,237,243,0.55)" fontSize={10}>{el.id}</text>);
+      parts.push(<text key={`t${i}`} x={ex - 4} y={y - 8} fill="rgb(var(--t-ink) / 0.55)" fontSize={10}>{el.id}</text>);
       cx = ex;
     } else {
       parts.push(<Wire key={`w${i}`} pts={[[cx, y], [left - (el.k === 'sum' ? 0 : 1), y]]} />);
@@ -236,7 +236,7 @@ function ChainDiagram({ st }: { st: Stage }) {
     }
   });
   parts.push(<Wire key="out" pts={[[cx, y], [end, y]]} />);
-  parts.push(<Sig key="Y" x={end - 12} y={y - 14} tex="Y(s)" color="#F0C674" />);
+  parts.push(<Sig key="Y" x={end - 12} y={y - 14} tex="Y(s)" color="rgb(var(--t-au))" />);
   // feedback paths
   const used: Record<string, number> = {};
   st.fb.forEach((f, i) => {
@@ -256,11 +256,11 @@ export function ReductionStepper() {
   const [i, setI] = useState(0);
   const st = STAGES[i];
   return (
-    <div className="my-6 rounded-xl border border-white/[0.08] bg-bg-panel p-3">
+    <div className="my-6 rounded-xl border border-ink/[0.08] bg-bg-panel p-3">
       <div className="flex flex-wrap items-center justify-between gap-2">
         <div className="text-[13px] font-semibold text-ink">{st.title}</div>
         <div className="flex items-center gap-1.5">
-          {STAGES.map((_, k) => <button key={k} onClick={() => setI(k)} className={`h-1.5 w-6 rounded-full transition-colors ${k <= i ? 'bg-au' : 'bg-white/10'}`} aria-label={`Stage ${k + 1}`} />)}
+          {STAGES.map((_, k) => <button key={k} onClick={() => setI(k)} className={`h-1.5 w-6 rounded-full transition-colors ${k <= i ? 'bg-au' : 'bg-ink/10'}`} aria-label={`Stage ${k + 1}`} />)}
         </div>
       </div>
       <div key={i} className="reveal mt-2"><ChainDiagram st={st} /></div>

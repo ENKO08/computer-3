@@ -63,14 +63,14 @@ export function SSELab({ initial = 'd' }: { initial?: string }) {
     drawAxes(ctx, f, { xLabel: 't (s)' });
     if (Number.isFinite(pred) && ok) {
       ctx.setLineDash([5, 4]);
-      ctx.strokeStyle = 'rgba(154,114,172,0.8)';
+      ctx.strokeStyle = 'rgb(var(--t-pu) / 0.8)';
       ctx.beginPath(); ctx.moveTo(f.L, f.Y(pred)); ctx.lineTo(f.R, f.Y(pred)); ctx.stroke();
       ctx.setLineDash([]);
-      labelBox(ctx, `predicted e(∞) = ${fmt(pred, 4)}`, f.R - 4, f.Y(pred) - 12, { align: 'right', color: '#C9A6DA', w, h });
+      labelBox(ctx, `predicted e(∞) = ${fmt(pred, 4)}`, f.R - 4, f.Y(pred) - 12, { align: 'right', color: 'rgb(var(--t-pu))', w, h });
     }
     drawSeries(ctx, f, { t: sim.t, y: sim.e, color: COLORS.error, width: 2.4, glow: 12 });
     legend(ctx, { ...f, T: 6 } as any, [{ label: 'e(t) = r(t) − y(t), simulated', color: COLORS.error }]);
-    if (!ok) labelBox(ctx, 'closed loop UNSTABLE — no steady state', w / 2, h / 2, { color: '#fff', bg: 'rgba(252,98,85,0.6)', w, h });
+    if (!ok) labelBox(ctx, 'closed loop UNSTABLE — no steady state', w / 2, h / 2, { color: 'rgb(var(--t-panel))', bg: 'rgb(var(--t-co) / 0.92)', w, h });
   };
 
   const inputTex = inp === 'step' ? `${A}\\,u(t)` : inp === 'ramp' ? `${A}\\,t\\,u(t)` : `${A}\\,t^2u(t)`;
@@ -81,9 +81,9 @@ export function SSELab({ initial = 'd' }: { initial?: string }) {
       : `e(\\infty)=\\frac{2\\cdot${A}}{K_a}=\\frac{${2 * A}}{${fmtTeX(ec.Ka, 4)}}=${fmtTeX(pred, 4)}`;
   const Gtex = sys.num ? `\\frac{-10s+2}{(s^2+4)(s^2+30s+50)}` : `\\frac{${sys.k}${sys.z.length ? factoredTeX(R(sys.z)) : ''}}{${factoredTeX(R(sys.p))}}`;
   return (
-    <div className="my-6 rounded-xl border border-white/[0.08] bg-bg-panel p-3">
+    <div className="my-6 rounded-xl border border-ink/[0.08] bg-bg-panel p-3">
       <div className="flex flex-wrap items-center gap-2">
-        <select value={id} onChange={(e) => setId(e.target.value)} className="max-w-full rounded-lg border border-white/10 bg-bg px-2 py-1.5 font-mono text-[12.5px] text-ink outline-none">
+        <select value={id} onChange={(e) => setId(e.target.value)} className="max-w-full rounded-lg border border-ink/10 bg-bg px-2 py-1.5 font-mono text-[12.5px] text-ink outline-none">
           {SSE_SYSTEMS.map((s) => <option key={s.id} value={s.id}>{s.label}</option>)}
         </select>
         <Seg value={inp} onChange={setInp} options={[{ v: 'step', label: 'A·u(t)' }, { v: 'ramp', label: 'A·t' }, { v: 'parabola', label: 'A·t²' }]} />

@@ -81,7 +81,7 @@ export function ArrayOps() {
         <Btn onClick={search}>Search for x</Btn>
         <Btn tone="quiet" onClick={() => play([{ a: [20, 13, 54, 2, 67, 2, 4, null, null, null], tones: {}, msg: 'Reset to the notes’ example.', moves: 0 }])}>Reset</Btn>
       </div>
-      <div className="mt-4 rounded-xl border border-white/[0.06] bg-bg/50 px-2 pt-4">
+      <div className="mt-4 rounded-xl border border-ink/[0.06] bg-bg/50 px-2 pt-4">
         <ArrayView values={st.a} tones={st.tones} cell={46} />
       </div>
       <div className="mt-3 grid gap-3 sm:grid-cols-[1fr_auto]">
@@ -178,15 +178,15 @@ export function LinkedList() {
     if (!to) {
       return (
         <g key={key}>
-          <line x1={x1 + NW - 14} y1={y1 + 17} x2={x1 + NW + GAP - 8} y2={y1 + 17} stroke={hot ? 'rgb(var(--accent))' : 'rgba(255,255,255,0.4)'} strokeWidth={hot ? 2.4 : 1.6} markerEnd="url(#llarrow)" />
-          <text x={x1 + NW + GAP - 4} y={y1 + 21} fontSize="11.5" fill="#7D8590" fontFamily="JetBrains Mono, monospace">null</text>
+          <line x1={x1 + NW - 14} y1={y1 + 17} x2={x1 + NW + GAP - 8} y2={y1 + 17} stroke={hot ? 'rgb(var(--accent))' : 'rgb(var(--t-ink) / 0.4)'} strokeWidth={hot ? 2.4 : 1.6} markerEnd="url(#llarrow)" />
+          <text x={x1 + NW + GAP - 4} y={y1 + 21} fontSize="11.5" fill="rgb(var(--t-mute))" fontFamily="JetBrains Mono, monospace">null</text>
         </g>
       );
     }
     const [x2, y2] = P(to.id);
-    if (back) return <path key={key} d={`M${x2 + 8},${y2 + 30} C${x2 - 10},${y2 + 60} ${x1 + NW + 10},${y1 + 60} ${x1 + NW - 8},${y1 + 30}`} fill="none" stroke="rgba(255,255,255,0.3)" strokeWidth={1.4} markerEnd="url(#llarrow)" />;
+    if (back) return <path key={key} d={`M${x2 + 8},${y2 + 30} C${x2 - 10},${y2 + 60} ${x1 + NW + 10},${y1 + 60} ${x1 + NW - 8},${y1 + 30}`} fill="none" stroke="rgb(var(--t-ink) / 0.3)" strokeWidth={1.4} markerEnd="url(#llarrow)" />;
     const sx = x1 + NW - 14, sy = y1 + 17, ex = x2 - 2, ey = y2 + 17;
-    return <path key={key} d={`M${sx},${sy} C${(sx + ex) / 2},${sy} ${(sx + ex) / 2},${ey} ${ex},${ey}`} fill="none" stroke={hot ? 'rgb(var(--accent))' : 'rgba(255,255,255,0.4)'} strokeWidth={hot ? 2.4 : 1.6} markerEnd="url(#llarrow)" />;
+    return <path key={key} d={`M${sx},${sy} C${(sx + ex) / 2},${sy} ${(sx + ex) / 2},${ey} ${ex},${ey}`} fill="none" stroke={hot ? 'rgb(var(--accent))' : 'rgb(var(--t-ink) / 0.4)'} strokeWidth={hot ? 2.4 : 1.6} markerEnd="url(#llarrow)" />;
   };
   const Lst = st.list;
   const extraNext = st.extra ? (st.extra.at < Lst.length ? Lst[st.extra.at] : null) : undefined;
@@ -205,15 +205,15 @@ export function LinkedList() {
         <Btn onClick={() => go('search')}>Search value</Btn>
         <Btn tone="quiet" onClick={() => go('traverse')}>Traverse</Btn>
       </div>
-      <div className="mt-4 overflow-x-auto rounded-xl border border-white/[0.06] bg-bg/50 p-2">
+      <div className="mt-4 overflow-x-auto rounded-xl border border-ink/[0.06] bg-bg/50 p-2">
         <svg viewBox={`0 0 ${W} ${H}`} className="block" style={{ width: W, maxWidth: '100%' }} role="img" aria-label="linked list diagram">
-          <defs><marker id="llarrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0L10,5L0,10z" fill="rgba(230,237,243,0.7)" /></marker></defs>
+          <defs><marker id="llarrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0L10,5L0,10z" fill="rgb(var(--t-ink) / 0.7)" /></marker></defs>
           {Lst.length > 0 && (() => { const [hx, hy] = P(Lst[0].id); return <g><text x={hx + 6} y={hy + 54} fontSize="11" fill="rgb(var(--accent))" fontWeight={700}>head</text><line x1={hx + 18} y1={hy + 44} x2={hx + 18} y2={hy + 37} stroke="rgb(var(--accent))" strokeWidth={1.6} markerEnd="url(#llarrow)" /></g>; })()}
           {Lst.map((nd, i) => {
             const next = i + 1 < Lst.length ? Lst[i + 1] : null;
             if (mode === 'circular' && i === Lst.length - 1 && Lst.length > 1) {
               const [x1, y1] = P(nd.id), [x2, y2] = P(Lst[0].id);
-              return <path key={`a${nd.id}`} d={`M${x1 + NW - 14},${y1 + 17} C${x1 + NW + 30},${y1 + 17} ${x1 + NW + 30},${y1 - 30} ${(x1 + x2) / 2},${y1 - 30} S${x2 - 30},${y2 + 17} ${x2 - 2},${y2 + 17}`} fill="none" stroke="rgba(255,255,255,0.4)" strokeWidth={1.6} markerEnd="url(#llarrow)" />;
+              return <path key={`a${nd.id}`} d={`M${x1 + NW - 14},${y1 + 17} C${x1 + NW + 30},${y1 + 17} ${x1 + NW + 30},${y1 - 30} ${(x1 + x2) / 2},${y1 - 30} S${x2 - 30},${y2 + 17} ${x2 - 2},${y2 + 17}`} fill="none" stroke="rgb(var(--t-ink) / 0.4)" strokeWidth={1.6} markerEnd="url(#llarrow)" />;
             }
             return arrow(nd, next, !!st.hot?.includes(nd.id), `a${nd.id}`);
           })}
@@ -225,19 +225,19 @@ export function LinkedList() {
             const isCur = st.cur !== undefined && i === st.cur, isPrev = st.prev !== undefined && i === st.prev;
             const gone = st.gone === nd.id;
             const isNew = st.extra?.node.id === nd.id;
-            const stroke = gone ? '#FC6255' : isCur ? 'rgb(var(--accent))' : isPrev ? '#F0C674' : isNew ? '#83C167' : 'rgba(255,255,255,0.3)';
+            const stroke = gone ? 'rgb(var(--t-co))' : isCur ? 'rgb(var(--accent))' : isPrev ? 'rgb(var(--t-au))' : isNew ? 'rgb(var(--t-mi))' : 'rgb(var(--t-ink) / 0.3)';
             return (
               <g key={`n${nd.id}`} transform={`translate(${x0} ${y0})`}>
-                <rect width={NW} height={34} rx={7} fill={gone ? 'rgba(252,98,85,0.15)' : isCur ? 'rgb(var(--accent) / 0.18)' : '#1A1F29'} stroke={stroke} strokeWidth={isCur || gone || isNew ? 2.2 : 1.4} />
-                <line x1={NW - 24} y1={0} x2={NW - 24} y2={34} stroke="rgba(255,255,255,0.18)" />
-                <text x={(NW - 24) / 2} y={22} textAnchor="middle" fontSize="14" fontWeight={600} fill="#E6EDF3" fontFamily="JetBrains Mono, monospace">{nd.v}</text>
-                <circle cx={NW - 12} cy={17} r={3} fill="rgba(230,237,243,0.7)" />
+                <rect width={NW} height={34} rx={7} fill={gone ? 'rgb(var(--t-co) / 0.15)' : isCur ? 'rgb(var(--accent) / 0.18)' : 'rgb(var(--t-raise))'} stroke={stroke} strokeWidth={isCur || gone || isNew ? 2.2 : 1.4} />
+                <line x1={NW - 24} y1={0} x2={NW - 24} y2={34} stroke="rgb(var(--t-ink) / 0.18)" />
+                <text x={(NW - 24) / 2} y={22} textAnchor="middle" fontSize="14" fontWeight={600} fill="rgb(var(--t-ink))" fontFamily="JetBrains Mono, monospace">{nd.v}</text>
+                <circle cx={NW - 12} cy={17} r={3} fill="rgb(var(--t-ink) / 0.7)" />
                 {isCur && <text x={NW / 2} y={-8} textAnchor="middle" fontSize="11" fontWeight={700} fill="rgb(var(--accent))">cur</text>}
-                {isPrev && <text x={NW / 2} y={-8} textAnchor="middle" fontSize="11" fontWeight={700} fill="#F0C674">prev</text>}
+                {isPrev && <text x={NW / 2} y={-8} textAnchor="middle" fontSize="11" fontWeight={700} fill="rgb(var(--t-au))">prev</text>}
               </g>
             );
           })}
-          {Lst.length === 0 && !st.extra && <text x={X0} y={Y + 22} fontSize="13" fill="#7D8590">head → null (empty list)</text>}
+          {Lst.length === 0 && !st.extra && <text x={X0} y={Y + 22} fontSize="13" fill="rgb(var(--t-mute))">head → null (empty list)</text>}
         </svg>
       </div>
       <div className="mt-3 grid gap-3 sm:grid-cols-[1fr_auto]">
@@ -280,19 +280,19 @@ export function StackLab({ arg = '' }: { arg?: string }) {
       ) : (
         <div className="flex flex-wrap items-end gap-2">
           <Field label={mode === 'brackets' ? 'expression' : 'postfix (space-separated)'} value={expr} onChange={setExpr} width="w-[18rem] max-w-full" />
-          {(mode === 'brackets' ? ['{ ( a + b ) * [ c - d ] }', '( [ ) ]', '( ( a + b )'] : ['5 3 + 8 2 - *', '2 3 4 * +', '6 2 / 3 -']).map((e) => <button key={e} onClick={() => setExpr(e)} className="rounded-full border border-white/10 px-2.5 py-0.5 font-mono text-[11.5px] text-ink-dim hover:border-accent/50 hover:text-accent">{e}</button>)}
+          {(mode === 'brackets' ? ['{ ( a + b ) * [ c - d ] }', '( [ ) ]', '( ( a + b )'] : ['5 3 + 8 2 - *', '2 3 4 * +', '6 2 / 3 -']).map((e) => <button key={e} onClick={() => setExpr(e)} className="rounded-full border border-ink/10 px-2.5 py-0.5 font-mono text-[11.5px] text-ink-dim hover:border-accent/50 hover:text-accent">{e}</button>)}
         </div>
       )}
       <div className="mt-4 grid items-end gap-5 sm:grid-cols-[150px_minmax(0,1fr)]">
-        <div className="mx-auto flex w-[130px] flex-col-reverse items-stretch rounded-b-xl border-x-2 border-b-2 border-white/25 px-2 pb-2 pt-6" style={{ minHeight: CAPS * 38 + 30 }}>
+        <div className="mx-auto flex w-[130px] flex-col-reverse items-stretch rounded-b-xl border-x-2 border-b-2 border-ink/25 px-2 pb-2 pt-6" style={{ minHeight: CAPS * 38 + 30 }}>
           {shown.map((v, i) => (
-            <div key={`${i}-${v}`} className={`pop mt-1.5 flex h-8 items-center justify-center rounded-md border font-mono text-[14px] ${i === shown.length - 1 ? 'border-accent bg-accent/20 text-ink' : 'border-white/15 bg-[#1A1F29] text-ink-dim'}`}>{v}</div>
+            <div key={`${i}-${v}`} className={`pop mt-1.5 flex h-8 items-center justify-center rounded-md border font-mono text-[14px] ${i === shown.length - 1 ? 'border-accent bg-accent/20 text-ink' : 'border-ink/15 bg-bg-raise text-ink-dim'}`}>{v}</div>
           ))}
         </div>
         <div className="space-y-3">
           {mode !== 'basic' && (
             <div className="flex flex-wrap gap-1">
-              {toks.map((c, i) => <span key={i} className={`rounded px-1.5 py-0.5 font-mono text-[14px] ${t && i === t.i ? 'bg-accent/25 text-white ring-1 ring-accent' : t && i < t.i ? 'text-ink-dim' : 'text-ink-mute'}`}>{c}</span>)}
+              {toks.map((c, i) => <span key={i} className={`rounded px-1.5 py-0.5 font-mono text-[14px] ${t && i === t.i ? 'bg-accent/25 text-ink ring-1 ring-accent' : t && i < t.i ? 'text-ink-dim' : 'text-ink-mute'}`}>{c}</span>)}
             </div>
           )}
           {mode !== 'basic' && <StepBar s={s} compact />}
@@ -353,10 +353,10 @@ export function QueueLab() {
                 const isF = count > 0 && i === front, isR = count > 0 && i === rear;
                 return (
                   <g key={i}>
-                    <path d={`M${pt(r0, a0)} L${pt(r1, a0)} A${r1},${r1} 0 0 1 ${pt(r1, a1)} L${pt(r0, a1)} A${r0},${r0} 0 0 0 ${pt(r0, a0)}Z`} fill={used ? 'rgb(var(--accent) / 0.18)' : '#141820'} stroke={isF || isR ? 'rgb(var(--accent))' : 'rgba(255,255,255,0.2)'} strokeWidth={isF || isR ? 2 : 1} />
-                    <text x={cx + (R - 6) * Math.cos(am)} y={cy + (R - 6) * Math.sin(am) + 5} textAnchor="middle" fontSize="14" fontWeight={600} fill="#E6EDF3" fontFamily="JetBrains Mono, monospace">{v ?? ''}</text>
-                    <text x={cx + (R - 38) * Math.cos(am)} y={cy + (R - 38) * Math.sin(am) + 4} textAnchor="middle" fontSize="9.5" fill="#7D8590" fontFamily="JetBrains Mono, monospace">{i}</text>
-                    {isF && <text x={cx + (R + 28) * Math.cos(am)} y={cy + (R + 28) * Math.sin(am) + 4} textAnchor="middle" fontSize="10.5" fontWeight={700} fill="#83C167">front</text>}
+                    <path d={`M${pt(r0, a0)} L${pt(r1, a0)} A${r1},${r1} 0 0 1 ${pt(r1, a1)} L${pt(r0, a1)} A${r0},${r0} 0 0 0 ${pt(r0, a0)}Z`} fill={used ? 'rgb(var(--accent) / 0.18)' : 'rgb(var(--t-panel))'} stroke={isF || isR ? 'rgb(var(--accent))' : 'rgb(var(--t-ink) / 0.2)'} strokeWidth={isF || isR ? 2 : 1} />
+                    <text x={cx + (R - 6) * Math.cos(am)} y={cy + (R - 6) * Math.sin(am) + 5} textAnchor="middle" fontSize="14" fontWeight={600} fill="rgb(var(--t-ink))" fontFamily="JetBrains Mono, monospace">{v ?? ''}</text>
+                    <text x={cx + (R - 38) * Math.cos(am)} y={cy + (R - 38) * Math.sin(am) + 4} textAnchor="middle" fontSize="9.5" fill="rgb(var(--t-mute))" fontFamily="JetBrains Mono, monospace">{i}</text>
+                    {isF && <text x={cx + (R + 28) * Math.cos(am)} y={cy + (R + 28) * Math.sin(am) + 4} textAnchor="middle" fontSize="10.5" fontWeight={700} fill="rgb(var(--t-mi))">front</text>}
                     {isR && <text x={cx + (R + 28) * Math.cos(am)} y={cy + (R + 28) * Math.sin(am) + (isF ? 16 : 4)} textAnchor="middle" fontSize="10.5" fontWeight={700} fill="rgb(var(--accent))">rear</text>}
                   </g>
                 );
@@ -398,8 +398,8 @@ export function QueueLab() {
           </div>
           <div className="mt-4 space-y-1.5">
             {[...pq].sort((a, b) => b.p - a.p).map((q, i) => (
-              <div key={`${q.v}${i}`} className={`flex items-center gap-3 rounded-lg border px-3 py-1.5 text-[13.5px] ${i === 0 ? 'border-accent/60 bg-accent/10' : 'border-white/10'}`}>
-                <span className="w-8 text-right font-mono text-accent">{q.p}</span><span className="text-ink">{q.v}</span>{i === 0 && <span className="ml-auto text-[11px] font-semibold uppercase tracking-wider text-accent">next out</span>}
+              <div key={`${q.v}${i}`} className={`flex items-center gap-3 rounded-lg border px-3 py-1.5 text-[13.5px] ${i === 0 ? 'border-accent/60 bg-accent/10' : 'border-ink/10'}`}>
+                <span className="w-8 text-right font-mono text-accent">{q.p}</span><span className="text-ink">{q.v}</span>{i === 0 && <span className="ml-auto text-[12.5px] font-semibold text-accent">next out</span>}
               </div>
             ))}
           </div>

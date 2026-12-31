@@ -47,8 +47,8 @@ export function MgfLab({ arg = '' }: { arg?: string }) {
               ...(show === 'par' ? [{ pts: sample(par, C.tr[0], C.tr[1], 200), color: PU, width: 1.6, dash: '6 5' }] : []),
               { pts: sample(tan, C.tr[0], C.tr[1], 50), color: CY, width: 1.6 },
             ]}
-            dots={[{ x: 0, y: 1, r: 5, color: '#E6EDF3' }, { x: t0, y: C.M(t0), r: 4.5, color: CY }]}
-            vlines={[{ v: 0, color: 'rgba(255,255,255,0.25)' }]} hlines={[{ v: 1, color: 'rgba(255,255,255,0.18)', label: 'M(0) = 1' }]} />
+            dots={[{ x: 0, y: 1, r: 5, color: 'rgb(var(--t-ink))' }, { x: t0, y: C.M(t0), r: 4.5, color: CY }]}
+            vlines={[{ v: 0, color: 'rgb(var(--t-ink) / 0.25)' }]} hlines={[{ v: 1, color: 'rgb(var(--t-ink) / 0.18)', label: 'M(0) = 1' }]} />
           <Slider label="tangent at t" value={t0} min={C.tr[0] * 0.8} max={C.tr[1] * 0.8} step={(C.tr[1] - C.tr[0]) / 400} onChange={setT0} display={n4(t0)} accent="cy" />
           <div className="mt-1 flex flex-wrap items-center justify-between gap-2">
             <Legend items={[{ c: ACC, label: 'M(t)' }, { c: CY, label: `tangent at t = ${n4(t0)}` }, ...(show === 'par' ? [{ c: PU, label: 'parabola matching M(0), M′(0), M″(0)', dash: true }] : [])]} />
@@ -60,7 +60,7 @@ export function MgfLab({ arg = '' }: { arg?: string }) {
           <Readout label="M″(0) = E(X²)" value={`${n4(d2)}  (${pf(C.ex2)})`} />
           <Readout label="Var(X) = M″(0) − M′(0)²" value={pf(C.ex2 - C.mean * C.mean)} tone="cy" />
           <Readout label={`slope at t = ${n4(t0)}`} value={n4(at.d1)} tone="cy" />
-          <div className="space-y-1 rounded-lg border border-white/[0.07] bg-bg/50 px-2.5 py-2 text-[12.5px]">
+          <div className="space-y-1 rounded-lg border border-ink/[0.07] bg-bg/50 px-2.5 py-2 text-[12.5px]">
             <div className="overflow-x-auto"><Tex>{C.d1}</Tex></div>
             <div className="overflow-x-auto"><Tex>{C.d2}</Tex></div>
             {C.limit && <div className="text-[11.5px] text-ink-mute">Exists only for {C.limit}.</div>}

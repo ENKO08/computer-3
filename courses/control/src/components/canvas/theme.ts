@@ -1,32 +1,44 @@
+/** The drawing colours, as theme variables (theme/theme.css), so every canvas follows light and dark. */
 export const COLORS = {
-  bg: '#0E1117',
-  panel: '#141820',
-  grid: 'rgba(255,255,255,0.06)',
-  gridMinor: 'rgba(255,255,255,0.03)',
-  axis: 'rgba(255,255,255,0.28)',
-  text: '#E6EDF3',
-  dim: '#AAB4BF',
-  mute: '#7D8590',
-  input: '#58C4DD',
-  output: '#F0C674',
-  pole: '#FC6255',
-  zero: '#83C167',
-  error: '#9A72AC',
+  bg: 'rgb(var(--t-panel))',
+  panel: 'rgb(var(--t-panel))',
+  grid: 'rgb(var(--t-ink) / 0.07)',
+  gridMinor: 'rgb(var(--t-ink) / 0.03)',
+  axis: 'rgb(var(--t-ink) / 0.24)',
+  text: 'rgb(var(--t-ink))',
+  dim: 'rgb(var(--t-dim))',
+  mute: 'rgb(var(--t-mute))',
+  input: 'rgb(var(--t-deep))',
+  output: 'rgb(var(--t-au))',   // text and small marks
+  line: 'rgb(var(--t-curve))',     // the y(t) curve itself
+  pole: 'rgb(var(--t-co))',
+  zero: 'rgb(var(--t-mi))',
+  error: 'rgb(var(--t-pu))',
 };
 
 export const FONT = {
-  ui: '500 11px Inter, system-ui, sans-serif',
-  uiSmall: '500 10px Inter, system-ui, sans-serif',
-  mono: '500 10.5px "JetBrains Mono", ui-monospace, monospace',
+  ui: '500 12px Inter, system-ui, sans-serif',
+  uiSmall: '500 11px Inter, system-ui, sans-serif',
+  mono: '500 11.5px Inter, system-ui, sans-serif',
   math: 'italic 13px KaTeX_Math, "Times New Roman", serif',
   mathSmall: 'italic 12px KaTeX_Math, "Times New Roman", serif',
   label: '600 11px Inter, system-ui, sans-serif',
 };
 
-export function rgba(hex: string, a: number) {
-  const h = hex.replace('#', '');
-  const r = parseInt(h.slice(0, 2), 16), g = parseInt(h.slice(2, 4), 16), b = parseInt(h.slice(4, 6), 16);
-  return `rgba(${r},${g},${b},${a})`;
+/** A colour from COLORS at a given opacity. */
+export const rgba = (color: string, a: number) => color.replace(/\)$/, ` / ${a})`);
+
+/* A canvas cannot read CSS variables, so Canvas.tsx looks each one up through here. The answers are kept until the theme changes. */
+let known = new Map<string, string>();
+addEventListener('calm-theme', () => { known = new Map(); });
+export function resolveColor(color: string): string {
+  let out = known.get(color);
+  if (out === undefined) {
+    const css = getComputedStyle(document.documentElement);
+    out = color.replace(/var\((--[\w-]+)\)/g, (_, name) => css.getPropertyValue(name).trim());
+    known.set(color, out);
+  }
+  return out;
 }
 
 /** 1-2-5 tick step for a range. */
@@ -53,12 +65,12 @@ export function labelBox(
   ctx.font = font;
   const pad = opts.pad ?? 5;
   const tw = ctx.measureText(text).width;
-  const bw = tw + pad * 2, bh = 18;
+  const bw = tw + pad * 2, bh = 20;
   let bx = opts.align === 'right' ? x - bw : opts.align === 'left' ? x : x - bw / 2;
   let by = y - bh / 2;
   if (opts.w !== undefined) bx = Math.max(2, Math.min(opts.w - bw - 2, bx));
   if (opts.h !== undefined) by = Math.max(2, Math.min(opts.h - bh - 2, by));
-  ctx.fillStyle = opts.bg ?? 'rgba(14,17,23,0.86)';
+  ctx.fillStyle = opts.bg ?? 'rgb(var(--t-panel) / 0.92)';
   roundRect(ctx, bx, by, bw, bh, 5);
   ctx.fill();
   if (opts.border) {
@@ -70,6 +82,7 @@ export function labelBox(
   ctx.textBaseline = 'middle';
   ctx.textAlign = 'left';
   ctx.fillText(text, bx + pad, by + bh / 2 + 0.5);
+  ctx.textBaseline = 'alphabetic';
   return { x: bx, y: by, w: bw, h: bh };
 }
 
@@ -83,21 +96,38 @@ export function roundRect(ctx: CanvasRenderingContext2D, x: number, y: number, w
   ctx.closePath();
 }
 
-/** Stroke the current path twice: a soft glow, then a crisp line. */
-export function glowStroke(ctx: CanvasRenderingContext2D, color: string, width: number, glow = 10, alpha = 1) {
-  ctx.save();
-  ctx.globalAlpha = alpha * 0.55;
-  ctx.shadowColor = color;
-  ctx.shadowBlur = glow;
-  ctx.strokeStyle = color;
-  ctx.lineWidth = width + 1.5;
-  ctx.stroke();
-  ctx.restore();
+/** Stroke the current path as one clean line with round joins. */
+export function glowStroke(ctx: CanvasRenderingContext2D, color: string, width: number, _glow = 0, alpha = 1) {
   ctx.save();
   ctx.globalAlpha = alpha;
   ctx.strokeStyle = color;
   ctx.lineWidth = width;
+  ctx.lineJoin = 'round';
   ctx.stroke();
+  ctx.restore();
+}
+
+/** A filled dot with a white ring, so it stays readable where it sits on a line. */
+export function dot(ctx: CanvasRenderingContext2D, x: number, y: number, r: number, color: string) {
+  ctx.beginPath(); ctx.arc(x, y, r + 2, 0, Math.PI * 2); ctx.fillStyle = 'rgb(var(--t-panel))'; ctx.fill();
+  ctx.beginPath(); ctx.arc(x, y, r, 0, Math.PI * 2); ctx.fillStyle = color; ctx.fill();
+}
+
+/** A maths symbol with an optional subscript, on a white halo. */
+export function symbol(ctx: CanvasRenderingContext2D, base: string, sub: string, x: number, y: number, color: string) {
+  const big = 'italic 17px KaTeX_Math, "Times New Roman", serif', small = 'italic 12px KaTeX_Math, "Times New Roman", serif';
+  ctx.save();
+  ctx.textAlign = 'left';
+  ctx.lineJoin = 'round';
+  ctx.font = big; const bw = ctx.measureText(base).width;
+  ctx.font = small; const sw = sub ? ctx.measureText(sub).width : 0;
+  const x0 = x - (bw + sw) / 2;
+  for (const [font, text, dx, dy] of [[big, base, 0, 5], [small, sub, bw, 9]] as [string, string, number, number][]) {
+    if (!text) continue;
+    ctx.font = font;
+    ctx.strokeStyle = 'rgb(var(--t-panel) / 0.95)'; ctx.lineWidth = 5; ctx.strokeText(text, x0 + dx, y + dy);
+    ctx.fillStyle = color; ctx.fillText(text, x0 + dx, y + dy);
+  }
   ctx.restore();
 }
 

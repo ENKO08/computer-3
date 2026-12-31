@@ -3,17 +3,17 @@
 import { ReactNode } from 'react';
 import { Inline } from '../../../kit/components/Rich';
 
-/** The course accent (#FF7EB6, as in NUM.accent; the test checks they match). Plain hex so `${ACC}55` works. */
-export const ACC = '#FF7EB6';
-export const CY = '#58C4DD';
-export const AU = '#F0C674';
-export const CO = '#FC6255';
-export const PU = '#B48EDB';
-export const GR = '#83C167';
-export const INK = '#E6EDF3';
-export const MUTE = '#8B949E';
-export const DIM = 'rgba(255,255,255,0.32)';
-export const FAINT = 'rgba(255,255,255,0.12)';
+/** The course accent, set for the page as --accent. */
+export const ACC = 'rgb(var(--accent))';
+export const CY = 'rgb(var(--t-blue))';
+export const AU = 'rgb(var(--t-au))';
+export const CO = 'rgb(var(--t-co))';
+export const PU = 'rgb(var(--t-violet))';
+export const GR = 'rgb(var(--t-mi))';
+export const INK = 'rgb(var(--t-ink))';
+export const MUTE = 'rgb(var(--t-mute))';
+export const DIM = 'rgb(var(--t-ink) / 0.32)';
+export const FAINT = 'rgb(var(--t-ink) / 0.12)';
 export const MONO = 'JetBrains Mono, ui-monospace, monospace';
 
 /** A compact drop-down for choosing an example from the notes. */
@@ -21,7 +21,7 @@ export function Picker<T extends string>({ value, options, onChange, label = 'Ex
   return (
     <label className="inline-flex items-center gap-2 text-[12px] text-ink-mute">
       <span className="hidden sm:inline">{label}</span>
-      <select value={value} onChange={(e) => onChange(e.target.value as T)} className="max-w-[18rem] rounded-lg border border-white/[0.12] bg-bg px-2 py-1 text-[12.5px] text-ink outline-none focus:border-accent/60">
+      <select value={value} onChange={(e) => onChange(e.target.value as T)} className="max-w-[18rem] rounded-lg border border-ink/[0.12] bg-bg px-2 py-1 text-[12.5px] text-ink outline-none focus:border-accent/60">
         {options.map((o) => <option key={o.v} value={o.v}>{o.label}</option>)}
       </select>
     </label>
@@ -61,7 +61,7 @@ export function fmt(v: number, sig = 6): string {
 export const pct = (v: number, sig = 4) => (Number.isFinite(v) ? `${fmt(v, sig)} %` : v > 0 ? '∞' : '—');
 
 export type Tone = 'ac' | 'cy' | 'au' | 'co' | 'pu' | 'mi' | 'mute' | undefined;
-const TONE_TEXT: Record<string, string> = { ac: 'text-accent', cy: 'text-cy', au: 'text-au', co: 'text-co', pu: 'text-[#C9A6DA]', mi: 'text-mi', mute: 'text-ink-mute' };
+const TONE_TEXT: Record<string, string> = { ac: 'text-accent', cy: 'text-cy', au: 'text-au', co: 'text-co', pu: 'text-pu', mi: 'text-mi', mute: 'text-ink-mute' };
 const TONE_BG: Record<string, string> = { ac: 'bg-accent/[0.14]', cy: 'bg-cy/[0.12]', au: 'bg-au/[0.12]', co: 'bg-co/[0.14]', pu: 'bg-pu/[0.16]', mi: 'bg-mi/[0.12]', mute: '' };
 
 /** A matrix in square brackets, optionally augmented with a right-hand side, with highlighted rows and cells. */
@@ -75,7 +75,7 @@ export function MatrixView({ A, b, sig = 5, rowTone, cellTone, label, bLabel, x,
   return (
     <div className="inline-flex items-center gap-2">
       {label && <div className="shrink-0 font-mono text-[13px] text-ink-dim">{label}</div>}
-      <div className="relative inline-grid rounded-[3px] border-x-2 border-white/40 px-0.5" style={{ gridTemplateColumns: `repeat(${m + (b ? 1 : 0)}, auto)` }}>
+      <div className="relative inline-grid rounded-[3px] border-x-2 border-ink/40 px-0.5" style={{ gridTemplateColumns: `repeat(${m + (b ? 1 : 0)}, auto)` }}>
         {A.map((row, i) => [
           ...row.map((v, j) => {
             const t = cellTone?.(i, j) ?? rowTone?.(i);
@@ -87,7 +87,7 @@ export function MatrixView({ A, b, sig = 5, rowTone, cellTone, label, bLabel, x,
             );
           }),
           ...(b ? [
-            <div key={`${i}-b`} className={`${cell} border-l border-white/25 text-right font-mono tabular-nums ${rowTone?.(i) ? TONE_TEXT[rowTone(i)!] + ' ' + TONE_BG[rowTone(i)!] : 'text-au'}`}>
+            <div key={`${i}-b`} className={`${cell} border-l border-ink/25 text-right font-mono tabular-nums ${rowTone?.(i) ? TONE_TEXT[rowTone(i)!] + ' ' + TONE_BG[rowTone(i)!] : 'text-au'}`}>
               {b[i] === null || b[i] === undefined ? '·' : fmt(b[i] as number, sig)}
             </div>,
           ] : []),
@@ -104,7 +104,7 @@ export function VecView({ v, sig = 5, label, tone }: { v: (number | null)[]; sig
   return (
     <div className="inline-flex items-center gap-2">
       {label && <div className="shrink-0 font-mono text-[13px] text-ink-dim">{label}</div>}
-      <div className="inline-grid rounded-[3px] border-x-2 border-white/40 px-0.5">
+      <div className="inline-grid rounded-[3px] border-x-2 border-ink/40 px-0.5">
         {v.map((x, i) => (
           <div key={i} className={`px-2 py-1 text-right font-mono text-[12.5px] tabular-nums ${tone ? TONE_TEXT[tone] : 'text-ink'}`}>{x === null ? '·' : fmt(x, sig)}</div>
         ))}
@@ -121,7 +121,7 @@ export function NumBox({ value, onChange, width = 'w-16' }: { value: string; onC
       value={value}
       onChange={(e) => onChange(e.target.value)}
       inputMode="decimal"
-      className={`${width} rounded-md border bg-bg px-1.5 py-1 text-right font-mono text-[12.5px] text-ink outline-none focus:border-accent/60 ${bad ? 'border-co/60' : 'border-white/[0.12]'}`}
+      className={`${width} rounded-md border bg-bg px-1.5 py-1 text-right font-mono text-[12.5px] text-ink outline-none focus:border-accent/60 ${bad ? 'border-co/60' : 'border-ink/[0.12]'}`}
     />
   );
 }
@@ -132,7 +132,7 @@ export function SystemEditor({ A, b, onChange }: { A: string[][]; b: string[]; o
     <div className="inline-grid gap-1" style={{ gridTemplateColumns: `repeat(${A.length}, auto) 0.6rem auto` }}>
       {A.map((row, i) => [
         ...row.map((v, j) => <NumBox key={`${i}-${j}`} value={v} onChange={(s) => onChange(A.map((r, ii) => r.map((c, jj) => (ii === i && jj === j ? s : c))), b)} />),
-        <div key={`${i}-bar`} className="mx-auto w-px self-stretch bg-white/25" />,
+        <div key={`${i}-bar`} className="mx-auto w-px self-stretch bg-ink/25" />,
         <NumBox key={`${i}-b`} value={b[i]} onChange={(s) => onChange(A, b.map((c, ii) => (ii === i ? s : c)))} />,
       ])}
     </div>
@@ -150,17 +150,17 @@ export const toStr = (A: number[][]) => A.map((r) => r.map((v) => String(v)));
 export function IterTable({ rows, names, sig = 6, upto = 12, highlight }: { rows: { k: number; x: number[]; err: number[]; maxErr: number }[]; names: string[]; sig?: number; upto?: number; highlight?: number }) {
   const shown = rows.slice(0, upto + 1);
   return (
-    <div className="overflow-x-auto rounded-lg border border-white/[0.07]">
+    <div className="overflow-x-auto rounded-lg border border-ink/[0.07]">
       <table className="w-full min-w-[30rem] text-right font-mono text-[12px]">
         <thead>
-          <tr className="border-b border-white/[0.07] text-ink-mute">
+          <tr className="border-b border-ink/[0.07] text-ink-mute">
             <th className="px-2 py-1.5 text-left font-normal">k</th>
             {names.map((n) => <th key={n} className="px-2 py-1.5 font-normal" colSpan={2}><Inline text={`$${n}$ · error`} /></th>)}
           </tr>
         </thead>
         <tbody>
           {shown.map((r) => (
-            <tr key={r.k} className={`border-b border-white/[0.04] ${highlight === r.k ? 'bg-accent/[0.08]' : ''}`}>
+            <tr key={r.k} className={`border-b border-ink/[0.04] ${highlight === r.k ? 'bg-accent/[0.08]' : ''}`}>
               <td className="px-2 py-1 text-left text-ink-mute">{r.k}</td>
               {r.x.map((v, i) => [
                 <td key={`x${i}`} className="px-2 py-1 text-ink">{fmt(v, sig)}</td>,
@@ -178,7 +178,7 @@ export function IterTable({ rows, names, sig = 6, upto = 12, highlight }: { rows
 /** A button that looks like the rest of the widgets' controls. */
 export function MiniBtn({ children, onClick, on = false, title }: { children: ReactNode; onClick: () => void; on?: boolean; title?: string }) {
   return (
-    <button type="button" title={title} onClick={onClick} className={`rounded-lg border px-2.5 py-1 text-[12px] font-medium ${on ? 'border-accent/60 bg-accent/[0.14] text-accent' : 'border-white/[0.12] text-ink-dim hover:border-white/25 hover:text-ink'}`}>
+    <button type="button" title={title} onClick={onClick} className={`rounded-lg border px-2.5 py-1 text-[12px] font-medium ${on ? 'border-accent/60 bg-accent/[0.14] text-accent' : 'border-ink/[0.12] text-ink-dim hover:border-ink/25 hover:text-ink'}`}>
       {children}
     </button>
   );

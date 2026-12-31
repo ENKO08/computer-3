@@ -3,9 +3,9 @@ import { ReactNode, ButtonHTMLAttributes } from 'react';
 type Tone = 'ghost' | 'primary' | 'quiet' | 'danger';
 export function Btn({ children, tone = 'ghost', className = '', ...rest }: ButtonHTMLAttributes<HTMLButtonElement> & { tone?: Tone }) {
   const tones: Record<Tone, string> = {
-    ghost: 'border border-white/10 bg-white/[0.03] text-ink hover:bg-white/[0.07] hover:border-white/20',
-    primary: 'border border-accent/55 bg-accent/15 text-accent hover:bg-accent/25 hover:border-accent/75 shadow-[0_0_18px_-6px_rgb(var(--accent)/0.65)]',
-    quiet: 'text-ink-dim hover:text-ink hover:bg-white/5',
+    ghost: 'border border-ink/10 bg-ink/[0.03] text-ink hover:bg-ink/[0.07] hover:border-ink/20',
+    primary: 'border border-brand bg-brand text-ink hover:bg-brand-hover hover:border-brand-hover',
+    quiet: 'text-ink-dim hover:text-ink hover:bg-ink/5',
     danger: 'border border-co/40 bg-co/10 text-co hover:bg-co/20',
   };
   return (
@@ -20,7 +20,7 @@ export function Btn({ children, tone = 'ghost', className = '', ...rest }: Butto
 
 export function Seg<T extends string>({ value, options, onChange, size = 'md' }: { value: T; options: { v: T; label: ReactNode; title?: string }[]; onChange: (v: T) => void; size?: 'sm' | 'md' }) {
   return (
-    <div className="inline-flex flex-wrap rounded-lg border border-white/10 bg-white/[0.02] p-0.5">
+    <div className="inline-flex flex-wrap rounded-lg border border-ink/10 bg-ink/[0.02] p-0.5">
       {options.map((o) => (
         <button
           key={o.v}
@@ -37,11 +37,11 @@ export function Seg<T extends string>({ value, options, onChange, size = 'md' }:
 
 const CHIP: Record<string, string> = {
   ac: 'border-accent/55 text-accent bg-accent/10', cy: 'border-cy/50 text-cy bg-cy/10', au: 'border-au/50 text-au bg-au/10', co: 'border-co/50 text-co bg-co/10',
-  mi: 'border-mi/50 text-mi bg-mi/10', pu: 'border-pu/60 text-[#C9A6DA] bg-pu/15', ink: 'border-white/30 text-ink bg-white/10',
+  mi: 'border-mi/50 text-mi bg-mi/10', pu: 'border-pu/60 text-pu bg-pu/15', ink: 'border-ink/30 text-ink bg-ink/10',
 };
 export function Chip({ on, onClick, children, color = 'ac', title }: { on: boolean; onClick: () => void; children: ReactNode; color?: keyof typeof CHIP; title?: string }) {
   return (
-    <button title={title} onClick={onClick} className={`rounded-full border px-2.5 py-0.5 text-[12px] font-medium transition-colors ${on ? CHIP[color] : 'border-white/10 text-ink-mute hover:border-white/20 hover:text-ink'}`}>
+    <button title={title} onClick={onClick} className={`rounded-full border px-2.5 py-0.5 text-[12px] font-medium transition-colors ${on ? CHIP[color] : 'border-ink/10 text-ink-mute hover:border-ink/20 hover:text-ink'}`}>
       {children}
     </button>
   );
@@ -49,10 +49,10 @@ export function Chip({ on, onClick, children, color = 'ac', title }: { on: boole
 
 export function Card({ children, className = '', title, right }: { children: ReactNode; className?: string; title?: ReactNode; right?: ReactNode }) {
   return (
-    <div className={`rounded-xl border border-white/[0.08] bg-bg-panel ${className}`}>
+    <div className={`rounded-xl border border-ink/[0.08] bg-bg-panel ${className}`}>
       {title && (
-        <div className="flex items-center justify-between gap-2 border-b border-white/[0.06] px-3.5 py-2">
-          <div className="text-[11px] font-semibold uppercase tracking-[0.12em] text-ink-mute">{title}</div>
+        <div className="flex items-center justify-between gap-2 border-b border-ink/[0.06] px-3.5 py-2">
+          <div className="text-[12.5px] font-semibold text-ink-mute">{title}</div>
           {right}
         </div>
       )}
@@ -64,17 +64,17 @@ export function Card({ children, className = '', title, right }: { children: Rea
 /** The frame every widget sits in: a title bar, optional controls on the right, the body, an optional caption. */
 export function Panel({ title, sub, right, children, foot, className = '' }: { title: ReactNode; sub?: ReactNode; right?: ReactNode; children: ReactNode; foot?: ReactNode; className?: string }) {
   return (
-    <div className={`widget overflow-hidden rounded-2xl border border-white/[0.09] bg-bg-panel shadow-glow ${className}`}>
-      <div className="flex flex-wrap items-center gap-x-3 gap-y-2 border-b border-white/[0.06] px-4 py-2.5">
+    <div className={`widget overflow-hidden rounded-2xl border border-ink/[0.09] bg-bg-panel ${className}`}>
+      <div className="flex flex-wrap items-center gap-x-3 gap-y-2 border-b border-ink/[0.06] px-4 py-2.5">
         <div className="min-w-0">
-          <div className="flex items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.13em] text-accent"><span className="h-1.5 w-1.5 rounded-full bg-accent shadow-[0_0_8px_rgb(var(--accent))]" />Interactive</div>
+          <div className="flex items-center gap-2 text-[12.5px] font-semibold text-accent">Interactive</div>
           <div className="text-[14.5px] font-semibold leading-snug text-ink">{title}</div>
           {sub && <div className="text-[12px] leading-snug text-ink-mute">{sub}</div>}
         </div>
         {right && <div className="ml-auto flex flex-wrap items-center gap-2">{right}</div>}
       </div>
       <div className="p-3 sm:p-4">{children}</div>
-      {foot && <div className="border-t border-white/[0.06] px-4 py-2.5 text-[12.5px] leading-relaxed text-ink-dim">{foot}</div>}
+      {foot && <div className="border-t border-ink/[0.06] px-4 py-2.5 text-[12.5px] leading-relaxed text-ink-dim">{foot}</div>}
     </div>
   );
 }
@@ -113,7 +113,7 @@ export function Field({ value, onChange, onEnter, placeholder, width = 'w-28', m
         onKeyDown={(e) => { if (e.key === 'Enter') onEnter?.(); }}
         placeholder={placeholder}
         autoCapitalize="off" autoCorrect="off" spellCheck={false}
-        className={`${width} rounded-lg border border-white/[0.12] bg-bg px-2.5 py-1 text-[13px] text-ink outline-none focus:border-accent/60 ${mono ? 'font-mono' : ''}`}
+        className={`${width} rounded-lg border border-ink/[0.12] bg-bg px-2.5 py-1 text-[13px] text-ink outline-none focus:border-accent/60 ${mono ? 'font-mono' : ''}`}
       />
     </label>
   );
@@ -122,7 +122,7 @@ export function Field({ value, onChange, onEnter, placeholder, width = 'w-28', m
 export function Readout({ label, value, tone = 'ink' }: { label: ReactNode; value: ReactNode; tone?: 'ink' | 'ac' | 'mi' | 'co' | 'au' | 'cy' }) {
   const c = { ink: 'text-ink', ac: 'text-accent', mi: 'text-mi', co: 'text-co', au: 'text-au', cy: 'text-cy' }[tone];
   return (
-    <div className="rounded-lg border border-white/[0.07] bg-bg/60 px-2.5 py-1.5">
+    <div className="rounded-lg border border-ink/[0.07] bg-bg/60 px-2.5 py-1.5">
       <div className="text-[11px] tracking-[0.02em] text-ink-mute">{label}</div>
       <div className={`font-mono text-[13.5px] ${c}`}>{value}</div>
     </div>

@@ -7,7 +7,7 @@ import { Tex } from '../../../kit/components/Tex';
 import { schedule, stageAt, type PipeInstr } from '../engine/pipeline';
 import { runInterrupts, type IrqSource } from '../engine/interrupts';
 import { uartFrame, uartTiming, uartReceive, i2cTransfer, i2cAddressByte, spiExchange, wireCount, type Parity } from '../engine/serial';
-import { Picker, Note, Row, Sub, hex, bin, fmt, ACC, CY, AU, CO, PU, PK, INK, MUTE, MONO } from './common';
+import { fade, Picker, Note, Row, Sub, hex, bin, fmt, ACC, CY, AU, CO, PU, PK, INK, MUTE, MONO } from './common';
 
 // ================================================================================================ pipelining
 const STAGE_COL: Record<string, string> = { IF: CY, ID: PU, EX: ACC, MEM: AU, WB: PK };
@@ -63,7 +63,7 @@ function IdealPipe({ onMode }: { onMode: (m: 'ideal' | 'hazard') => void }) {
   const cycles = piped ? k + n - 1 : n * k;
   const s = useSteps(cycles + 1, { resetKey: `${k}|${n}|${piped}`, at: 'end', interval: 450 });
   const cur = s.i;
-  const colOf = (st: string, i: number) => STAGE_COL[st] ?? [CY, PU, ACC, AU, PK, CO, '#9FB3C8', '#E8A87C'][i % 8];
+  const colOf = (st: string, i: number) => STAGE_COL[st] ?? [CY, PU, ACC, AU, PK, CO, 'rgb(var(--t-slate))', 'rgb(var(--t-brown))'][i % 8];
   return (
     <Panel
       title="An assembly line for instructions"
@@ -88,7 +88,7 @@ function IdealPipe({ onMode }: { onMode: (m: 'ideal' | 'hazard') => void }) {
                   const si = c - first;
                   const st = si >= 0 && si < k ? names[si] : null;
                   const lit = c < cur;
-                  return <td key={c}><span className="inline-flex h-7 w-9 items-center justify-center rounded font-mono text-[10.5px] font-semibold transition-all" style={{ background: st ? (lit ? colOf(st, si) : 'rgba(255,255,255,0.05)') : 'transparent', color: st ? (lit ? '#0E1117' : MUTE) : 'transparent' }}>{st ?? '·'}</span></td>;
+                  return <td key={c}><span className="inline-flex h-7 w-9 items-center justify-center rounded font-mono text-[10.5px] font-semibold transition-all" style={{ background: st ? (lit ? colOf(st, si) : 'rgb(var(--t-ink) / 0.05)') : 'transparent', color: st ? (lit ? 'rgb(var(--t-bg))' : MUTE) : 'transparent' }}>{st ?? '·'}</span></td>;
                 })}
               </tr>
             ))}
@@ -136,7 +136,7 @@ function HazardPipe({ onMode, start }: { onMode: (m: 'ideal' | 'hazard') => void
                 {Array.from({ length: cols }, (_, c) => {
                   const st = stageAt(r, c + 1);
                   const bubble = st === 'stall' || st === 'hold';
-                  return <td key={c}><span className="inline-flex h-7 w-10 items-center justify-center rounded font-mono text-[10px] font-semibold" style={{ background: !st ? 'transparent' : bubble ? 'rgba(252,98,85,0.14)' : STAGE_COL[st], color: !st ? 'transparent' : bubble ? CO : '#0E1117', border: bubble ? '1px dashed rgba(252,98,85,0.5)' : undefined }}>{st ? (bubble ? 'stall' : st) : '·'}</span></td>;
+                  return <td key={c}><span className="inline-flex h-7 w-10 items-center justify-center rounded font-mono text-[10px] font-semibold" style={{ background: !st ? 'transparent' : bubble ? 'rgb(var(--t-co) / 0.14)' : STAGE_COL[st], color: !st ? 'transparent' : bubble ? CO : 'rgb(var(--t-bg))', border: bubble ? '1px dashed rgb(var(--t-co) / 0.5)' : undefined }}>{st ? (bubble ? 'stall' : st) : '·'}</span></td>;
                 })}
               </tr>
             ))}
@@ -191,19 +191,19 @@ function IrqSequence({ onMode }: { onMode: (m: 'sequence' | 'priority') => void 
       foot="Interrupts let the CPU respond to events without polling (checking each device again and again). The addresses here are an illustration; every processor fixes its own vector locations."
     >
       <div className="grid gap-3 md:grid-cols-4">
-        <div className={`rounded-xl border p-2.5 md:col-span-1 ${st.run === 'main' ? 'border-accent/50' : 'border-white/[0.08] opacity-70'}`}>
+        <div className={`rounded-xl border p-2.5 md:col-span-1 ${st.run === 'main' ? 'border-accent/50' : 'border-ink/[0.08] opacity-70'}`}>
           <Sub>Main program</Sub>
           {MAIN.map((m, i) => <div key={m.a} className={`flex gap-2 rounded px-1 font-mono text-[12px] ${st.run === 'main' && i === st.line ? 'bg-accent/15 text-accent' : 'text-ink-dim'}`}><span className="text-ink-mute">{hex(m.a, 4)}</span>{m.t}</div>)}
         </div>
-        <div className={`rounded-xl border p-2.5 ${st.run === 'isr' ? 'border-au/60' : 'border-white/[0.08] opacity-70'}`}>
+        <div className={`rounded-xl border p-2.5 ${st.run === 'isr' ? 'border-au/60' : 'border-ink/[0.08] opacity-70'}`}>
           <Sub>{V.name} ISR</Sub>
           {V.code.map((c, i) => <div key={i} className={`flex gap-2 rounded px-1 font-mono text-[12px] ${st.run === 'isr' && i === st.line ? 'bg-au/15 text-au' : 'text-ink-dim'}`}><span className="text-ink-mute">{hex(V.isr + i, 4)}</span>{c}</div>)}
         </div>
-        <div className="rounded-xl border border-white/[0.08] p-2.5">
+        <div className="rounded-xl border border-ink/[0.08] p-2.5">
           <Sub>Interrupt vector table</Sub>
           {VECTORS.map((v, i) => <div key={v.name} className={`flex justify-between rounded px-1 font-mono text-[12px] ${st.vec && i === src ? 'bg-cy/15 text-cy' : 'text-ink-dim'}`}><span>{v.vector} {v.name}</span><span>→ {hex(v.isr, 4)}h</span></div>)}
         </div>
-        <div className="rounded-xl border border-white/[0.08] p-2.5">
+        <div className="rounded-xl border border-ink/[0.08] p-2.5">
           <Sub>Stack (top first)</Sub>
           {st.stack.length ? [...st.stack].reverse().map((x, i) => <div key={i} className="mb-1 rounded border border-pu/40 bg-pu/10 px-1.5 py-0.5 font-mono text-[12px] text-ink">{x}</div>) : <div className="text-[12px] text-ink-mute">empty</div>}
           <div className="mt-2 font-mono text-[12px] text-ink-dim">PC = <span className="text-ink">{hex(st.pc, 4)}h</span></div>
@@ -251,11 +251,11 @@ function IrqPriority({ onMode }: { onMode: (m: 'sequence' | 'priority') => void 
       </Row>
       <div className="mt-3 overflow-x-auto">
         <svg viewBox={`0 0 ${W} ${Tt + lanes.length * rowH + 20}`} className="mx-auto block w-full min-w-[520px] max-w-[720px]">
-          {crit && <rect x={sx(0)} y={Tt - 4} width={sx(6) - sx(0)} height={lanes.length * rowH + 4} fill="rgba(240,198,116,0.10)" />}
+          {crit && <rect x={sx(0)} y={Tt - 4} width={sx(6) - sx(0)} height={lanes.length * rowH + 4} fill="rgb(var(--t-au) / 0.10)" />}
           {lanes.map((ln, i) => (
             <g key={ln}>
               <text x={L - 8} y={Tt + i * rowH + 18} textAnchor="end" fontSize="11.5" fill={laneCol[i]}>{ln}</text>
-              <line x1={L} x2={W - 12} y1={Tt + i * rowH + 14} y2={Tt + i * rowH + 14} stroke="rgba(255,255,255,0.06)" />
+              <line x1={L} x2={W - 12} y1={Tt + i * rowH + 14} y2={Tt + i * rowH + 14} stroke="rgb(var(--t-ink) / 0.06)" />
             </g>
           ))}
           {out.segments.filter((sg) => sg.from < end).map((sg, i) => (
@@ -276,7 +276,7 @@ function IrqPriority({ onMode }: { onMode: (m: 'sequence' | 'priority') => void 
           <thead><tr className="text-[11px] text-ink-mute"><th className="py-1 text-left font-medium">source</th><th className="text-right font-medium">arrives</th><th className="text-right font-medium">starts</th><th className="text-right font-medium">waits</th></tr></thead>
           <tbody className="font-mono">
             {VECTORS.map((v, i) => (
-              <tr key={v.name} className="border-t border-white/[0.06]">
+              <tr key={v.name} className="border-t border-ink/[0.06]">
                 <td className="py-1 font-sans" style={{ color: laneCol[i + 1] }}>{v.name} <span className="text-[11px] text-ink-mute">(priority {i + 1})</span></td>
                 <td className="text-right text-ink-dim">{arr[i]}</td>
                 <td className="text-right text-ink">{out.results[i].start ?? 'never'}</td>
@@ -285,7 +285,7 @@ function IrqPriority({ onMode }: { onMode: (m: 'sequence' | 'priority') => void 
             ))}
           </tbody>
         </table>
-        <div className="max-h-40 overflow-y-auto rounded-lg border border-white/[0.06] p-2 text-[11.5px] leading-relaxed text-ink-dim">
+        <div className="max-h-40 overflow-y-auto rounded-lg border border-ink/[0.06] p-2 text-[11.5px] leading-relaxed text-ink-dim">
           {out.stackLog.map((l, i) => <div key={i}><span className="font-mono text-ink-mute">t={l.time}</span> {l.action}{l.stack.length ? <span className="text-ink-mute"> · stack: {l.stack.join(' → ')}</span> : null}</div>)}
           {masked.some(Boolean) && out.results.some((r, i) => masked[i] && r.start === null) && <div className="mt-1 text-co">A masked request is never serviced until it is unmasked.</div>}
         </div>
@@ -450,7 +450,7 @@ function Spi({ sw }: { sw: ReactNode }) {
   const s = useSteps(steps.length, { resetKey: `${m}|${sl}`, interval: 800 });
   const st = steps[s.i];
   const regRow = (v: number, col: string) => (
-    <div className="inline-flex gap-1">{bin(v, 8).split('').map((b, i) => <span key={i} className="inline-flex h-8 w-7 items-center justify-center rounded border font-mono text-[14px]" style={{ borderColor: `${col}88`, color: col, background: `${col}14` }}>{b}</span>)}</div>
+    <div className="inline-flex gap-1">{bin(v, 8).split('').map((b, i) => <span key={i} className="inline-flex h-8 w-7 items-center justify-center rounded border font-mono text-[14px]" style={{ borderColor: fade(col, 0.533), color: col, background: fade(col, 0.078) }}>{b}</span>)}</div>
   );
   return (
     <Panel
@@ -503,7 +503,7 @@ function Compare({ sw }: { sw: ReactNode }) {
       <div className="overflow-x-auto">
         <table className="w-full text-[12.5px]">
           <thead><tr className="text-[11px] text-ink-mute"><th className="py-1 text-left font-medium" /><th className="text-left font-medium" style={{ color: CY }}>UART</th><th className="text-left font-medium" style={{ color: AU }}>I²C</th><th className="text-left font-medium" style={{ color: PU }}>SPI</th></tr></thead>
-          <tbody>{rows.map((r) => <tr key={r[0]} className="border-t border-white/[0.06]"><td className="py-1.5 pr-2 font-semibold text-ink">{r[0]}</td>{r.slice(1).map((c, i) => <td key={i} className="pr-2 text-ink-dim">{c}</td>)}</tr>)}</tbody>
+          <tbody>{rows.map((r) => <tr key={r[0]} className="border-t border-ink/[0.06]"><td className="py-1.5 pr-2 font-semibold text-ink">{r[0]}</td>{r.slice(1).map((c, i) => <td key={i} className="pr-2 text-ink-dim">{c}</td>)}</tr>)}</tbody>
         </table>
       </div>
       <div className="mt-4">
@@ -512,7 +512,7 @@ function Compare({ sw }: { sw: ReactNode }) {
           {wires.map((w) => (
             <div key={w.name} className="flex items-center gap-2">
               <span className="w-28 text-[12px] text-ink-dim">{w.name}</span>
-              <div className="h-3.5 flex-1 rounded bg-white/[0.04]"><div className="h-3.5 rounded transition-all" style={{ width: `${(100 * w.v) / max}%`, background: w.c, opacity: 0.8 }} /></div>
+              <div className="h-3.5 flex-1 rounded bg-ink/[0.04]"><div className="h-3.5 rounded transition-all" style={{ width: `${(100 * w.v) / max}%`, background: w.c, opacity: 0.8 }} /></div>
               <span className="w-16 text-right font-mono text-[12px] text-ink">{w.v} wires</span>
             </div>
           ))}

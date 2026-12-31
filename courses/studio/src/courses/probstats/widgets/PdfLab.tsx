@@ -57,8 +57,8 @@ function Curve({ d, shade, light, extra, onPointer, h = 250, marks }: { d: PdfPr
     <Plot
       xr={d.xr} yr={d.yr} h={h} xl="x" yl="f(x)"
       areas={[...(light ?? []).map(([a, b]) => ({ pts: piece(a, b), color: CY, opacity: 0.16 })), ...shade.map(([a, b]) => ({ pts: piece(a, b), color: ACC, opacity: 0.42 }))]}
-      series={[{ pts, color: '#E6EDF3', width: 2.2 }]}
-      vlines={[...(extra ?? []).map((e) => ({ v: e.v, label: e.label, color: e.color ?? 'rgba(255,255,255,0.5)' })), ...(d.kinks ?? []).map((v) => ({ v, color: 'rgba(255,255,255,0.12)' }))]}
+      series={[{ pts, color: 'rgb(var(--t-ink))', width: 2.2 }]}
+      vlines={[...(extra ?? []).map((e) => ({ v: e.v, label: e.label, color: e.color ?? 'rgb(var(--t-ink) / 0.5)' })), ...(d.kinks ?? []).map((v) => ({ v, color: 'rgb(var(--t-ink) / 0.12)' }))]}
       dots={marks?.map((m) => ({ x: m.x, y: m.y, r: 4, color: ACC }))}
       onPointer={onPointer ? (x, _y, kind) => onPointer(x, kind) : undefined}
     />
@@ -101,14 +101,14 @@ function AreaView({ k, setK, a0, b0 }: { k: string; setK: (k: string) => void; a
         <div className="space-y-2">
           <Readout label={outside ? `P(X < ${fx(A)} or X > ${fx(B)})` : `P(${fx(A)} < X < ${fx(B)})`} value={both(p)} tone="ac" />
           {d.F && (
-            <div className="rounded-lg border border-white/[0.07] bg-bg/50 px-3 py-2 text-[12.5px] text-ink-dim">
-              <div className="text-[10.5px] uppercase tracking-[0.1em] text-ink-mute">With the CDF</div>
+            <div className="rounded-lg border border-ink/[0.07] bg-bg/50 px-3 py-2 text-[12.5px] text-ink-dim">
+              <div className="text-[12.5px] text-ink-mute">With the CDF</div>
               <div className="overflow-x-auto"><Tex>{d.Ftex ?? 'F(x)'}</Tex></div>
               <div className="mt-1 font-mono text-[12px] text-ink">F({fx(B)}) − F({fx(A)}) = {n4(d.F(B))} − {n4(d.F(A))}</div>
               {outside && <div className="font-mono text-[12px] text-ink">outside = 1 − {n4(pin)}</div>}
             </div>
           )}
-          <div className="rounded-lg border border-white/[0.07] bg-bg/50 px-3 py-2 text-[12px] text-ink-mute">
+          <div className="rounded-lg border border-ink/[0.07] bg-bg/50 px-3 py-2 text-[12px] text-ink-mute">
             Support: {fx(d.lo)} to {Number.isFinite(d.hi) ? fx(d.hi) : '∞'}. Total area {fmtP(area(d, d.lo, supHi + (Number.isFinite(d.hi) ? 0 : (d.tail ?? 100))), 5)}.
           </div>
           <div className="flex flex-wrap gap-1">
@@ -222,7 +222,7 @@ function ConstView({ k, setK }: { k: string; setK: (k: string) => void }) {
         <div className="space-y-2">
           <Readout label="total area" value={`${fmtP(tot, 5)}${near ? '  ✓' : ''}`} tone={near ? 'mi' : 'co'} />
           {near ? <div className="rounded-lg bg-mi/15 px-3 py-2 text-[13px] font-semibold text-mi">Area 1: <Tex>{C.ctex}</Tex></div>
-            : <div className="rounded-lg border border-white/[0.07] bg-bg/50 px-3 py-2 text-[12.5px] text-ink-dim">{tot > 1 ? 'Too much area: make the constant smaller.' : 'Not enough area: make the constant bigger.'}{k === 'ecx' || k === 'halfecx' ? ' (Here the constant sits in the exponent, so the curve gets steeper rather than taller.)' : ''}</div>}
+            : <div className="rounded-lg border border-ink/[0.07] bg-bg/50 px-3 py-2 text-[12.5px] text-ink-dim">{tot > 1 ? 'Too much area: make the constant smaller.' : 'Not enough area: make the constant bigger.'}{k === 'ecx' || k === 'halfecx' ? ' (Here the constant sits in the exponent, so the curve gets steeper rather than taller.)' : ''}</div>}
           <div className="text-[11.5px] text-ink-mute" style={{ color: tot > 1.0001 ? CO : undefined }}>{C.from}</div>
         </div>
       </div>

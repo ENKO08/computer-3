@@ -200,13 +200,13 @@ export function BSTLab({ arg = '' }: { arg?: string }) {
         <Field label="Dataset" value={seq} onChange={setSeq} onEnter={() => go('build', undefined, parseNums(seq))} width="w-[19rem] max-w-full" />
         <Btn onClick={() => go('build', undefined, parseNums(seq))}>Build step by step</Btn>
         {Object.entries(BST_PRESETS).map(([k, p]) => (
-          <button key={k} onClick={() => { setSeq(p.keys.join(', ')); go('build', undefined, p.keys); }} className="rounded-full border border-white/10 px-2.5 py-0.5 text-[11.5px] text-ink-dim hover:border-accent/50 hover:text-accent">{p.label}</button>
+          <button key={k} onClick={() => { setSeq(p.keys.join(', ')); go('build', undefined, p.keys); }} className="rounded-full border border-ink/10 px-2.5 py-0.5 text-[11.5px] text-ink-dim hover:border-accent/50 hover:text-accent">{p.label}</button>
         ))}
       </div>
 
       <div className="mt-4 grid gap-4 lg:grid-cols-[minmax(0,1.25fr)_minmax(0,1fr)]">
         <div className="min-w-0">
-          <div className="rounded-xl border border-white/[0.06] bg-bg/50 p-2">
+          <div className="rounded-xl border border-ink/[0.06] bg-bg/50 p-2">
             {st.root ? (
               <TreeView nodes={nodes} ghost={st.ghost ? { parent: st.ghost[0], side: st.ghost[1] } : undefined} colW={big ? 56 : 46} r={big ? 19 : 17}
                 edgeTone={(a, b) => (pathSet.has(a as number) && pathSet.has(b as number) ? 'hot' : undefined)} label="binary search tree" />

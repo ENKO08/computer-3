@@ -28,7 +28,7 @@ function Readouts({ F, approx, prev, label }: { F: Integrand; approx: number; pr
         ['true error Eₜ', fmt(Et, 4), Math.abs(et) < 0.1 ? 'text-mi' : 'text-au'],
         ['|εₜ|', `${fmt(et, 4)} %`, Math.abs(et) < 0.1 ? 'text-mi' : 'text-au'],
       ].map(([k, v, c]) => (
-        <div key={k} className="rounded-lg border border-white/[0.07] bg-bg/60 px-2.5 py-1.5"><div className="text-[11px] text-ink-mute">{k}</div><div className={`font-mono text-[13.5px] ${c}`}>{v}{F.unit && k !== '|εₜ|' ? ` ${F.unit}` : ''}</div></div>
+        <div key={k} className="rounded-lg border border-ink/[0.07] bg-bg/60 px-2.5 py-1.5"><div className="text-[11px] text-ink-mute">{k}</div><div className={`font-mono text-[13.5px] ${c}`}>{v}{F.unit && k !== '|εₜ|' ? ` ${F.unit}` : ''}</div></div>
       ))}
       {prev !== undefined && prev !== null && <div className="col-span-2 text-[11.5px] text-ink-mute sm:col-span-4">approximate error against the previous n: {fmt(Math.abs((approx - prev) / approx) * 100, 4)} %</div>}
     </div>
@@ -55,7 +55,7 @@ function CurvePlot({ F, layers, xsDots }: { F: Integrand; layers: ((s: Scales) =
   return (
     <Plot xr={[F.a, F.b]} yr={yRange(F)} h={250} xl={F.xname} yl={`f(${F.xname})`}
       under={(s) => <g>{layers.map((L, i) => <g key={i}>{L(s)}</g>)}</g>}
-      series={[{ pts: sample(F.f, F.a + (F.id === 'rsqrt' ? 0.01 : 0), F.b, 300), color: '#E6EDF3', width: 2 }]}
+      series={[{ pts: sample(F.f, F.a + (F.id === 'rsqrt' ? 0.01 : 0), F.b, 300), color: 'rgb(var(--t-ink))', width: 2 }]}
       dots={xsDots.map((x) => ({ x, y: Math.min(F.f(x), yRange(F)[1]), color: AU, r: 3.4 }))} />
   );
 }
@@ -88,15 +88,15 @@ export function TrapLab({ arg }: { arg: string }) {
         <div className="min-w-0"><CurvePlot F={F} layers={[pieces(F, xs, 1, 0, n, ACC)]} xsDots={xs} /></div>
         <div className="min-w-0">
           <Sub>Doubling the segments</Sub>
-          <div className="overflow-x-auto rounded-lg border border-white/[0.07]">
+          <div className="overflow-x-auto rounded-lg border border-ink/[0.07]">
             <table className="w-full text-right font-mono text-[12px]">
-              <thead><tr className="border-b border-white/[0.07] text-ink-mute"><th className="px-2 py-1.5 text-left font-normal">n</th><th className="px-2 py-1.5 font-normal">value</th><th className="px-2 py-1.5 font-normal">Eₜ</th><th className="px-2 py-1.5 font-normal">Eₜ(n/2) ÷ Eₜ(n)</th></tr></thead>
+              <thead><tr className="border-b border-ink/[0.07] text-ink-mute"><th className="px-2 py-1.5 text-left font-normal">n</th><th className="px-2 py-1.5 font-normal">value</th><th className="px-2 py-1.5 font-normal">Eₜ</th><th className="px-2 py-1.5 font-normal">Eₜ(n/2) ÷ Eₜ(n)</th></tr></thead>
               <tbody>
                 {doubling.map((r, i) => {
                   const E = F.exact - r.I;
                   const ratio = i ? (F.exact - doubling[i - 1].I) / E : NaN;
                   return (
-                    <tr key={r.m} className={`border-b border-white/[0.04] ${r.m === n ? 'bg-accent/[0.08]' : ''}`}>
+                    <tr key={r.m} className={`border-b border-ink/[0.04] ${r.m === n ? 'bg-accent/[0.08]' : ''}`}>
                       <td className="px-2 py-1 text-left text-ink-mute">{r.m}</td>
                       <td className="px-2 py-1 text-ink">{fmt(r.I, 7)}</td>
                       <td className="px-2 py-1 text-ink-dim">{fmt(E, 4)}</td>
@@ -144,15 +144,15 @@ export function SimpsonLab({ arg }: { arg: string }) {
         <div className="min-w-0"><CurvePlot F={F} layers={[pieces(F, xs, 2, 0, n, ACC)]} xsDots={xs} /></div>
         <div className="min-w-0">
           <Sub>Simpson against the trapezium, same points</Sub>
-          <div className="overflow-x-auto rounded-lg border border-white/[0.07]">
+          <div className="overflow-x-auto rounded-lg border border-ink/[0.07]">
             <table className="w-full text-right font-mono text-[12px]">
-              <thead><tr className="border-b border-white/[0.07] text-ink-mute"><th className="px-2 py-1.5 text-left font-normal">n</th><th className="px-2 py-1.5 font-normal">Simpson Eₜ</th><th className="px-2 py-1.5 font-normal">ratio</th><th className="px-2 py-1.5 font-normal">trapezium Eₜ</th></tr></thead>
+              <thead><tr className="border-b border-ink/[0.07] text-ink-mute"><th className="px-2 py-1.5 text-left font-normal">n</th><th className="px-2 py-1.5 font-normal">Simpson Eₜ</th><th className="px-2 py-1.5 font-normal">ratio</th><th className="px-2 py-1.5 font-normal">trapezium Eₜ</th></tr></thead>
               <tbody>
                 {doubling.map((r, i) => {
                   const E = F.exact - r.I;
                   const ratio = i ? (F.exact - doubling[i - 1].I) / E : NaN;
                   return (
-                    <tr key={r.m} className={`border-b border-white/[0.04] ${r.m === n ? 'bg-accent/[0.08]' : ''}`}>
+                    <tr key={r.m} className={`border-b border-ink/[0.04] ${r.m === n ? 'bg-accent/[0.08]' : ''}`}>
                       <td className="px-2 py-1 text-left text-ink-mute">{r.m}</td>
                       <td className="px-2 py-1 text-accent">{fmt(E, 4)}</td>
                       <td className="px-2 py-1 text-ink-dim">{Number.isNaN(ratio) || !Number.isFinite(ratio) ? '—' : fmt(ratio, 3)}</td>
@@ -198,9 +198,9 @@ export function Simpson38Lab({ arg }: { arg: string }) {
       <CurvePlot F={F} layers={[pieces(F, xs, 2, 0, split.n1, ACC), pieces(F, xs, 3, split.n1, n, AU)]} xsDots={xs} />
       <div className="mt-3"><Readouts F={F} approx={mixed.I} label={split.n1 && split.n2 ? `mixed, n = ${n}` : split.n2 ? `3/8 rule, n = ${n}` : `1/3 rule, n = ${n}`} /></div>
       <div className="mt-3 grid gap-2 sm:grid-cols-3">
-        <div className="rounded-lg border border-white/[0.07] bg-bg/60 px-2.5 py-1.5 font-mono text-[12px]"><div className="text-[11px] text-ink-mute">I₁ (1/3 part)</div><span className="text-accent">{split.n1 ? fmt(mixed.I1, 7) : '—'}</span></div>
-        <div className="rounded-lg border border-white/[0.07] bg-bg/60 px-2.5 py-1.5 font-mono text-[12px]"><div className="text-[11px] text-ink-mute">I₂ (3/8 part)</div><span className="text-au">{split.n2 ? fmt(mixed.I2, 7) : '—'}</span></div>
-        <div className="rounded-lg border border-white/[0.07] bg-bg/60 px-2.5 py-1.5 font-mono text-[12px]"><div className="text-[11px] text-ink-mute">h = (b − a)/n</div><span className="text-ink">{fmt(mixed.h, 6)}</span></div>
+        <div className="rounded-lg border border-ink/[0.07] bg-bg/60 px-2.5 py-1.5 font-mono text-[12px]"><div className="text-[11px] text-ink-mute">I₁ (1/3 part)</div><span className="text-accent">{split.n1 ? fmt(mixed.I1, 7) : '—'}</span></div>
+        <div className="rounded-lg border border-ink/[0.07] bg-bg/60 px-2.5 py-1.5 font-mono text-[12px]"><div className="text-[11px] text-ink-mute">I₂ (3/8 part)</div><span className="text-au">{split.n2 ? fmt(mixed.I2, 7) : '—'}</span></div>
+        <div className="rounded-lg border border-ink/[0.07] bg-bg/60 px-2.5 py-1.5 font-mono text-[12px]"><div className="text-[11px] text-ink-mute">h = (b − a)/n</div><span className="text-ink">{fmt(mixed.h, 6)}</span></div>
       </div>
       <div className="mt-2 text-[12px] text-ink-dim">
         {pure13 !== null && <>All 1/3 with n = {n}: <span className="font-mono text-ink">{fmt(pure13, 7)}</span> (error {fmt(F.exact - pure13, 3)}). </>}

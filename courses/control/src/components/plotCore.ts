@@ -36,7 +36,7 @@ export function smoothRange(cur: Range | null, target: Range, k = 0.22): { r: Ra
   return { r: next, moving: true };
 }
 
-export function drawAxes(ctx: CanvasRenderingContext2D, f: PlotFrame, opts: { xLabel?: string; yLabel?: string; compact?: boolean } = {}) {
+export function drawAxes(ctx: CanvasRenderingContext2D, f: PlotFrame, opts: { xLabel?: string; xTitle?: string; compact?: boolean } = {}) {
   const { L, R, T, B, r, X, Y } = f;
   ctx.fillStyle = COLORS.bg;
   ctx.fillRect(0, 0, f.w, f.h);
@@ -55,14 +55,19 @@ export function drawAxes(ctx: CanvasRenderingContext2D, f: PlotFrame, opts: { xL
   }
   ctx.strokeStyle = COLORS.axis;
   ctx.beginPath();
-  ctx.moveTo(L + 0.5, T); ctx.lineTo(L + 0.5, B); ctx.lineTo(R, B + 0.5);
+  ctx.moveTo(L, B + 0.5); ctx.lineTo(R, B + 0.5);
   ctx.stroke();
   ctx.font = FONT.mono;
   ctx.fillStyle = COLORS.mute;
   ctx.textAlign = 'center';
-  for (let v = Math.ceil(r.x0 / xs) * xs; v <= r.x1 + 1e-9; v += xs) ctx.fillText(tickLabel(v, xs), X(v), B + 15);
+  for (let v = Math.ceil(r.x0 / xs) * xs; v <= r.x1 + 1e-9; v += xs) ctx.fillText(tickLabel(v, xs), X(v), B + 17);
   ctx.textAlign = 'right';
   for (let v = Math.ceil(r.y0 / ys) * ys; v <= r.y1 + 1e-9; v += ys) ctx.fillText(tickLabel(v, ys), L - 6, Y(v) + 3.5);
+  if (opts.xTitle) {
+    ctx.font = FONT.ui;
+    ctx.textAlign = 'center';
+    ctx.fillText(opts.xTitle, (L + R) / 2, B + 36);
+  }
   if (opts.xLabel) {
     ctx.font = FONT.mathSmall;
     ctx.fillStyle = COLORS.dim;
@@ -118,7 +123,7 @@ export function drawSeries(ctx: CanvasRenderingContext2D, f: PlotFrame, s: Serie
 }
 
 /** Fill between two series (same sample times), e.g. the error r(t) − y(t). */
-export function fillBetween(ctx: CanvasRenderingContext2D, f: PlotFrame, t: ArrayLike<number>, a: (i: number) => number, b: (i: number) => number, color: string, upTo = Infinity) {
+export function fillBetween(ctx: CanvasRenderingContext2D, f: PlotFrame, t: ArrayLike<number>, a: (i: number) => number, b: (i: number) => number, color: string | CanvasGradient, upTo = Infinity) {
   const { L, R, T, B, X, Y } = f;
   ctx.save();
   ctx.beginPath();
@@ -150,7 +155,7 @@ export function legend(ctx: CanvasRenderingContext2D, f: PlotFrame, items: { lab
     ctx.setLineDash(it.dash ? [5, 4] : []);
     ctx.beginPath(); ctx.moveTo(x, y); ctx.lineTo(x + 16, y); ctx.stroke();
     ctx.setLineDash([]);
-    ctx.fillStyle = rgba('#E6EDF3', 0.8);
+    ctx.fillStyle = rgba('rgb(var(--t-ink))', 0.8);
     ctx.textAlign = 'left';
     ctx.textBaseline = 'middle';
     ctx.fillText(it.label, x + 21, y + 0.5);

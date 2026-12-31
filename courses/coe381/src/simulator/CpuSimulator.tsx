@@ -118,7 +118,7 @@ export function CpuSimulator() {
       </div>
 
       <div className="contents sm:flex sm:flex-wrap sm:items-center sm:gap-2 sm:rounded-lg sm:border sm:border-line sm:bg-card sm:p-3">
-        <div className="sticky top-[57px] z-10 -mx-4 flex gap-2 border-y border-line bg-bg px-4 py-2 sm:contents">
+        <div className="sticky top-[57px] max-[860px]:top-[45px] z-10 -mx-4 flex gap-2 max-[380px]:gap-1 border-y border-line bg-bg px-4 py-2 sm:contents">
         <Button kind="main" onClick={() => { setRunning(false); step(); }} disabled={over}>Step</Button>
         <Button onClick={() => setRunning((r) => !r)} disabled={over} className="min-w-20">{running ? 'Pause' : 'Run'}</Button>
           <Button onClick={back} disabled={history.length < 2}>Back</Button>

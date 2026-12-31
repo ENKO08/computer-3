@@ -196,7 +196,7 @@ function Control({ pins, onChange }: { pins: ControlPins; onChange: (p: ControlP
         <Pin label="RD" activeLow value={pins.rd} active={pins.rd === 0} onChange={(rd) => onChange({ ...pins, rd })} />
         <Pin label="WR" activeLow value={pins.wr} active={pins.wr === 0} onChange={(wr) => onChange({ ...pins, wr })} />
       </div>
-      <p className={cx('mt-4 font-head text-3xl font-semibold first-letter:uppercase', bad ? 'text-alert' : r.op === 'idle' ? 'text-mute' : 'text-ctrl')} aria-live="polite">{r.op}</p>
+      <p className={cx('mt-4 font-head text-3xl font-semibold first-letter:', bad ? 'text-alert' : r.op === 'idle' ? 'text-mute' : 'text-ctrl')} aria-live="polite">{r.op}</p>
       <p className="mt-1 max-w-[65ch]">{r.detail}</p>
       <div className="scroll-x mt-4">
         <table className="w-full min-w-[420px] text-left">

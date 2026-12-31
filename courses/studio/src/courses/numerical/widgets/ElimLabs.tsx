@@ -51,7 +51,7 @@ export function EliminationLab({ arg }: { arg: string }) {
       foot="The multiplier for row i at step k is mᵢₖ = aᵢₖ/aₖₖ, the entry to be removed divided by the pivot. Naive elimination never switches rows, so a zero pivot stops it dead, even when the system has a perfectly good solution."
     >
       {S.edit && (
-        <div className="mb-3 rounded-lg border border-white/[0.07] bg-bg/50 p-3">
+        <div className="mb-3 rounded-lg border border-ink/[0.07] bg-bg/50 p-3">
           <Sub>Type your own coefficients and right-hand side</Sub>
           <SystemEditor A={S.edit.A} b={S.edit.b} onChange={(A, b) => S.setEdit({ A, b })} />
           {(!S.A || !S.b) && <div className="mt-2 text-[12px] text-co">Every box needs a number.</div>}
@@ -73,7 +73,7 @@ export function EliminationLab({ arg }: { arg: string }) {
               <Sub>Multipliers used so far</Sub>
               <div className="flex flex-wrap gap-1.5">
                 {mults.length ? mults.map((m, k) => (
-                  <span key={k} className="rounded-md border border-white/[0.08] bg-bg/60 px-2 py-1 font-mono text-[12px] text-ink">m<sub>{(m.i ?? 0) + 1}{m.k + 1}</sub> = {fmt(m.m ?? 0, 6)}</span>
+                  <span key={k} className="rounded-md border border-ink/[0.08] bg-bg/60 px-2 py-1 font-mono text-[12px] text-ink">m<sub>{(m.i ?? 0) + 1}{m.k + 1}</sub> = {fmt(m.m ?? 0, 6)}</span>
                 )) : <span className="text-[12px] text-ink-mute">none yet</span>}
               </div>
               <Sub>Unknowns</Sub>
@@ -135,7 +135,7 @@ export function ChopLab({ arg }: { arg: string }) {
             {(res.x ?? [NaN, NaN, NaN]).map((v, i) => {
               const off = Math.abs(v - exact[i]);
               return (
-                <div key={i} className="rounded-lg border border-white/[0.07] bg-bg/60 px-2.5 py-1.5">
+                <div key={i} className="rounded-lg border border-ink/[0.07] bg-bg/60 px-2.5 py-1.5">
                   <div className="text-[11px] text-ink-mute">x{i + 1} (true {fmt(exact[i], 6)})</div>
                   <div className={`font-mono text-[14px] ${off < 1e-6 ? 'text-mi' : off > 0.05 ? 'text-co' : 'text-au'}`}>{fmt(v, k ? k + 1 : 7)}</div>
                 </div>
@@ -146,12 +146,12 @@ export function ChopLab({ arg }: { arg: string }) {
         </div>
         <div className="min-w-0">
           <Sub>Largest error |x − x_exact| for each number of digits</Sub>
-          <div className="overflow-x-auto rounded-lg border border-white/[0.07]">
+          <div className="overflow-x-auto rounded-lg border border-ink/[0.07]">
             <table className="w-full text-right font-mono text-[12px]">
-              <thead><tr className="border-b border-white/[0.07] text-ink-mute"><th className="px-2 py-1.5 text-left font-normal">digits</th><th className="px-2 py-1.5 font-normal">naive</th><th className="px-2 py-1.5 font-normal">partial pivoting</th></tr></thead>
+              <thead><tr className="border-b border-ink/[0.07] text-ink-mute"><th className="px-2 py-1.5 text-left font-normal">digits</th><th className="px-2 py-1.5 font-normal">naive</th><th className="px-2 py-1.5 font-normal">partial pivoting</th></tr></thead>
               <tbody>
                 {table.map((r) => (
-                  <tr key={r.d} className={`border-b border-white/[0.04] ${String(r.d) === digits ? 'bg-accent/[0.08]' : ''}`}>
+                  <tr key={r.d} className={`border-b border-ink/[0.04] ${String(r.d) === digits ? 'bg-accent/[0.08]' : ''}`}>
                     <td className="px-2 py-1 text-left text-ink-mute">{r.d}</td>
                     <td className={`px-2 py-1 ${err(r.naive) > 0.01 ? 'text-co' : 'text-ink'}`}>{fmt(err(r.naive), 3)}</td>
                     <td className={`px-2 py-1 ${err(r.piv) > 0.01 ? 'text-co' : 'text-mi'}`}>{fmt(err(r.piv), 3)}</td>
@@ -217,7 +217,7 @@ export function PivotLab({ arg }: { arg: string }) {
         </div>
         <div className="flex flex-col gap-2">
           <Sub>Determinant from the pivots</Sub>
-          <div className="rounded-lg border border-white/[0.07] bg-bg/60 p-2.5 font-mono text-[12.5px] leading-relaxed">
+          <div className="rounded-lg border border-ink/[0.07] bg-bg/60 p-2.5 font-mono text-[12.5px] leading-relaxed">
             <div className="text-ink-dim">row switches so far: <span className="text-au">{swapsSoFar}</span></div>
             {done ? (
               <div className="text-ink">det A = (−1)<sup>{res.swaps}</sup> × {st.A.map((r, i) => fmt(r[i], 6)).join(' × ')} = <span className="text-accent">{fmt((res.swaps % 2 ? -1 : 1) * diag, 6)}</span></div>

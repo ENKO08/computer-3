@@ -52,7 +52,7 @@ export function SampleSpace({ arg = '' }: { arg?: string }) {
         <div>
           <div className="mb-1 text-center text-[11px] text-ink-mute">second die →</div>
           <div className="flex gap-1">
-            <div className="flex w-4 items-center justify-center"><span className="-rotate-90 whitespace-nowrap text-[11px] text-ink-mute">first die →</span></div>
+            <div className="flex w-4 items-center justify-center"><span className="-rotate-90 whitespace-nowrap text-[11px] text-ink-mute">first die</span></div>
             <div className="grid grid-cols-6 gap-1">
               {Array.from({ length: 36 }, (_, i) => {
                 const a = Math.floor(i / 6) + 1, b = (i % 6) + 1;
@@ -61,8 +61,8 @@ export function SampleSpace({ arg = '' }: { arg?: string }) {
                 const isLast = last && last[0] === a && last[1] === b;
                 return (
                   <button key={i} onClick={() => { setK(x); setRel('eq'); }} title={`(${a}, ${b}) → X = ${x}`}
-                    className={`flex h-9 w-9 flex-col items-center justify-center rounded-md border font-mono text-[12px] transition-colors sm:h-10 sm:w-10 ${on ? 'border-accent/70 bg-accent/20 text-accent' : 'border-white/10 bg-white/[0.03] text-ink-dim hover:border-white/25'} ${isLast ? 'ring-2 ring-cy/80' : ''}`}>
-                    <span className="text-[9px] leading-none text-ink-mute">{a},{b}</span>
+                    className={`flex h-9 w-9 flex-col items-center justify-center rounded-md border font-mono text-[12px] transition-colors sm:h-10 sm:w-10 ${on ? 'border-accent/70 bg-accent/20 text-accent' : 'border-ink/10 bg-ink/[0.03] text-ink-dim hover:border-ink/25'} ${isLast ? 'ring-2 ring-cy/80' : ''}`}>
+                    <span className="text-[9px] leading-none text-ink-mute dark:text-ink">{a},{b}</span>
                     <span className="leading-tight">{x}</span>
                   </button>
                 );
@@ -72,7 +72,7 @@ export function SampleSpace({ arg = '' }: { arg?: string }) {
           <div className="mt-3 flex flex-wrap items-center gap-1.5 text-[12px] text-ink-mute">
             <span>Event: X</span>
             <Seg size="sm" value={rel} onChange={setRel} options={(['eq', 'lt', 'le', 'gt', 'ge'] as Rel[]).map((r) => ({ v: r, label: REL[r].s }))} />
-            <select value={kk} onChange={(e) => setK(Number(e.target.value))} className="rounded-md border border-white/[0.12] bg-bg px-1.5 py-0.5 font-mono text-[12.5px] text-ink">
+            <select value={kk} onChange={(e) => setK(Number(e.target.value))} className="rounded-md border border-ink/[0.12] bg-bg px-1.5 py-0.5 font-mono text-[12.5px] text-ink">
               {values.map((v) => <option key={v} value={v}>{v}</option>)}
             </select>
           </div>
@@ -86,8 +86,8 @@ export function SampleSpace({ arg = '' }: { arg?: string }) {
           <Plot
             xr={[values[0] - 0.8, values[values.length - 1] + 0.8]} yr={[0, Math.max(maxP, ...freq) * 1.18]} h={220}
             xticks={values} ystep={maxP > 0.3 ? 0.1 : 0.05} xl="value of X" yl="probability"
-            bars={values.map((v, i) => ({ x: v, y: rolls.length ? freq[i] : pmfC[i] / 36, w: 0.62, color: hit(v) ? ACC : rolls.length ? CY : 'rgba(255,255,255,0.28)', opacity: rolls.length ? 0.55 : 0.85, label: rolls.length ? undefined : `${pmfC[i]}/36` }))}
-            dots={rolls.length ? values.map((v, i) => ({ x: v, y: pmfC[i] / 36, r: 4, color: hit(v) ? ACC : '#E6EDF3' })) : []}
+            bars={values.map((v, i) => ({ x: v, y: rolls.length ? freq[i] : pmfC[i] / 36, w: 0.62, color: hit(v) ? ACC : rolls.length ? CY : 'rgb(var(--t-ink) / 0.28)', opacity: rolls.length ? 0.55 : 0.85, label: rolls.length ? undefined : `${pmfC[i]}/36` }))}
+            dots={rolls.length ? values.map((v, i) => ({ x: v, y: pmfC[i] / 36, r: 4, color: hit(v) ? ACC : 'rgb(var(--t-ink))' })) : []}
             onPointer={(x, _y, kind) => { if (kind === 'down') { const v = values.reduce((b, c) => (Math.abs(c - x) < Math.abs(b - x) ? c : b), values[0]); setK(v); setRel('eq'); } }}
           />
           <div className="flex flex-wrap items-center gap-1.5">
@@ -95,7 +95,7 @@ export function SampleSpace({ arg = '' }: { arg?: string }) {
             <Btn onClick={() => roll(100)}>Roll 100</Btn>
             <Btn onClick={() => roll(1000)}>Roll 1000</Btn>
             {rolls.length > 0 && <Btn tone="quiet" onClick={() => { setRolls([]); setSeed((s) => s + 1); }}>{Icon.reset}Clear</Btn>}
-            <span className="ml-auto"><Legend items={rolls.length ? [{ c: CY, label: 'observed share', box: true }, { c: '#E6EDF3', label: 'exact PMF (dot)' }] : [{ c: 'rgba(255,255,255,0.28)', label: 'exact PMF', box: true }, { c: ACC, label: 'in the event', box: true }]} /></span>
+            <span className="ml-auto"><Legend items={rolls.length ? [{ c: CY, label: 'observed share', box: true }, { c: 'rgb(var(--t-ink))', label: 'exact PMF (dot)' }] : [{ c: 'rgb(var(--t-ink) / 0.28)', label: 'exact PMF', box: true }, { c: ACC, label: 'in the event', box: true }]} /></span>
           </div>
           {rolls.length > 0 && <p className="text-[12px] text-ink-mute">Observed share of the event: <span className="font-mono text-ink">{fmtP(rolls.filter(([a, b]) => hit(R.f(a, b))).length / rolls.length)}</span> against the exact {pf(nHit / 36)}.</p>}
         </div>
@@ -142,17 +142,17 @@ export function RvMap({ arg = '' }: { arg?: string }) {
       foot={<Inline text={`${M.note} Click a value to see which outcomes it collects.`} />}
     >
       <svg viewBox={`0 0 ${W} ${H}`} className="block w-full select-none" role="img" aria-label="outcomes mapped to values">
-        <text x={70} y={12} fontSize="10.5" fill="#7D8590" textAnchor="middle" letterSpacing="1.2">OUTCOME</text>
-        <text x={300} y={12} fontSize="10.5" fill="#7D8590" textAnchor="middle" letterSpacing="1.2">THE RULE X</text>
-        <text x={460} y={12} fontSize="10.5" fill="#7D8590" textAnchor="middle" letterSpacing="1.2">VALUE</text>
-        <text x={555} y={12} fontSize="10.5" fill="#7D8590" textAnchor="middle" letterSpacing="1.2">P(X = x)</text>
+        <text x={70} y={12} fontSize="10.5" fill="rgb(var(--t-mute))" textAnchor="middle" letterSpacing="1.2">OUTCOME</text>
+        <text x={300} y={12} fontSize="10.5" fill="rgb(var(--t-mute))" textAnchor="middle" letterSpacing="1.2">THE RULE X</text>
+        <text x={460} y={12} fontSize="10.5" fill="rgb(var(--t-mute))" textAnchor="middle" letterSpacing="1.2">VALUE</text>
+        <text x={555} y={12} fontSize="10.5" fill="rgb(var(--t-mute))" textAnchor="middle" letterSpacing="1.2">P(X = x)</text>
         {outs.map((o, i) => {
           const v = M.value(o), j = vals.indexOf(v);
           const on = sel === null || sel === v;
           return (
             <g key={o} opacity={on ? 1 : 0.25}>
-              <rect x={40} y={oy(i) - 11} width={60} height={22} rx={6} fill="#1A1F29" stroke={sel === v ? ACC : 'rgba(255,255,255,0.15)'} />
-              <text x={70} y={oy(i) + 4} fontSize="12.5" fill="#E6EDF3" textAnchor="middle" fontFamily="JetBrains Mono, monospace">{o}</text>
+              <rect x={40} y={oy(i) - 11} width={60} height={22} rx={6} fill="rgb(var(--t-raise))" stroke={sel === v ? ACC : 'rgb(var(--t-ink) / 0.15)'} />
+              <text x={70} y={oy(i) + 4} fontSize="12.5" fill="rgb(var(--t-ink))" textAnchor="middle" fontFamily="JetBrains Mono, monospace">{o}</text>
               <path d={`M100,${oy(i)} C260,${oy(i)} 300,${vy(j)} 432,${vy(j)}`} fill="none" stroke={sel === v ? ACC : DIM} strokeWidth={sel === v ? 2 : 1.2} />
             </g>
           );
@@ -161,10 +161,10 @@ export function RvMap({ arg = '' }: { arg?: string }) {
           const c = M.outcomes.filter((o) => M.value(o) === v).length;
           return (
             <g key={v} onClick={() => setSel(sel === v ? null : v)} style={{ cursor: 'pointer' }}>
-              <circle cx={446} cy={vy(j)} r={14} fill={sel === v ? 'rgb(var(--accent) / 0.2)' : '#1A1F29'} stroke={sel === v ? ACC : CY} />
-              <text x={446} y={vy(j) + 4} fontSize="12" fill="#E6EDF3" textAnchor="middle" fontFamily="JetBrains Mono, monospace">{v}</text>
+              <circle cx={446} cy={vy(j)} r={14} fill={sel === v ? 'rgb(var(--accent) / 0.2)' : 'rgb(var(--t-raise))'} stroke={sel === v ? ACC : CY} />
+              <text x={446} y={vy(j) + 4} fontSize="12" fill="rgb(var(--t-ink))" textAnchor="middle" fontFamily="JetBrains Mono, monospace">{v}</text>
               <rect x={490} y={vy(j) - 7} width={(c / n) * 160} height={14} rx={3} fill={sel === v ? ACC : CY} opacity={0.75} />
-              <text x={496 + (c / n) * 160} y={vy(j) + 4} fontSize="11.5" fill="#E6EDF3" fontFamily="JetBrains Mono, monospace">{c}/{n}</text>
+              <text x={496 + (c / n) * 160} y={vy(j) + 4} fontSize="11.5" fill="rgb(var(--t-ink))" fontFamily="JetBrains Mono, monospace">{c}/{n}</text>
             </g>
           );
         })}

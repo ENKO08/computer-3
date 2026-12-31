@@ -1,0 +1,55 @@
+/* Phones and small tablets, up to 860px wide. Wider screens keep the sidebar or the top bar and use none of this.
+   One floating bar of tabs at the bottom, rounded cards, stat tiles, pill links and targets of at least 44px. */
+.phone-only, nav.calm-tabs { display: none; }
+@media (max-width: 860px) {
+  .phone-only { display: revert; }
+  .phone-hide { display: none !important; }
+
+  nav.calm-tabs { position: fixed; z-index: 35; left: 50%; bottom: calc(12px + env(safe-area-inset-bottom)); display: flex; gap: 2px; width: min(calc(100% - 24px), 460px); margin: 0; padding: 6px; translate: -50% 0; border: 1px solid rgb(var(--t-line)); border-radius: 24px; background: rgb(var(--t-over)); box-shadow: 0 12px 28px -10px rgb(var(--t-shade) / .32), 0 2px 6px rgb(var(--t-shade) / .08); view-transition-name: calm-tabs; }
+  nav.calm-tabs :is(a, button) { flex: 1 1 0; min-width: 0; min-height: 52px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; margin: 0; padding: 0 2px; border: 0; border-radius: 18px; background: none; color: rgb(var(--t-dim)); font-family: Inter, system-ui, sans-serif; font-size: 11.5px; font-weight: 600; line-height: 1; letter-spacing: 0; text-decoration: none; white-space: nowrap; cursor: pointer; transition: background-color .2s ease-out, color .2s ease-out, scale .15s ease-out; }
+  nav.calm-tabs :is(a, button):active { scale: .95; }
+  nav.calm-tabs [aria-current] { background: rgb(var(--t-brand)); color: rgb(var(--t-on)); }
+  nav.calm-tabs :is(a, button):focus-visible { outline: 2px solid rgb(var(--t-deep)); outline-offset: 1px; }
+  nav.calm-tabs svg { width: 21px; height: 21px; flex: none; }
+  body:has(nav.calm-tabs) { padding-bottom: calc(92px + env(safe-area-inset-bottom)); }
+  /* step aside for the on-screen keyboard */
+  body:has(:is(textarea, input:not([type=range], [type=checkbox], [type=radio], [type=button])):focus) nav.calm-tabs { visibility: hidden; }
+
+  .tiles { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .tile { --c: var(--t-brand); display: flex; flex-direction: column; min-height: 124px; padding: 16px; border: 1px solid rgb(var(--t-line)); border-radius: 22px; background: rgb(var(--t-panel)); color: rgb(var(--t-ink)); text-decoration: none; transition: scale .15s ease-out; }
+  .tile:active, .phone-card:active { scale: .98; }
+  .tile b { font-size: 34px; font-weight: 600; line-height: 1; letter-spacing: -.03em; font-variant-numeric: tabular-nums; }
+  .tile small { margin-top: 6px; font-size: 13.5px; line-height: 1.35; color: rgb(var(--t-dim)); font-variant-numeric: tabular-nums; }
+  .tile i { display: block; height: 6px; margin-top: auto; border-radius: 9px; overflow: hidden; background: rgb(var(--t-track)); }
+  .tile i::before { content: ''; display: block; height: 100%; width: calc(var(--p, 0) * 100%); border-radius: 9px; background: rgb(var(--c)); }
+  .tile-gold { border-color: transparent; background: rgb(var(--t-goldtint)); --c: var(--t-gold); }
+
+  main details.stage { margin-bottom: 12px; padding: 0 16px; border: 1px solid rgb(var(--t-line)); border-radius: 22px; background: rgb(var(--t-panel)); overflow: hidden; }
+  main details.stage > .pb-7 { padding-bottom: 18px; }
+  main .stage .line { inset: auto -16px 0; height: 4px; }
+  main .stage .line i { height: 4px; }
+  .phone-cards { display: grid; gap: 12px; border: 0 !important; }
+  .phone-card { padding: 16px !important; border: 1px solid rgb(var(--t-line)) !important; border-radius: 22px; background: rgb(var(--t-panel)); }
+  .phone-card .phone-pills { margin-top: 10px; }
+  .phone-pills { display: flex; flex-wrap: wrap; gap: 8px !important; }
+  .phone-pills a, .chips a { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; padding: 0 16px !important; border-radius: 99px; background: rgb(var(--t-tint)); color: rgb(var(--t-ink)); font-size: 14.5px; font-weight: 600; text-decoration: none !important; white-space: nowrap; }
+  .phone-pills a:active, .chips a:active { scale: .96; }
+
+  /* one problem at a time: rounder answers, a taller button to press */
+  main .option { min-height: 64px; padding: 14px 20px; border-radius: 22px; }
+  main .push { min-height: 54px; border-radius: 18px; }
+  .play h1 { font-size: 1.7rem; line-height: 1.2; }
+  .play button, .wide-row button { min-height: 44px; }
+  .wide-row > * { flex: 1 1 100%; }
+  .wide-row button { min-height: 52px; border-radius: 18px; font-size: 15.5px; }
+
+  /* one row of pills that slides sideways, edge to edge */
+  .chips { display: flex; gap: 8px; margin: 16px -16px 0; padding: 2px 16px 6px; overflow-x: auto; scrollbar-width: none; scroll-snap-type: x proximity; scroll-padding: 16px; }
+  .chips::-webkit-scrollbar { display: none; }
+  .chips a { flex: none; border: 1px solid rgb(var(--t-line)); background: rgb(var(--t-panel)); color: rgb(var(--t-dim)); scroll-snap-align: start; }
+  .chips a[aria-current] { border-color: transparent; background: rgb(var(--t-brand)); color: rgb(var(--t-on)); }
+}
+@media (max-width: 380px) { nav.calm-tabs { gap: 0; padding: 5px; } nav.calm-tabs :is(a, button) { padding: 0; font-size: 10.5px; letter-spacing: -.01em; } }
+/* a phone held sideways: a slimmer bar, so the page keeps its height */
+@media (max-width: 860px) and (max-height: 480px) { nav.calm-tabs { padding: 4px; bottom: 6px; } nav.calm-tabs :is(a, button) { flex-direction: row; min-height: 44px; gap: 6px; } nav.calm-tabs svg { width: 18px; height: 18px; } body:has(nav.calm-tabs) { padding-bottom: 66px; } }
+@media (prefers-reduced-motion: reduce) { nav.calm-tabs :is(a, button), .tile { transition: none; } }

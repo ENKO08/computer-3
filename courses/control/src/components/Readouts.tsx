@@ -17,8 +17,8 @@ export function TFDisplay({ store, compact = false }: { store: SimStore; compact
     const L = `\\dfrac{${num === '1' ? '1' : num}}{${den}}`;
     return (
       <div className="space-y-1.5 text-[14px]">
-        <div className="overflow-x-auto"><Tex>{`L(s)=K\\,${L},\\quad K=${fmtTeX(s.K, 4)}`}</Tex></div>
-        {!compact && <div className="overflow-x-auto text-ink-dim"><Tex>{`T(s)=\\dfrac{K\\,N(s)}{D(s)+K\\,N(s)}=\\dfrac{${polyTeX(sys.T.num)}}{${polyTeX(sys.T.den)}}`}</Tex></div>}
+        <div className="overflow-x-auto overflow-y-hidden py-1"><Tex>{`L(s)=K\\,${L},\\quad K=${fmtTeX(s.K, 4)}`}</Tex></div>
+        {!compact && <div className="overflow-x-auto overflow-y-hidden py-1 text-ink-dim"><Tex>{`T(s)=\\dfrac{K\\,N(s)}{D(s)+K\\,N(s)}=\\dfrac{${polyTeX(sys.T.num)}}{${polyTeX(sys.T.den)}}`}</Tex></div>}
       </div>
     );
   }
@@ -26,8 +26,8 @@ export function TFDisplay({ store, compact = false }: { store: SimStore; compact
   const kTex = Math.abs(k - 1) < 1e-12 ? '' : fmtTeX(k, 4);
   return (
     <div className="space-y-1.5 text-[14px]">
-      <div className="overflow-x-auto"><Tex>{`T(s)=\\dfrac{${kTex}${num === '1' ? (kTex ? '' : '1') : num}}{${den}}`}</Tex></div>
-      {!compact && sys.poles.length > 0 && <div className="overflow-x-auto text-ink-dim"><Tex>{`=\\dfrac{${polyTeX(sys.T.num)}}{${polyTeX(sys.T.den)}}`}</Tex></div>}
+      <div className="overflow-x-auto overflow-y-hidden py-1"><Tex>{`T(s)=\\dfrac{${kTex}${num === '1' ? (kTex ? '' : '1') : num}}{${den}}`}</Tex></div>
+      {!compact && sys.poles.length > 0 && <div className="overflow-x-auto overflow-y-hidden py-1 text-ink-dim"><Tex>{`=\\dfrac{${polyTeX(sys.T.num)}}{${polyTeX(sys.T.den)}}`}</Tex></div>}
     </div>
   );
 }
@@ -65,48 +65,51 @@ export function Readouts({ store, layout = 'grid' }: { store: SimStore; layout?:
     : [];
 
   return (
-    <div className={layout === 'grid' ? 'grid items-start gap-3 md:grid-cols-2 xl:grid-cols-[1.15fr_1fr_1.25fr]' : 'space-y-3'}>
-      <Card title="System" right={<span className="font-mono text-[10.5px] text-ink-mute">{sys.step.method}</span>}>
-        <div className="space-y-3 px-3.5 py-3">
+    <div className={layout === 'grid' ? 'grid items-start gap-5 lg:grid-cols-2' : 'space-y-3'}>
+      <div className="min-w-0 space-y-5">
+      <Card title="Transfer function">
+        <div className="space-y-3 px-4 py-3">
           <TFDisplay store={store} />
           <div className="flex flex-wrap items-center gap-2">
             <StabilityBadge store={store} />
-            <span className="text-[12px] text-ink-mute">{st.lhp} LHP · {st.jw} on jω · {st.rhp} RHP</span>
+            <span className="text-[13px] text-ink-mute">{st.lhp} LHP, {st.jw} on jω, {st.rhp} RHP</span>
           </div>
-          <p className="text-[12.5px] leading-relaxed text-ink-dim">{st.reason}</p>
-          {sys.note && <p className="text-[12px] leading-relaxed text-au/90">{sys.note}</p>}
+          <p className="text-[14px] leading-relaxed text-ink-dim">{st.reason}</p>
+          {sys.note && <p className="text-[13px] leading-relaxed text-au/90">{sys.note}</p>}
         </div>
       </Card>
       <Card title="Poles and zeros">
-        <div className="max-h-64 space-y-1 overflow-y-auto px-3.5 py-2.5 font-mono text-[12px]">
-          {s.mode === 'locus' && <div className="pb-1 font-sans text-[11px] uppercase tracking-wider text-ink-mute">Closed-loop poles at K = {fmt(s.K, 4)}</div>}
+        <div className="max-h-64 space-y-1 overflow-y-auto px-4 py-2.5 text-[14px] tabular-nums">
+          {s.mode === 'locus' && <div className="pb-1 text-[13px] text-ink-mute">Closed-loop poles at K = {fmt(s.K, 4)}</div>}
           <RootList roots={sys.clPoles} kind="pole" />
           {s.mode === 'pz' && sys.zeros.length > 0 && <RootList roots={sys.zeros} kind="zero" />}
           {s.mode === 'locus' && (
             <>
-              <div className="pt-2 pb-1 font-sans text-[11px] uppercase tracking-wider text-ink-mute">Open loop</div>
+              <div className="pt-2 pb-1 text-[13px] text-ink-mute">Open loop</div>
               <RootList roots={sys.poles} kind="pole" muted />
               <RootList roots={sys.zeros} kind="zero" muted />
             </>
           )}
-          {!sys.clPoles.length && <div className="text-ink-mute">No poles — add one with the buttons above.</div>}
+          {!sys.clPoles.length && <div className="text-ink-mute">No poles. Add one with the buttons above.</div>}
         </div>
       </Card>
-      <Card title="Step-response specs" right={<span className="text-[10.5px] text-ink-mute">measured · formula</span>} className="md:col-span-2 xl:col-span-1">
+      </div>
+      <Card title="Measured against the formulas">
         {ok ? (
-          <table className="w-full text-[12.5px]">
+          <table className="w-full text-[14px] tabular-nums">
+            <thead><tr className="text-[13px] text-ink-mute"><th className="py-2 pl-4 text-left font-medium">Step response</th><th className="py-2 text-right font-medium">Measured</th><th className="py-2 pr-4 text-right font-medium">Formula</th></tr></thead>
             <tbody>
               {rows.map(([k, m, f, hint], i) => (
-                <tr key={i} className="border-t border-white/[0.04] first:border-0">
-                  <td className="py-1.5 pl-3.5 text-ink-dim">{k}</td>
-                  <td className="py-1.5 text-right font-mono text-au">{m}</td>
-                  <td className="py-1.5 pr-3.5 text-right font-mono text-cy/85" title={hint}>{f}</td>
+                <tr key={i} className="border-t border-ink/[0.06]">
+                  <td className="py-2 pl-4 text-ink-dim">{k}</td>
+                  <td className="py-2 text-right font-semibold text-ink">{m}</td>
+                  <td className="py-2 pr-4 text-right text-ink-dim" title={hint}>{f}</td>
                 </tr>
               ))}
             </tbody>
           </table>
         ) : (
-          <p className="px-3.5 py-3 text-[12.5px] leading-relaxed text-ink-dim">
+          <p className="px-4 py-3 text-[14px] leading-relaxed text-ink-dim">
             {st.kind === 'unstable'
               ? 'No steady state: an unstable response has no final value, so overshoot and settling time are undefined.'
               : st.kind === 'marginal'
@@ -115,7 +118,7 @@ export function Readouts({ store, layout = 'grid' }: { store: SimStore; layout?:
           </p>
         )}
         {ok && sp && (
-          <p className="border-t border-white/[0.06] px-3.5 py-2 text-[11.5px] leading-relaxed text-ink-mute">
+          <p className="border-t border-ink/[0.06] px-4 py-3 text-[13px] leading-relaxed text-ink-mute">
             Formula column uses the dominant pair: ζ = {fmt(sp.zeta, 3)}, ωn = {fmt(sp.wn, 3)}. It matches the measurement only for a pure second-order system; extra poles and zeros pull them apart.
           </p>
         )}

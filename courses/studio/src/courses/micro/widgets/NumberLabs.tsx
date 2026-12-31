@@ -116,7 +116,7 @@ export function RadixLab({ arg }: { arg: string }) {
 
 function Result({ label, value, tone = false }: { label: string; value: ReactNode; tone?: boolean }) {
   return (
-    <div className={`rounded-lg border px-3 py-2 ${tone ? 'border-accent/40 bg-accent/[0.07]' : 'border-white/[0.08] bg-bg/60'}`}>
+    <div className={`rounded-lg border px-3 py-2 ${tone ? 'border-accent/40 bg-accent/[0.07]' : 'border-ink/[0.08] bg-bg/60'}`}>
       <div className="text-[11px] text-ink-mute">{label}</div>
       <div className={`font-mono text-[15px] ${tone ? 'text-accent' : 'text-ink'}`}>{value}</div>
     </div>
@@ -187,7 +187,7 @@ export function DivideLab({ arg }: { arg: string }) {
                 <thead><tr className="text-[11px] text-ink-mute"><th className="py-1 text-left font-medium">divide</th><th className="text-right font-medium">quotient</th><th className="text-right font-medium">remainder</th></tr></thead>
                 <tbody className="font-mono">
                   {c.intSteps.map((st, i) => (
-                    <tr key={i} className={`border-t border-white/[0.06] ${i < intShown ? '' : 'opacity-0'}`}>
+                    <tr key={i} className={`border-t border-ink/[0.06] ${i < intShown ? '' : 'opacity-0'}`}>
                       <td className="py-1 text-ink-dim">{String(st.dividend)} ÷ {base}</td>
                       <td className="text-right text-ink">{String(st.quotient)}</td>
                       <td className="text-right"><span className={i === intShown - 1 && s.i <= nInt ? 'text-au' : 'text-accent'}>{dig(st.remainder)}</span></td>
@@ -206,7 +206,7 @@ export function DivideLab({ arg }: { arg: string }) {
                     {c.fracSteps.map((st, i) => {
                       const prod = mul(st.fraction, { num: B, den: 1n });
                       return (
-                        <tr key={i} className={`border-t border-white/[0.06] ${i < fracShown ? '' : 'opacity-0'}`}>
+                        <tr key={i} className={`border-t border-ink/[0.06] ${i < fracShown ? '' : 'opacity-0'}`}>
                           <td className="py-1 text-ink-dim">{decimalOf(st.fraction)} × {base}</td>
                           <td className="text-right text-ink">{decimalOf(prod)}</td>
                           <td className="text-right"><span className={i === fracShown - 1 ? 'text-au' : 'text-cy'}>{dig(st.digit)}</span></td>
@@ -354,7 +354,7 @@ function Digits({ groups, fracGroups, pick, tone, small = false }: { groups: { d
 function Bits({ bits, pad, side }: { bits: string; pad: number; side: 'left' | 'right' }) {
   const chars = [...bits];
   return (
-    <span className="inline-flex rounded-md border border-white/15 bg-white/[0.03] px-1 py-0.5 font-mono text-[14px]">
+    <span className="inline-flex rounded-md border border-ink/15 bg-ink/[0.03] px-1 py-0.5 font-mono text-[14px]">
       {chars.map((b, i) => {
         const isPad = side === 'left' ? i < pad : i >= chars.length - pad;
         return <span key={i} className={`w-[0.62rem] text-center ${isPad ? 'text-au' : 'text-ink'}`} title={isPad ? 'padding zero' : undefined}>{b}</span>;

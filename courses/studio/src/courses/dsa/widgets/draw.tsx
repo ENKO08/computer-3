@@ -4,18 +4,18 @@ import { ReactNode, useEffect, useRef, useState } from 'react';
 export type NodeTone = 'plain' | 'path' | 'at' | 'found' | 'new' | 'del' | 'succ' | 'copy' | 'ok' | 'dim' | 'swap' | 'cmp';
 
 const TONE: Record<NodeTone, { fill: string; stroke: string; text: string; w: number }> = {
-  plain: { fill: '#1A1F29', stroke: 'rgba(255,255,255,0.28)', text: '#E6EDF3', w: 1.6 },
-  dim: { fill: '#12161D', stroke: 'rgba(255,255,255,0.12)', text: '#7D8590', w: 1.2 },
-  path: { fill: 'rgb(var(--accent) / 0.10)', stroke: 'rgb(var(--accent) / 0.65)', text: '#E6EDF3', w: 1.8 },
-  at: { fill: 'rgb(var(--accent) / 0.28)', stroke: 'rgb(var(--accent))', text: '#FFFFFF', w: 2.6 },
-  cmp: { fill: 'rgb(var(--accent) / 0.22)', stroke: 'rgb(var(--accent))', text: '#FFFFFF', w: 2.4 },
-  found: { fill: 'rgba(131,193,103,0.25)', stroke: '#83C167', text: '#FFFFFF', w: 2.6 },
-  ok: { fill: 'rgba(131,193,103,0.16)', stroke: 'rgba(131,193,103,0.8)', text: '#E6EDF3', w: 1.8 },
-  new: { fill: 'rgba(131,193,103,0.25)', stroke: '#83C167', text: '#FFFFFF', w: 2.6 },
-  del: { fill: 'rgba(252,98,85,0.22)', stroke: '#FC6255', text: '#FFFFFF', w: 2.6 },
-  succ: { fill: 'rgba(240,198,116,0.22)', stroke: '#F0C674', text: '#FFFFFF', w: 2.4 },
-  copy: { fill: 'rgba(240,198,116,0.3)', stroke: '#F0C674', text: '#FFFFFF', w: 2.6 },
-  swap: { fill: 'rgba(240,198,116,0.28)', stroke: '#F0C674', text: '#FFFFFF', w: 2.6 },
+  plain: { fill: 'rgb(var(--t-raise))', stroke: 'rgb(var(--t-ink) / 0.28)', text: 'rgb(var(--t-ink))', w: 1.6 },
+  dim: { fill: 'rgb(var(--t-well))', stroke: 'rgb(var(--t-ink) / 0.12)', text: 'rgb(var(--t-mute))', w: 1.2 },
+  path: { fill: 'rgb(var(--accent) / 0.10)', stroke: 'rgb(var(--accent) / 0.65)', text: 'rgb(var(--t-ink))', w: 1.8 },
+  at: { fill: 'rgb(var(--accent) / 0.28)', stroke: 'rgb(var(--accent))', text: 'rgb(var(--t-ink))', w: 2.6 },
+  cmp: { fill: 'rgb(var(--accent) / 0.22)', stroke: 'rgb(var(--accent))', text: 'rgb(var(--t-ink))', w: 2.4 },
+  found: { fill: 'rgb(var(--t-mi) / 0.25)', stroke: 'rgb(var(--t-mi))', text: 'rgb(var(--t-ink))', w: 2.6 },
+  ok: { fill: 'rgb(var(--t-mi) / 0.16)', stroke: 'rgb(var(--t-mi) / 0.8)', text: 'rgb(var(--t-ink))', w: 1.8 },
+  new: { fill: 'rgb(var(--t-mi) / 0.25)', stroke: 'rgb(var(--t-mi))', text: 'rgb(var(--t-ink))', w: 2.6 },
+  del: { fill: 'rgb(var(--t-co) / 0.22)', stroke: 'rgb(var(--t-co))', text: 'rgb(var(--t-ink))', w: 2.6 },
+  succ: { fill: 'rgb(var(--t-au) / 0.22)', stroke: 'rgb(var(--t-au))', text: 'rgb(var(--t-ink))', w: 2.4 },
+  copy: { fill: 'rgb(var(--t-au) / 0.3)', stroke: 'rgb(var(--t-au))', text: 'rgb(var(--t-ink))', w: 2.6 },
+  swap: { fill: 'rgb(var(--t-au) / 0.28)', stroke: 'rgb(var(--t-au))', text: 'rgb(var(--t-ink))', w: 2.6 },
 };
 
 /** Smoothly move ids from their old to their new positions. */
@@ -77,13 +77,13 @@ export function TreeView({ nodes, ghost, colW = 50, rowH = 62, r = 17, minW = 32
           if (n.parent === undefined || n.parent === null || !pos.has(n.parent)) return null;
           const [x1, y1] = P(n.parent), [x2, y2] = P(n.id);
           const t = edgeTone?.(n.parent, n.id);
-          return <line key={`e${n.id}`} x1={x1} y1={y1} x2={x2} y2={y2} stroke={t === 'hot' ? 'rgb(var(--accent))' : t === 'dim' ? 'rgba(255,255,255,0.08)' : 'rgba(255,255,255,0.22)'} strokeWidth={t === 'hot' ? 2.6 : 1.6} />;
+          return <line key={`e${n.id}`} x1={x1} y1={y1} x2={x2} y2={y2} stroke={t === 'hot' ? 'rgb(var(--accent))' : t === 'dim' ? 'rgb(var(--t-ink) / 0.08)' : 'rgb(var(--t-ink) / 0.22)'} strokeWidth={t === 'hot' ? 2.6 : 1.6} />;
         })}
         {gp && gpos && (
           <g>
-            <line x1={gp[0]} y1={gp[1]} x2={gpos[0]} y2={gpos[1]} stroke="rgba(255,255,255,0.35)" strokeDasharray="4 4" />
-            <circle cx={gpos[0]} cy={gpos[1]} r={r} fill="none" stroke="#FC6255" strokeDasharray="4 3" strokeWidth={1.6} />
-            <text x={gpos[0]} y={gpos[1] + 4} textAnchor="middle" fontSize="11" fill="#FC6255">null</text>
+            <line x1={gp[0]} y1={gp[1]} x2={gpos[0]} y2={gpos[1]} stroke="rgb(var(--t-ink) / 0.35)" strokeDasharray="4 4" />
+            <circle cx={gpos[0]} cy={gpos[1]} r={r} fill="none" stroke="rgb(var(--t-co))" strokeDasharray="4 3" strokeWidth={1.6} />
+            <text x={gpos[0]} y={gpos[1] + 4} textAnchor="middle" fontSize="11" fill="rgb(var(--t-co))">null</text>
           </g>
         )}
         {nodes.map((n) => {
@@ -94,10 +94,11 @@ export function TreeView({ nodes, ghost, colW = 50, rowH = 62, r = 17, minW = 32
             <g key={`n${n.id}`} transform={`translate(${x} ${y})`}>
               {(n.tone === 'at' || n.tone === 'cmp') && <circle r={r + 5} fill="none" stroke="rgb(var(--accent))" strokeWidth={1.5} className="pulse-ring" />}
               <g className={n.tone === 'new' ? 'pop' : undefined}>
+                <circle r={long ? r + 4 : r} fill="rgb(var(--t-panel))" />
                 <circle r={long ? r + 4 : r} fill={t.fill} stroke={t.stroke} strokeWidth={t.w} />
                 <text y={4.5} textAnchor="middle" fontSize={long ? 11 : 13} fontWeight={600} fill={t.text} fontFamily="JetBrains Mono, monospace">{n.label}</text>
               </g>
-              {n.sub && <text y={r + (long ? 17 : 13)} textAnchor="middle" fontSize="9.5" fill="#7D8590" fontFamily="JetBrains Mono, monospace">{n.sub}</text>}
+              {n.sub && <text y={r + (long ? 17 : 13)} textAnchor="middle" fontSize="9.5" fill="rgb(var(--t-mute))" fontFamily="JetBrains Mono, monospace">{n.sub}</text>}
             </g>
           );
         })}
@@ -109,15 +110,15 @@ export function TreeView({ nodes, ghost, colW = 50, rowH = 62, r = 17, minW = 32
 
 export type CellTone = 'plain' | 'hl' | 'swap' | 'ok' | 'dim' | 'pivot' | 'found' | 'bad' | 'new' | 'range';
 const CELL: Record<CellTone, string> = {
-  plain: 'border-white/15 bg-[#1A1F29] text-ink',
-  hl: 'border-accent bg-accent/25 text-white shadow-[0_0_14px_-3px_rgb(var(--accent))]',
-  swap: 'border-au bg-au/25 text-white',
+  plain: 'border-ink/15 bg-bg-raise text-ink',
+  hl: 'border-accent bg-accent/25 text-ink',
+  swap: 'border-au bg-au/25 text-ink',
   ok: 'border-mi/70 bg-mi/15 text-ink',
-  dim: 'border-white/[0.07] bg-transparent text-ink-mute',
-  pivot: 'border-[#C9A6DA] bg-pu/30 text-white',
-  found: 'border-mi bg-mi/30 text-white shadow-[0_0_14px_-3px_#83C167]',
-  bad: 'border-co bg-co/20 text-white',
-  new: 'border-mi bg-mi/25 text-white',
+  dim: 'border-ink/[0.07] bg-transparent text-ink-mute',
+  pivot: 'border-pu bg-pu/30 text-ink',
+  found: 'border-mi bg-mi/30 text-ink',
+  bad: 'border-co bg-co/20 text-ink',
+  new: 'border-mi bg-mi/25 text-ink',
   range: 'border-accent/40 bg-accent/[0.07] text-ink',
 };
 

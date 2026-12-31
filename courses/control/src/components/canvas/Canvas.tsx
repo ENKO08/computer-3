@@ -1,4 +1,14 @@
 import { useEffect, useRef, CSSProperties, HTMLAttributes } from 'react';
+import { resolveColor } from './theme';
+
+/** Let fillStyle and strokeStyle take theme colours such as rgb(var(--t-ink) / 0.5). */
+function themed(ctx: CanvasRenderingContext2D) {
+  for (const key of ['fillStyle', 'strokeStyle'] as const) {
+    const own = Object.getOwnPropertyDescriptor(CanvasRenderingContext2D.prototype, key)!;
+    Object.defineProperty(ctx, key, { configurable: true, get: () => own.get!.call(ctx), set: (v) => own.set!.call(ctx, typeof v === 'string' ? resolveColor(v) : v) });
+  }
+  return ctx;
+}
 
 export type DrawFn = (ctx: CanvasRenderingContext2D, w: number, h: number, now: number) => boolean | void;
 
@@ -24,7 +34,7 @@ export function Canvas({ draw, subscribe, style, className, canvasRef, ...rest }
   useEffect(() => {
     const cv = ref.current!;
     if (canvasRef) canvasRef.current = cv;
-    const ctx = cv.getContext('2d')!;
+    const ctx = themed(cv.getContext('2d')!);
     let w = 0, h = 0, dpr = 1;
     let dirty = true, visible = true, raf = 0, alive = true, animating = false;
 
@@ -39,6 +49,7 @@ export function Canvas({ draw, subscribe, style, className, canvasRef, ...rest }
       kick();
     };
     const frame = (now: number) => {
+      cancelAnimationFrame(raf);
       raf = 0;
       if (!alive) return;
       if (visible && (dirty || animating)) {
@@ -55,6 +66,13 @@ export function Canvas({ draw, subscribe, style, className, canvasRef, ...rest }
       dirty = true;
       kick();
     };
+    // A theme change repaints at once, inside the change, so the drawing never lags behind the page.
+    const repaint = () => {
+      dirty = true;
+      frame(performance.now());
+      kick();
+    };
+    addEventListener('calm-theme', repaint);
     const ro = new ResizeObserver(resize);
     ro.observe(cv);
     const io = new IntersectionObserver((es) => {
@@ -70,6 +88,7 @@ export function Canvas({ draw, subscribe, style, className, canvasRef, ...rest }
     return () => {
       alive = false;
       cancelAnimationFrame(raf);
+      removeEventListener('calm-theme', repaint);
       ro.disconnect();
       io.disconnect();
       unsub();
