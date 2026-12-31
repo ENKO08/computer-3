@@ -1,4 +1,4 @@
-# CALM · Classical Control Systems
+# CALMA · Classical Control Systems
 
 An interactive companion to the Classical Control Systems lecture notes (Lectures 2–7, Unit 3 Stability,
 Root Locus Method, Introduction to Compensation). React + TypeScript + Tailwind CSS, with HTML5 Canvas
@@ -26,6 +26,10 @@ and SVG for every plot. Nothing is pre-drawn: every curve comes from the math en
   (for example `G1G2/(1+G1H1+G1G2)` or `1 - e^(-3t)(cos(4t) + 0.75 sin(4t))`), checked by evaluating both
   sides at random values; many have step-by-step solutions that open one step at a time. Plus 9 sandbox
   challenges validated live against the simulated response.
+- **MATLAB Lab** (`#matlab`, `#matlab-<example id>`): type G(s) and see its step response, root locus, Bode plot
+  or Nyquist plot drawn the way MATLAB draws them, or write a MATLAB script in the editor and run it. 26 examples
+  follow the lessons, and lessons with an example show a "Try it in MATLAB" card. The interpreter is shared with
+  Signals and Systems and lives in `../matlab/` (see its README).
 
 ## Code map
 
@@ -59,7 +63,8 @@ to a GitHub repository and turn on GitHub Pages for that folder.
 
 ## Notes
 
-- Bode plots are not included: the lecture notes do not cover frequency response.
+- The lessons and the simulator leave out Bode plots, because the lecture notes do not cover frequency
+  response. The MATLAB Lab can still draw them (`bode`, `margin`, `nyquist`).
 - Progress is stored in the browser's localStorage only.
 - Videos open on YouTube. When the site is hosted on its own (not inside the Claude viewer) they show
   thumbnails and can also play inline.

@@ -27,6 +27,9 @@ export function structure(C: CourseDef) {
   ok(new Set(tids).size === tids.length, `${C.key}: topic ids are unique`);
   const pids = C.problems.map((p) => p.id);
   ok(new Set(pids).size === pids.length, `${C.key}: problem ids are unique (${pids.filter((x, i) => pids.indexOf(x) !== i)})`);
+  // MATLAB Lab examples: each one names a real lesson, so its "Try it in MATLAB" card appears
+  for (const e of C.matlab?.examples ?? []) ok(ids.includes(e.lesson), `${C.key}: MATLAB example ${e.id} names lesson "${e.lesson}", which exists`);
+  if (C.matlab) ok(C.matlab.examples.length > 0, `${C.key}: the MATLAB Lab has examples`);
   for (const l of C.lessons) {
     ok(C.parts.some((p) => p.n === l.part), `${l.id}: part ${l.part} exists`);
     for (const p of l.prereq ?? []) ok(ids.includes(p) && ids.indexOf(p) < ids.indexOf(l.id), `${l.id}: prerequisite ${p} exists and comes earlier`);

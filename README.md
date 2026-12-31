@@ -1,4 +1,4 @@
-# CALM
+# CALMA
 
 Study tools for seven courses in one site. Each course has lessons that follow its notes, interactive
 visuals or simulators, exam-style questions with worked solutions, and a study roadmap. Progress is saved
@@ -12,9 +12,13 @@ in the student's browser.
 | MATH 351 Numerical Analysis | pink `#FF7EB6` | lessons in `courses/studio/`, practice CBE in `courses/math351/` | studio kit; CBE: plain HTML and JavaScript |
 | COE 363 Data Structures and Algorithms | orange `#FF9B4A` | `courses/studio/` | studio kit |
 | STAT 392 Probability and Statistics | yellow `#EBD14E` | `courses/studio/` | studio kit |
-| COE 371 Microelectronics | purple `#C297FF` | `courses/coe371/` | Vite 5, React 18, Tailwind 3 |
+| COE 371 Linear Electronics | purple `#C297FF` | `courses/coe371/` | Vite 5, React 18, Tailwind 3 |
 
 The home page is `hub/index.html` (plain HTML).
+
+Signals and Systems and Classical Control Systems also have a **MATLAB Lab** (`#matlab` in each course): students
+type a function or a MATLAB script and see the figure as MATLAB draws it. It is a MATLAB-syntax interpreter that
+runs in the browser, shared by both courses from `courses/matlab/` (see its README).
 
 ## Run it on your computer
 
@@ -35,17 +39,19 @@ To work on one app, go into its folder and use its own scripts, for example
 - The apps use different versions of Vite, React and Tailwind, so each one installs and builds on its own.
 - `courses/studio/` is one Vite project that builds five courses from a shared kit (lesson pages, study
   roadmap, visuals page, Mastery Lab). See its README.
+- `courses/matlab/` has no build of its own: `courses/studio/` (for TE 385) and `courses/control/` both compile it
+  with their own React, and its tests run inside `courses/studio`'s `npm test`.
 - `scripts/build.mjs` builds everything and lays it out like this:
 
   ```
-  dist/index.html            CALM home page
+  dist/index.html            CALMA home page
   dist/control/              Classical Control Systems
   dist/te385/                TE 385 lessons;  dist/te385/trainer/   the TE 385 trainer
   dist/coe381/               COE 381 lessons; dist/coe381/trainer/  the COE 381 trainer
   dist/math351/              MATH 351 lessons; dist/math351/cbe/    the practice CBE
   dist/coe363/               COE 363 Data Structures and Algorithms
   dist/stat392/              STAT 392 Probability and Statistics
-  dist/coe371/               COE 371 Microelectronics
+  dist/coe371/               COE 371 Linear Electronics
   dist/shared/               code and fonts shared by the studio courses
   ```
 
@@ -61,7 +67,7 @@ To work on one app, go into its folder and use its own scripts, for example
 
 ## The standalone COE371 site
 
-The Microelectronics course can also be built on its own, without the CALM links, as the separate COE371 site:
+The Linear Electronics course can also be built on its own, without the CALMA links, as the separate COE371 site:
 
 ```
 cd courses/coe371

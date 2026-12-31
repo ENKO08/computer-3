@@ -1,6 +1,6 @@
 // The study roadmap on the course home: how to work through a lesson, then the route through the
 // seven parts with a practice checkpoint after each, then exam readiness. Same layout as the other
-// CALM courses, in this course's cyan accent.
+// CALMA courses, in this course's cyan accent.
 import type { ReactNode } from 'react';
 import { LESSONS, PARTS } from '../lessons';
 import { useStore } from '../store/createStore';

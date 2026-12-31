@@ -1,4 +1,4 @@
-/** The CALM mark: a step response that overshoots, rings, and settles. */
+/** The CALMA mark: a step response that overshoots, rings, and settles. */
 export function CalmMark({ className = 'h-7 w-7' }: { className?: string }) {
   return (
     <svg viewBox="0 0 32 32" className={className} aria-hidden="true">

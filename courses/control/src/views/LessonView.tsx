@@ -1,4 +1,6 @@
 import { useEffect } from 'react';
+import { MatlabCard } from '../../../matlab/ui/LessonCard';
+import { CONTROL_EXAMPLES } from '../../../matlab/examples/control';
 import { LESSONS, PARTS, lessonById } from '../lessons';
 import { Rich, RichContext, Inline } from '../components/Rich';
 import { WatchNext } from '../components/WatchNext';
@@ -15,7 +17,7 @@ import { TOPICS } from '../lab/problems';
 export function LessonView({ id }: { id: string }) {
   const lesson = lessonById(id);
   const prog = useStore(progress, (p) => p.lessons);
-  useEffect(() => { document.title = lesson ? `${lesson.title} · CALM` : 'Classical Control Systems · CALM'; }, [lesson]);
+  useEffect(() => { document.title = lesson ? `${lesson.title} · CALMA` : 'Classical Control Systems · CALMA'; }, [lesson]);
   if (!lesson) return <div className="mx-auto max-w-3xl px-5 py-20 text-ink-dim">Lesson not found. <a className="text-cy" href="#home">Back to the course map</a></div>;
   const idx = LESSONS.findIndex((l) => l.id === id);
   const prev = LESSONS[idx - 1], next = LESSONS[idx + 1];
@@ -91,6 +93,7 @@ export function LessonView({ id }: { id: string }) {
           <RichContext.Provider value={{ widget: renderWidget, sim }}>
             <Rich key={lesson.id} src={lesson.body} className="text-[15.5px]" />
           </RichContext.Provider>
+          <MatlabCard examples={CONTROL_EXAMPLES.filter((e) => e.lesson === lesson.id)} />
           <WatchNext id={lesson.id} />
           <div className="mt-12 rounded-xl border border-white/[0.08] bg-bg-panel p-4">
             <div className="flex flex-wrap items-center gap-3">

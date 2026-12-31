@@ -9,7 +9,7 @@ import { Icon } from '../components/ui';
 export function VisualsView() {
   const course = C();
   const prog = useStore(progress, (p) => p.lessons);
-  useEffect(() => { document.title = `Interactive visuals · ${course.short} · CALM`; }, [course]);
+  useEffect(() => { document.title = `Interactive visuals · ${course.short} · CALMA`; }, [course]);
   const withVisual = course.lessons.filter((l) => l.visual);
   return (
     <div className="mx-auto max-w-[1240px] px-5 pb-24 pt-8">
@@ -41,7 +41,7 @@ export function VisualsView() {
 export function VisualPage({ id }: { id: string }) {
   const course = C();
   const l = lessonById(id);
-  useEffect(() => { document.title = l?.visual ? `${l.visual.title} · ${course.short} · CALM` : course.name; }, [l, course]);
+  useEffect(() => { document.title = l?.visual ? `${l.visual.title} · ${course.short} · CALMA` : course.name; }, [l, course]);
   if (!l?.visual) return <div className="mx-auto max-w-3xl px-5 py-20 text-ink-dim">Visual not found. <a className="text-accent" href="#visuals">All visuals</a></div>;
   const list = course.lessons.filter((x) => x.visual);
   const k = list.indexOf(l);

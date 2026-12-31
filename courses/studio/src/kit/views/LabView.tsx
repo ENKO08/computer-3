@@ -21,7 +21,7 @@ export function LabView({ topic }: { topic?: string }) {
   const t = TOPICS.find((x) => x.id === topic)?.id ?? 'all';
   const [level, setLevel] = useState<Level>('all');
   const [from, setFrom] = useState('all');
-  useEffect(() => { document.title = `Mastery Lab · ${course.short} · CALM`; }, [course]);
+  useEffect(() => { document.title = `Mastery Lab · ${course.short} · CALMA`; }, [course]);
   const sources = course.sources ?? [];
   const fromMatch = sources.find((x) => x.label === from)?.match;
   const inTopic = PROBLEMS.filter((p) => t === 'all' || p.topic === t);

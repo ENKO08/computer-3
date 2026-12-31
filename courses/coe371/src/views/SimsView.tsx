@@ -10,7 +10,7 @@ const ACCENT = ['', 'text-cy', 'text-au', 'text-co', 'text-mi', 'text-[#C9A6DA]'
 
 /** All eighteen simulators, grouped like the course map. */
 export function SimsView() {
-  useEffect(() => { document.title = `Simulators · Microelectronics · ${COURSE.site}`; }, []);
+  useEffect(() => { document.title = `Simulators · Linear Electronics · ${COURSE.site}`; }, []);
   return (
     <div className="mx-auto max-w-[1240px] px-4 pb-24 pt-8 lg:px-6">
       <h1 className="font-serif text-[2.2rem] text-ink">Simulators</h1>

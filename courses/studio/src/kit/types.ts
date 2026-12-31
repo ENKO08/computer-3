@@ -1,4 +1,5 @@
-// The shape of a CALM course built on the studio kit. One course per page; the entry file passes
+import type { LabExample } from '../../../matlab/ui/MatlabLab';
+// The shape of a CALMA course built on the studio kit. One course per page; the entry file passes
 // its CourseDef to mount(), and every view reads it through C().
 import type { ReactNode } from 'react';
 
@@ -114,6 +115,8 @@ export interface CourseDef {
   features: Feature[];
   /** how this course's exam questions usually look, for the roadmap's last stage (Rich inline) */
   examNote: string;
+  /** optional: a MATLAB Lab page with examples tied to the lessons */
+  matlab?: { kind: 'signals' | 'control'; examples: LabExample[] };
   /** optional: the documents the Lab's questions come from, as a "from" filter (matched anywhere in Problem.source) */
   sources?: { label: string; match: string }[];
 }

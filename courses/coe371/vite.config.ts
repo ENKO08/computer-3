@@ -7,10 +7,10 @@ const standaloneHtml: Plugin = {
   name: 'coe371-standalone-html',
   transformIndexHtml: (html) =>
     html
-      .replace(/<title>[^<]*<\/title>/, '<title>COE371 · Microelectronics</title>')
-      .replace(/(<meta property="og:title" content=")[^"]*/, '$1COE371 · Microelectronics')
+      .replace(/<title>[^<]*<\/title>/, '<title>COE371 · Linear Electronics</title>')
+      .replace(/(<meta property="og:title" content=")[^"]*/, '$1COE371 · Linear Electronics')
       .replace(/(<link rel="icon" href=")[^"]*/, `$1${CHIP_ICON}`)
-      .replace('>CALM</div>', '>COE371</div>'),
+      .replace('>CALMA</div>', '>COE371</div>'),
 };
 
 // Relative base so the built folder works from any host path (artifact, Vercel, GitHub Pages).

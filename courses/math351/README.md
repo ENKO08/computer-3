@@ -43,7 +43,7 @@ Open `index.html` in a browser. There is nothing to install or build, and it wor
 - The answers are in the files, so anyone who opens the page can find them. Use it for practice, not for a graded exam.
 - The notes that used to mention "your screenshots" now refer to "the copy of the 2022 paper", so the page reads right for every student.
 
-## In CALM
+## In CALMA
 
-On the CALM site this practice CBE is served at `math351/cbe/`, beside the MATH 351 lessons, which are
-built from `courses/studio/`. Its header links back to the lessons and to the CALM home page.
+On the CALMA site this practice CBE is served at `math351/cbe/`, beside the MATH 351 lessons, which are
+built from `courses/studio/`. Its header links back to the lessons and to the CALMA home page.

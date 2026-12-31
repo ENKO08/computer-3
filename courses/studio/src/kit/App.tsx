@@ -1,4 +1,4 @@
-import { useEffect } from 'react';
+import { Suspense, lazy, useEffect } from 'react';
 import { useHash } from './hooks';
 import { C } from './course';
 import { Home } from './views/Home';
@@ -9,6 +9,8 @@ import { useStore } from './store/createStore';
 import { progress } from './store/progress';
 import { CalmMark } from './components/CalmMark';
 import { Icon } from './components/ui';
+// the MATLAB Lab (engine and page) loads only when it is opened
+const MatlabLab = lazy(() => import('../../../matlab/ui/MatlabLab').then((m) => ({ default: m.MatlabLab })));
 
 function Header({ route }: { route: string }) {
   const course = C();
@@ -17,13 +19,14 @@ function Header({ route }: { route: string }) {
     { href: '#home', label: 'Roadmap', on: route === 'home' || route.startsWith('l-') },
     { href: '#visuals', label: 'Visuals', on: route === 'visuals' || route.startsWith('v-') },
     { href: '#lab', label: 'Mastery Lab', on: route.startsWith('lab') },
+    ...(course.matlab ? [{ href: '#matlab', label: 'MATLAB', on: route === 'matlab' || route.startsWith('matlab-') }] : []),
   ];
   return (
     <header className="sticky top-0 z-30 border-b border-white/[0.07] bg-bg/85 backdrop-blur-md">
       <div className="mx-auto flex h-14 max-w-[1500px] items-center gap-3 px-4 lg:px-6">
-        <a href="../index.html" className="flex items-center gap-2.5" title="CALM home — all courses">
+        <a href="../index.html" className="flex items-center gap-2.5" title="CALMA home — all courses">
           <CalmMark />
-          <span className="hidden font-serif text-[1.35rem] leading-none text-ink min-[480px]:inline">CALM</span>
+          <span className="hidden font-serif text-[1.35rem] leading-none text-ink min-[480px]:inline">CALMA</span>
         </a>
         <span className="hidden text-white/20 sm:inline">/</span>
         <a href="#home" className="flex min-w-0 items-center gap-2 text-[12.5px] text-ink-dim hover:text-ink">
@@ -56,13 +59,20 @@ export function App() {
   else if (route.startsWith('v-')) page = <VisualPage id={route.slice(2)} />;
   else if (route === 'lab') page = <LabView />;
   else if (route.startsWith('lab-')) page = <LabView topic={route.slice(4)} />;
+  else if (course.matlab && (route === 'matlab' || route.startsWith('matlab-'))) {
+    page = (
+      <Suspense fallback={<div className="mx-auto max-w-3xl px-5 py-20 text-ink-dim">Opening the MATLAB Lab…</div>}>
+        <MatlabLab kind={course.matlab.kind} courseName={course.name} examples={course.matlab.examples} lessons={course.lessons.map((l) => ({ id: l.id, title: l.nav }))} initial={route.startsWith('matlab-') ? route.slice(7) : null} />
+      </Suspense>
+    );
+  }
   else page = <Home />;
   return (
     <div className="min-h-screen">
       <Header route={route} />
-      <main key={route.startsWith('lab') ? 'lab' : route}>{page}</main>
+      <main key={route.startsWith('lab') ? 'lab' : route.startsWith('matlab') ? 'matlab' : route}>{page}</main>
       <footer className="border-t border-white/[0.06] px-4 py-8 text-center text-[12px] leading-relaxed text-ink-mute">
-        CALM · {course.name} ({course.code}) — interactive lessons that follow {course.follows}. Every visual is computed in your browser; progress is saved on this device only.{' '}
+        CALMA · {course.name} ({course.code}) — interactive lessons that follow {course.follows}. Every visual is computed in your browser; progress is saved on this device only.{' '}
         <a href="../index.html" className="text-accent hover:underline">All courses</a>
       </footer>
     </div>

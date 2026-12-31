@@ -1,3 +1,4 @@
+import { MatlabCard } from '../../../../matlab/ui/LessonCard';
 import { ReactNode, useEffect } from 'react';
 import { C, lessonById } from '../course';
 import { Rich, Inline, RichContext, widgetsIn } from '../components/Rich';
@@ -25,7 +26,7 @@ export function LessonView({ id }: { id: string }) {
   const { lessons: LESSONS, parts: PARTS, topics: TOPICS, problems: PROBLEMS } = course;
   const lesson = lessonById(id);
   const prog = useStore(progress, (p) => p);
-  useEffect(() => { document.title = lesson ? `${lesson.nav} · ${course.short} · CALM` : course.name; }, [lesson, course]);
+  useEffect(() => { document.title = lesson ? `${lesson.nav} · ${course.short} · CALMA` : course.name; }, [lesson, course]);
   if (!lesson) return <div className="mx-auto max-w-3xl px-5 py-20 text-ink-dim">Lesson not found. <a className="text-accent" href="#home">Back to the roadmap</a></div>;
   const idx = LESSONS.findIndex((l) => l.id === id);
   const prev = LESSONS[idx - 1], next = LESSONS[idx + 1];
@@ -134,6 +135,7 @@ export function LessonView({ id }: { id: string }) {
           <div className="mx-auto max-w-[780px]">
             <H2 id="worked" step={stepNo('worked')} sub="Exam style. Work each part on paper, then open its solution.">Worked example</H2>
             <Rich src={lesson.worked} />
+            {course.matlab && <MatlabCard examples={course.matlab.examples.filter((e) => e.lesson === lesson.id)} />}
 
             {hasVideos && (
               <>

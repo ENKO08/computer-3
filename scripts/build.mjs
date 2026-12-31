@@ -1,10 +1,10 @@
-// Builds the whole CALM site into dist/:
-//   dist/index.html      the CALM home page (from hub/)
+// Builds the whole CALMA site into dist/:
+//   dist/index.html      the CALMA home page (from hub/)
 //   dist/control/        Classical Control Systems (Vite + React 18)
 //   dist/te385/          TE 385 Signals and Systems (Vite + React 19, one file)
 //   dist/coe381/         COE 381 Microprocessors (Vite + React 19, one file)
 //   dist/math351/        MATH 351 practice CBE (plain HTML, copied as it is)
-//   dist/coe371/         Microelectronics (Vite + React 18, same framework as control)
+//   dist/coe371/         Linear Electronics (Vite + React 18, same framework as control)
 //   dist/coe363/ …       the studio courses (one multi-page Vite build, see courses/studio):
 //                        coe363 DSA, stat392 P&S, and the lessons for te385, coe381 and math351,
 //                        with their shared code and fonts in dist/shared/
@@ -57,4 +57,4 @@ console.log('\nCourse sizes:', JSON.stringify(n));
 cpSync(join(root, 'hub'), out, { recursive: true });
 writeFileSync(join(out, 'index.html'), fillHub(readFileSync(join(root, 'hub', 'index.html'), 'utf8'), n));
 
-console.log(`\nCALM is ready in ${out}`);
+console.log(`\nCALMA is ready in ${out}`);

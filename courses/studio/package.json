@@ -3,7 +3,7 @@
   "private": true,
   "version": "1.0.0",
   "type": "module",
-  "description": "CALM course pages built on the shared studio kit: COE 363, STAT 392, TE 385, COE 381 and MATH 351",
+  "description": "CALMA course pages built on the shared studio kit: COE 363, STAT 392, TE 385, COE 381 and MATH 351",
   "scripts": {
     "dev": "vite",
     "build": "tsc --noEmit && vite build && node scripts/prune-fonts.mjs",

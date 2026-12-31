@@ -76,9 +76,9 @@ export function App() {
       <header className="sticky top-0 z-20 border-b border-line bg-card">
         <div className="mx-auto flex max-w-[1240px] items-center gap-x-3 px-4 sm:gap-x-6">
           <div className="flex shrink-0 items-center gap-2.5">
-            <a href="../../index.html" className="flex min-h-11 items-center gap-2 font-head text-lg font-semibold" title="CALM home: all courses" aria-label="CALM home: all courses">
+            <a href="../../index.html" className="flex min-h-11 items-center gap-2 font-head text-lg font-semibold" title="CALMA home: all courses" aria-label="CALMA home: all courses">
               <CalmMark className="h-7 w-7" />
-              <span className="hidden md:inline">CALM</span>
+              <span className="hidden md:inline">CALMA</span>
             </a>
             <span className="hidden text-mute md:inline" aria-hidden="true">/</span>
             <a href="../index.html" className="hidden font-head text-lg font-semibold hover:text-ctrl md:block" title="COE 381 lessons">COE 381</a>

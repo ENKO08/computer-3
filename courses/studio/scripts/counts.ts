@@ -1,4 +1,4 @@
-// Prints the size of every studio course that has an entry page, for the CALM home page.
+// Prints the size of every studio course that has an entry page, for the CALMA home page.
 import { readdirSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
