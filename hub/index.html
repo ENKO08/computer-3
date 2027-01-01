@@ -3,9 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>CALM | Study tools for seven courses</title>
-<meta name="description" content="CALM: interactive study tools for Classical Control Systems, TE 385 Signals and Systems, COE 381 Microprocessors, MATH 351 Numerical Analysis, COE 371 Microelectronics, COE 363 Data Structures and Algorithms and STAT 392 Probability and Statistics.">
-<meta property="og:title" content="CALM | Study tools for seven courses">
+<title>CALMA | Study tools for seven courses</title>
+<meta name="description" content="CALMA: interactive study tools for Classical Control Systems, TE 385 Signals and Systems, COE 381 Microprocessors, MATH 351 Numerical Analysis, COE 371 Linear Electronics, COE 363 Data Structures and Algorithms and STAT 392 Probability and Statistics.">
+<meta property="og:title" content="CALMA | Study tools for seven courses">
 <meta property="og:description" content="Lessons, labs, simulators and timed practice papers, with worked solutions."><meta name="color-scheme" content="light dark">
 <meta name="theme-color" content="#58C4DD">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230E1117'/%3E%3Cpath d='M5 22C7.5 6 10 6 12 16c1.6 6.5 3.4 6.5 5 0 1.1-3.8 2.4-3.8 3.5 0 .8 2.2 1.8 2.2 2.5 0' fill='none' stroke='%2358C4DD' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='M23 16h4.5' stroke='%23F0C674' stroke-width='2.4' stroke-linecap='round'/%3E%3C/svg%3E">
@@ -19,7 +19,7 @@ try { if (sessionStorage.getItem('calm-seen')) document.documentElement.classNam
 @font-face{font-family:Inter;font-style:normal;font-weight:400;font-display:swap;src:url(fonts/inter-latin-400-normal.woff2) format('woff2')}
 @font-face{font-family:Inter;font-style:normal;font-weight:600;font-display:swap;src:url(fonts/inter-latin-600-normal.woff2) format('woff2')}
 @font-face{font-family:Main;font-style:normal;font-weight:400;font-display:swap;src:url(fonts/KaTeX_Main-Regular.woff2) format('woff2')}
-/* Every colour comes from the CALM logo: cyan leads, gold highlights, near-black writes.
+/* Every colour comes from the CALMA logo: cyan leads, gold highlights, near-black writes.
    --deep is the logo cyan darkened until it is readable as text on white.
    Headings use the typeface the courses set their maths in.
    The --t-* values come from theme/theme.css, which holds the light and the dark set. */
@@ -125,7 +125,7 @@ html{scroll-padding-top:16px}.side{border:0;background:none;padding:12px 20px 4p
 <div class="app" id="top">
 
 <header class="side">
-  <a class="logo" href="#top"><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="0.5" y="0.5" width="31" height="31" rx="8" fill="rgb(var(--t-tile))"/><path d="M5 22C7.5 6 10 6 12 16c1.6 6.5 3.4 6.5 5 0 1.1-3.8 2.4-3.8 3.5 0 .8 2.2 1.8 2.2 2.5 0" fill="none" stroke="#58C4DD" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M23 16h4.5" stroke="#F0C674" stroke-width="2.4" stroke-linecap="round"/></svg>CALM</a>
+  <a class="logo" href="#top"><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="0.5" y="0.5" width="31" height="31" rx="8" fill="rgb(var(--t-tile))"/><path d="M5 22C7.5 6 10 6 12 16c1.6 6.5 3.4 6.5 5 0 1.1-3.8 2.4-3.8 3.5 0 .8 2.2 1.8 2.2 2.5 0" fill="none" stroke="#58C4DD" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M23 16h4.5" stroke="#F0C674" stroke-width="2.4" stroke-linecap="round"/></svg>CALMA</a>
   <theme-toggle></theme-toggle>
   <nav class="nav" aria-label="On this page">
     <a class="on" aria-current="page" href="#top"><svg class="i" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 4.5h5a2 2 0 0 1 2 2V17a2 2 0 0 0-2-1.5H3zM17 4.5h-5a2 2 0 0 0-2 2V17a2 2 0 0 1 2-1.5h5z"/></svg>Courses</a>
@@ -186,7 +186,7 @@ html{scroll-padding-top:16px}.side{border:0;background:none;padding:12px 20px 4p
     <a class="card" data-key="coe371" data-theme="cyan" data-topics="COE 371 Op amps, semiconductors, diodes, MOSFETs and BJTs, transistor amplifiers and CMOS logic, in Sedra &amp; Smith’s order, with a live simulator in every lesson." href="coe371/index.html">
       <span class="obj"><img src="objects/coe371.webp" width="560" height="560" alt="" decoding="async"></span>
       <span class="front" aria-hidden="true"><svg class="folder" viewBox="0 0 320 440"><use href="#folder"/></svg><b class="num">07</b><svg class="arrow" viewBox="0 0 24 24"><path d="M6 18L18 6M8 6h10v10"/></svg></span>
-      <span class="in"><h3>Microelectronics</h3><span class="what">COE 371. Op amps, diodes, transistors and CMOS.</span><span class="vh"> <span data-n="coe371.lessons">0</span> lessons, <span data-n="coe371.problems">0</span> problems</span><span class="bar" hidden><i></i></span></span>
+      <span class="in"><h3>Linear Electronics</h3><span class="what">COE 371. Op amps, diodes, transistors and CMOS.</span><span class="vh"> <span data-n="coe371.lessons">0</span> lessons, <span data-n="coe371.problems">0</span> problems</span><span class="bar" hidden><i></i></span></span>
     </a>
   </div>
   <p class="none" id="none" role="status" hidden>No course covers that. Try a topic such as “Fourier” or “heaps”.</p>
@@ -203,10 +203,12 @@ html{scroll-padding-top:16px}.side{border:0;background:none;padding:12px 20px 4p
     <h2>Practice tools</h2>
     <ul class="tools">
       <li><a href="control/index.html#sim"><b>Pole–zero simulator</b><small>Classical Control</small></a></li>
+      <li><a href="control/index.html#matlab"><b>MATLAB Lab for control</b><small><span data-n="control.matlab">0</span> examples, runs in the browser</small></a></li>
+      <li><a href="te385/index.html#matlab"><b>MATLAB Lab for signals</b><small><span data-n="te385.matlab">0</span> examples, runs in the browser</small></a></li>
       <li><a href="te385/trainer/index.html"><b>Signals trainer</b><small>Timed exams from <span data-n="te385.questions">0</span> questions</small></a></li>
       <li><a href="coe381/trainer/index.html"><b>CPU simulator and trainer</b><small>Timed exams from <span data-n="coe381.questions">0</span> questions</small></a></li>
       <li><a href="math351/cbe/index.html"><b>Numerical Analysis CBE</b><small><span data-n="math351.papers">0</span> timed papers, <span data-n="math351.questions">0</span> questions</small></a></li>
-      <li><a href="coe371/index.html#sims"><b>Device simulators</b><small><span data-n="coe371.sims">0</span> for Microelectronics</small></a></li>
+      <li><a href="coe371/index.html#sims"><b>Device simulators</b><small><span data-n="coe371.sims">0</span> for Linear Electronics</small></a></li>
     </ul>
   </section>
 </aside>

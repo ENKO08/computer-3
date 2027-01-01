@@ -26,12 +26,12 @@ function Brand() {
   }
   return (
     <>
-      <a href="../index.html" className="flex items-center gap-2.5" title="CALM home: all courses">
+      <a href="../index.html" className="flex items-center gap-2.5" title="CALMA home: all courses">
         <CalmMark />
         <span className="hidden font-serif text-[1.35rem] leading-none text-ink min-[420px]:inline">CALMA</span>
       </a>
       <span className="text-ink/20">/</span>
-      <a href="#home" className="flex min-h-11 items-center gap-2 whitespace-nowrap text-[14.5px] text-ink-dim hover:text-ink min-[861px]:text-[12.5px]"><span className="font-semibold text-ink">Microelectronics</span><span className="hidden xl:inline">COE 371</span></a>
+      <a href="#home" className="flex min-h-11 items-center gap-2 whitespace-nowrap text-[14.5px] text-ink-dim hover:text-ink min-[861px]:text-[12.5px]"><span className="font-semibold text-ink">Linear Electronics</span><span className="hidden xl:inline">COE 371</span></a>
     </>
   );
 }

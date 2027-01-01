@@ -10,12 +10,19 @@ import { LESSONS } from './lessons';
 import { CalmMark } from './components/CalmMark';
 import { Shell } from './components/Shell';
 import { Icon } from './components/ui';
+import { CONTROL_EXAMPLES } from '../../matlab/examples/control';
+// the MATLAB Lab (engine and page) loads only when it is opened
+const MatlabLab = lazy(() => import('../../matlab/ui/MatlabLab').then((m) => ({ default: m.MatlabLab })));
+
+/** a plotted peak, for the MATLAB Lab */
+const MatlabIcon = <svg viewBox="0 0 16 16" className="h-3.5 w-3.5" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinejoin="round" strokeLinecap="round" aria-hidden="true"><path d="M1.5 12.5L5 7.5l3 2.5 3.5-7 3 9.5z" /></svg>;
 
 /** The course's own pages, for the top bar and the sidebar. */
 const navFor = (route: string) => [
   { href: '#home', label: 'Roadmap', icon: Icon.flag, on: route === 'home' || route.startsWith('l-') },
   { href: '#sim', label: 'Simulator', icon: Icon.sim, on: route === 'sim' },
   { href: '#lab', label: 'Mastery Lab', icon: Icon.target, on: route.startsWith('lab') || route.startsWith('p-') || route === 'challenges' || route.startsWith('ch-') },
+  { href: '#matlab', label: 'MATLAB', icon: MatlabIcon, on: route === 'matlab' || route.startsWith('matlab-') },
 ];
 
 function Header({ route }: { route: string }) {
@@ -24,7 +31,7 @@ function Header({ route }: { route: string }) {
   return (
     <header className="sticky top-0 z-30 border-b xl:hidden border-ink/[0.07] bg-bg/85 backdrop-blur-md">
       <div className="top-bar mx-auto flex h-14 max-w-[1500px] items-center gap-4 px-4 lg:px-6">
-        <a href="../index.html" className="flex items-center gap-2.5" title="CALM home: all courses">
+        <a href="../index.html" className="flex items-center gap-2.5" title="CALMA home: all courses">
           <CalmMark />
           <span className="hidden font-serif text-[1.35rem] leading-none text-ink min-[420px]:inline">CALMA</span>
         </a>

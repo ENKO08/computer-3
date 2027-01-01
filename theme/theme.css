@@ -1,4 +1,4 @@
-/* CALM colours for both themes. Every page gets this file and theme.js inside its <head>.
+/* CALMA colours for both themes. Every page gets this file and theme.js inside its <head>.
    Values are "r g b", so any of them can take an opacity: rgb(var(--t-ink) / 0.5).
    The light values are the original design; the dark ones are picked by hand from the same cyan, gold and ink. */
 :root {

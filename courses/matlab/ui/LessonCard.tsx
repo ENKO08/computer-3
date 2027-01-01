@@ -14,7 +14,7 @@ export function MatlabCard({ examples }: { examples: LabExample[] }) {
       </div>
       <div className="grid gap-2 sm:grid-cols-2">
         {examples.map((e) => (
-          <a key={e.id} href={`#matlab-${e.id}`} className="group rounded-lg border border-white/[0.08] bg-bg/60 px-3.5 py-2.5 transition-colors hover:border-accent/40">
+          <a key={e.id} href={`#matlab-${e.id}`} className="group rounded-lg border border-ink/[0.08] bg-bg/60 px-3.5 py-2.5 transition-colors hover:border-accent/40">
             <span className="block text-[13.5px] font-semibold text-ink group-hover:text-accent">{e.title}</span>
             <span className="mt-0.5 block text-[12.5px] leading-snug text-ink-dim">{e.blurb}</span>
             <span className="mt-1.5 block text-[11.5px] font-semibold uppercase tracking-[0.1em] text-accent/80 group-hover:text-accent">Open in the MATLAB Lab →</span>

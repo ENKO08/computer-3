@@ -1,4 +1,4 @@
-// Light and dark theme for every CALM page. Runs in the <head>, before anything is painted.
+// Light and dark theme for every CALMA page. Runs in the <head>, before anything is painted.
 // The first visit follows the device; pressing the button saves a choice in localStorage.
 (function () {
   var KEY = 'calm-theme', DARK_BAR = '#11151B';

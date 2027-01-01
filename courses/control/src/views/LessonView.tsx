@@ -17,7 +17,7 @@ import { TOPICS } from '../lab/problems';
 export function LessonView({ id }: { id: string }) {
   const lesson = lessonById(id);
   const prog = useStore(progress, (p) => p.lessons);
-  useEffect(() => { document.title = lesson ? `${lesson.title} | CALM` : 'Classical Control Systems | CALM'; }, [lesson]);
+  useEffect(() => { document.title = lesson ? `${lesson.title} | CALMA` : 'Classical Control Systems | CALMA'; }, [lesson]);
   if (!lesson) return <div className="mx-auto max-w-3xl px-5 py-20 text-ink-dim">Lesson not found. <a className="text-cy" href="#home">Back to the course map</a></div>;
   const idx = LESSONS.findIndex((l) => l.id === id);
   const prev = LESSONS[idx - 1], next = LESSONS[idx + 1];

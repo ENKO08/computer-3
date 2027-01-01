@@ -54,7 +54,7 @@ for (const p of PAGES) {
   <body>
     <div id="root">
       <div style="min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;background:rgb(var(--t-bg));color:rgb(var(--t-ink));font-family:system-ui,sans-serif;text-align:center;padding:24px">
-        <div style="font:400 40px Georgia,serif">CALM</div>
+        <div style="font:400 40px Georgia,serif">CALMA</div>
         <div style="color:rgb(var(--t-dim));font-size:15px"><span style="color:rgb(var(--t-deep))">${esc(p.name)}</span> — loading the lessons…</div>
       </div>
     </div>

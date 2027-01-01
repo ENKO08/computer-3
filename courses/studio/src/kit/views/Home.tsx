@@ -1,4 +1,4 @@
-// The course home: a short banner, then the course map shared by all CALM courses.
+// The course home: a short banner, then the course map shared by all CALMA courses.
 import { useEffect } from 'react';
 import { C } from '../course';
 import { useStore } from '../store/createStore';
@@ -21,7 +21,7 @@ export function Home() {
   const course = C();
   const { lessons: LESSONS, parts: PARTS, problems: PROBLEMS, topics: TOPICS } = course;
   const prog = useStore(progress, (p) => p);
-  useEffect(() => { document.title = `${course.name} (${course.code}) | CALM`; }, [course]);
+  useEffect(() => { document.title = `${course.name} (${course.code}) | CALMA`; }, [course]);
   const nextUp = LESSONS.find((l) => !prog.lessons[l.id]);
   const started = LESSONS.some((l) => prog.lessons[l.id]);
   const solved = PROBLEMS.filter((p) => prog.problems[p.id] === 'correct').length;

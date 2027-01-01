@@ -45,7 +45,7 @@ const MIDSEM = [
 
 export function Home() {
   const prog = useStore(progress, (p) => p);
-  useEffect(() => { document.title = 'Classical Control Systems | CALM'; }, []);
+  useEffect(() => { document.title = 'Classical Control Systems | CALMA'; }, []);
   const started = LESSONS.some((l) => prog.lessons[l.id]);
   const firstOpen = LESSONS.find((l) => !prog.lessons[l.id]) ?? LESSONS[0];
   return (

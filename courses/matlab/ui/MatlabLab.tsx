@@ -96,17 +96,17 @@ export function MatlabLab({ kind, courseName, examples, lessons, initial }: LabP
     <div className="mx-auto max-w-[1400px] px-4 pb-24 pt-8 lg:px-6">
       <header className="mb-8 max-w-3xl">
         <div className="mb-2 text-[11px] font-semibold uppercase tracking-[0.16em] text-accent">MATLAB Lab · {courseName}</div>
-        <h1 className="text-[1.9rem] font-semibold leading-tight text-ink sm:text-[2.2rem]">Type a function. See it the way MATLAB draws it.</h1>
+        <h1 className="font-serif text-[2.2rem] leading-tight text-ink">Type a function. See it the way MATLAB draws it.</h1>
         <p className="mt-3 text-[15px] leading-relaxed text-ink-dim">
           This lab runs MATLAB code in your browser, with no installation or licence. It knows the commands this course uses: {kind === 'signals' ? 'plot, stem, fplot, conv, filter, fft, residue, laplace, ztrans' : 'tf, feedback, step, stepinfo, bode, margin, rlocus, nyquist, pzmap'} and the rest of everyday MATLAB. The code is real MATLAB, so you can copy it into MATLAB itself.
         </p>
         <div className="mt-4 flex flex-wrap gap-2 text-[12.5px]">
-          <a href="https://matlab.mathworks.com/" target="_blank" rel="noreferrer" className="rounded-md border border-white/12 px-3 py-1.5 font-medium text-ink-dim hover:border-white/25 hover:text-ink">Open MATLAB Online ↗</a>
-          <a href="#matlab-ref" onClick={(e) => { e.preventDefault(); document.getElementById('matlab-ref')?.scrollIntoView({ behavior: 'smooth' }); }} className="rounded-md border border-white/12 px-3 py-1.5 font-medium text-ink-dim hover:border-white/25 hover:text-ink">What the lab understands</a>
+          <a href="https://matlab.mathworks.com/" target="_blank" rel="noreferrer" className="rounded-md border border-ink/[0.14] px-3 py-1.5 font-medium text-ink-dim hover:border-ink/25 hover:text-ink">Open MATLAB Online ↗</a>
+          <a href="#matlab-ref" onClick={(e) => { e.preventDefault(); document.getElementById('matlab-ref')?.scrollIntoView({ behavior: 'smooth' }); }} className="rounded-md border border-ink/[0.14] px-3 py-1.5 font-medium text-ink-dim hover:border-ink/25 hover:text-ink">What the lab understands</a>
         </div>
       </header>
 
-      <section className="mb-10 rounded-2xl border border-white/[0.08] bg-bg-panel p-4 sm:p-6" aria-labelledby="quick-h">
+      <section className="mb-10 rounded-2xl border border-ink/[0.08] bg-bg-panel p-4 sm:p-6" aria-labelledby="quick-h">
         <h2 id="quick-h" className="mb-1 text-[1.15rem] font-semibold text-ink">{kind === 'signals' ? 'Plot a signal' : 'Plot a transfer function'}</h2>
         <p className="mb-5 text-[13.5px] text-ink-dim">{kind === 'signals' ? 'Type x(t) or x[n]. The figure redraws as you type; the code below it is what MATLAB runs.' : 'Type G(s) and pick a plot. The figure and the Command Window update as you type.'}</p>
         {kind === 'signals' ? <QuickSignals onOpen={openCode} /> : <QuickControl onOpen={openCode} />}
@@ -120,7 +120,7 @@ export function MatlabLab({ kind, courseName, examples, lessons, initial }: LabP
           </div>
           <label className="flex min-w-0 items-center gap-2 text-[12.5px] text-ink-dim">
             <span className="shrink-0">Example</span>
-            <select value={exId} onChange={(e) => choose(e.target.value)} className="min-w-0 max-w-[320px] rounded-md border border-white/12 bg-bg px-2 py-1.5 text-[13px] text-ink outline-none focus:border-accent/60">
+            <select value={exId} onChange={(e) => choose(e.target.value)} className="min-w-0 max-w-[320px] rounded-md border border-ink/[0.14] bg-bg px-2 py-1.5 text-[13px] text-ink outline-none focus:border-accent/60">
               {!exId && <option value="">Your code</option>}
               {grouped.map((g) => (
                 <optgroup key={g.lesson} label={lessonTitle(g.lesson) ?? g.lesson}>
@@ -214,13 +214,13 @@ export function MatlabLab({ kind, courseName, examples, lessons, initial }: LabP
         <p className="mb-5 max-w-3xl text-[13.5px] leading-relaxed text-ink-dim">A teaching subset of MATLAB, chosen for {courseName}. If a name is missing the Command Window says so and suggests a near match; the code still runs in MATLAB itself.</p>
         <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
           {REFERENCE.map((g) => (
-            <div key={g.title} className="rounded-xl border border-white/[0.08] bg-bg-panel p-4">
+            <div key={g.title} className="rounded-xl border border-ink/[0.08] bg-bg-panel p-4">
               <h3 className="mb-2 text-[13px] font-semibold text-ink">{g.title}</h3>
               <p className="font-mono text-[12px] leading-[1.75] text-ink-dim">{g.names.join('  ')}</p>
             </div>
           ))}
         </div>
-        <div className="mt-5 max-w-3xl rounded-xl border border-white/[0.08] bg-bg-panel p-4 text-[13px] leading-relaxed text-ink-dim">
+        <div className="mt-5 max-w-3xl rounded-xl border border-ink/[0.08] bg-bg-panel p-4 text-[13px] leading-relaxed text-ink-dim">
           <h3 className="mb-1.5 font-semibold text-ink">Where it differs from MATLAB</h3>
           <ul className="list-disc space-y-1 pl-5">
             <li>No 3-D plots, Simulink, apps or file input; scripts cannot pause for <span className="font-mono">input</span>.</li>

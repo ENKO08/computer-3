@@ -1,11 +1,11 @@
 /** @type {import('tailwindcss').Config} */
 export default {
   darkMode: ['selector', 'html[data-theme=dark]'],
-  content: ['./*/index.html', './src/**/*.{ts,tsx}'],
+  content: ['./*/index.html', './src/**/*.{ts,tsx}', '../matlab/ui/**/*.{ts,tsx}'],
   theme: {
     extend: {
       colors: {
-        // the CALM logo colours: cyan leads, gold highlights, ink writes. Use `deep` for cyan text on light surfaces.
+        // the CALMA logo colours: cyan leads, gold highlights, ink writes. Use `deep` for cyan text on light surfaces.
         brand: { DEFAULT: 'rgb(var(--t-brand) / <alpha-value>)', hover: 'rgb(var(--t-brandhover) / <alpha-value>)', deep: 'rgb(var(--t-deep) / <alpha-value>)', tint: 'rgb(var(--t-tint) / <alpha-value>)' },
         hero: { DEFAULT: 'rgb(var(--t-hero) / <alpha-value>)', button: 'rgb(var(--t-cta) / <alpha-value>)', label: 'rgb(var(--t-ctafg) / <alpha-value>)' },
         on: 'rgb(var(--t-on) / <alpha-value>)', // text on solid cyan or gold

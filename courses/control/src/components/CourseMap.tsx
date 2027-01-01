@@ -1,5 +1,5 @@
 // The course home below its banner: the stages as one list you open a stage at a time, then exam
-// preparation, then how a lesson works. Every CALM course hands its own data to this one layout.
+// preparation, then how a lesson works. Every CALMA course hands its own data to this one layout.
 import type { ReactNode } from 'react';
 
 export interface MapLesson { id: string; title: string; short: ReactNode; minutes: number; done: boolean }

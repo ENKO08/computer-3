@@ -13,21 +13,25 @@ import { Icon } from './components/ui';
 // the MATLAB Lab (engine and page) loads only when it is opened
 const MatlabLab = lazy(() => import('../../../matlab/ui/MatlabLab').then((m) => ({ default: m.MatlabLab })));
 
+/** a plotted peak, for the MATLAB Lab */
+const MatlabIcon = <svg viewBox="0 0 16 16" className="h-3.5 w-3.5" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinejoin="round" strokeLinecap="round" aria-hidden="true"><path d="M1.5 12.5L5 7.5l3 2.5 3.5-7 3 9.5z" /></svg>;
+
 /** The course's own pages, for the top bar and the sidebar. */
-const navFor = (route: string) => [
+const navFor = (route: string, matlab: boolean) => [
   { href: '#home', label: 'Roadmap', icon: Icon.flag, on: route === 'home' || route.startsWith('l-') },
   { href: '#visuals', label: 'Visuals', icon: Icon.visual, on: route === 'visuals' || route.startsWith('v-') },
   { href: '#lab', label: 'Mastery Lab', icon: Icon.target, on: route.startsWith('lab') || route.startsWith('p-') },
+  ...(matlab ? [{ href: '#matlab', label: 'MATLAB', icon: MatlabIcon, on: route === 'matlab' || route.startsWith('matlab-') }] : []),
 ];
 
 function Header({ route }: { route: string }) {
   const course = C();
   const done = useStore(progress, (p) => course.lessons.filter((l) => p.lessons[l.id]).length);
-  const nav = navFor(route);
+  const nav = navFor(route, !!course.matlab);
   return (
     <header className="sticky top-0 z-30 border-b xl:hidden border-ink/[0.07] bg-bg/85 backdrop-blur-md">
       <div className="top-bar mx-auto flex h-14 max-w-[1500px] items-center gap-3 px-4 lg:px-6">
-        <a href="../index.html" className="flex items-center gap-2.5" title="CALM home: all courses">
+        <a href="../index.html" className="flex items-center gap-2.5" title="CALMA home: all courses">
           <CalmMark />
           <span className="hidden font-serif text-[1.35rem] leading-none text-ink min-[480px]:inline">CALMA</span>
         </a>
@@ -57,7 +61,7 @@ export function App() {
   const course = C();
   const route = useHash() || 'home';
   const done = useStore(progress, (p) => course.lessons.filter((l) => p.lessons[l.id]).length);
-  const nav = [...navFor(route), ...(course.extra ? [{ href: course.extra.href, label: course.extra.nav, icon: Icon.out }] : [])];
+  const nav = [...navFor(route, !!course.matlab), ...(course.extra ? [{ href: course.extra.href, label: course.extra.nav, icon: Icon.out }] : [])];
   useEffect(() => { window.scrollTo({ top: 0 }); }, [route]);
   const playing = route.startsWith('p-'); // one problem on its own: no top bar or footer
   let page;
@@ -78,7 +82,7 @@ export function App() {
   return (
     <Shell current={course.code.toLowerCase().replace(' ', '')} nav={nav} done={done} total={course.lessons.length} narrow={route.startsWith('l-') || playing} tabs={!playing}>
       {!playing && <Header route={route} />}
-      <main className={playing ? '' : 'page-in'} key={playing ? route : route.startsWith('lab') ? 'lab' : route}>{page}</main>
+      <main className={playing ? '' : 'page-in'} key={playing ? route : route.startsWith('lab') ? 'lab' : route.startsWith('matlab') ? 'matlab' : route}>{page}</main>
       {!playing && <footer className="border-t border-ink/[0.06] px-4 py-8 text-center text-[12px] leading-relaxed text-ink-mute">
         Your progress is saved on this device only.{' '}
         <a href="../index.html" className="text-accent hover:underline">All courses</a>

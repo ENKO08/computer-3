@@ -36,7 +36,7 @@ export function LabView({ topic }: { topic?: string }) {
   const status = useStore(progress, (p) => p.problems);
   const [, redraw] = useState(0);
   const pick = (x: Partial<typeof chosen>) => { Object.assign(chosen, x); redraw((n) => n + 1); };
-  useEffect(() => { document.title = `Mastery Lab | ${course.short} | CALM`; }, [course]);
+  useEffect(() => { document.title = `Mastery Lab | ${course.short} | CALMA`; }, [course]);
   const list = filtered();
   const levels = (['core', 'stretch', 'exam'] as const).filter((lv) => PROBLEMS.some((p) => p.level === lv));
   const sources = (course.sources ?? []).map((x) => ({ ...x, n: PROBLEMS.filter((p) => p.source.includes(x.match)).length })).filter((x) => x.n);
@@ -68,7 +68,7 @@ export function ProblemPage({ id }: { id: string }) {
   const course = C();
   const status = useStore(progress, (s) => s.problems);
   const p = course.problems.find((x) => x.id === id);
-  useEffect(() => { document.title = p ? `Mastery Lab | ${course.short} | CALM` : course.name; }, [p, course]);
+  useEffect(() => { document.title = p ? `Mastery Lab | ${course.short} | CALMA` : course.name; }, [p, course]);
   if (!p) return <div className="mx-auto max-w-3xl px-5 py-20 text-ink-dim">Problem not found. <a className="text-accent" href="#lab">Back to the Mastery Lab</a></div>;
   const list = filtered();
   return <RichContext.Provider value={{ widget: renderWidget }}><ProblemCard p={p} place={place(list.includes(p) ? list : course.problems.filter((x) => x.topic === p.topic), p, status)} /></RichContext.Provider>;

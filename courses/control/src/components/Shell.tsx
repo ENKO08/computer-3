@@ -1,7 +1,7 @@
 import type { ReactNode } from 'react';
 import { CalmMark } from './CalmMark';
 
-/** The CALM sidebar, shared in style with the home page. It takes over from the top bar on wide screens. */
+/** The CALMA sidebar, shared in style with the home page. It takes over from the top bar on wide screens. */
 export interface NavItem { href: string; label: string; on?: boolean; icon: ReactNode }
 
 const COURSES = [
@@ -11,7 +11,7 @@ const COURSES = [
   { dir: 'math351', name: 'Numerical Analysis' },
   { dir: 'coe363', name: 'Data Structures' },
   { dir: 'stat392', name: 'Probability & Statistics' },
-  { dir: 'coe371', name: 'Microelectronics' },
+  { dir: 'coe371', name: 'Linear Electronics' },
 ];
 
 const HomeIcon = <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinejoin="round"><path d="M2 7l6-5 6 5v6.5H10V9.5H6v4H2z" /></svg>;
@@ -21,7 +21,7 @@ const SHORT: Record<string, string> = { 'All courses': 'Courses', 'Mastery Lab':
 const Sliders = <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" aria-hidden="true"><path d="M4 7h9M17 7h3M4 17h3M11 17h9" /><circle cx="15" cy="7" r="2" /><circle cx="9" cy="17" r="2" /></svg>;
 
 export function Shell({ current, nav, done, total, narrow = false, tabs = true, brand, children }: {
-  /** folder of the open course, or null for a standalone site with no CALM links */
+  /** folder of the open course, or null for a standalone site with no CALMA links */
   current: string | null;
   nav: NavItem[]; done: number; total: number;
   /** lesson pages have their own contents list, so the sidebar shrinks to icons there */
@@ -38,9 +38,9 @@ export function Shell({ current, nav, done, total, narrow = false, tabs = true, 
       <aside className={`calm-side fixed inset-y-0 left-0 z-40 hidden flex-col overflow-y-auto border-r border-ink/[0.08] bg-bg-panel py-6 xl:flex ${narrow ? 'w-[72px] items-center px-3' : 'w-[228px] px-4'}`}>
         <div className={narrow ? '' : 'flex items-center justify-between'}>
         {brand ?? (
-          <a href="../index.html" title="CALM home: all courses" className={`flex items-center gap-2.5 ${narrow ? '' : 'px-2'}`}>
+          <a href="../index.html" title="CALMA home: all courses" className={`flex items-center gap-2.5 ${narrow ? '' : 'px-2'}`}>
             <CalmMark className="h-9 w-9" />
-            <span className={narrow ? 'sr-only' : 'font-serif text-[1.55rem] leading-none text-ink'}>CALM</span>
+            <span className={narrow ? 'sr-only' : 'font-serif text-[1.55rem] leading-none text-ink'}>CALMA</span>
           </a>
         )}
         {!narrow && <theme-toggle class="-my-1" />}

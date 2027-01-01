@@ -1,4 +1,4 @@
-// Hands this course's lessons, practice topics and exam notes to the course map shared by all CALM courses.
+// Hands this course's lessons, practice topics and exam notes to the course map shared by all CALMA courses.
 import { LESSONS, PARTS } from '../lessons';
 import { useStore } from '../store/createStore';
 import { progress } from '../store/progress';

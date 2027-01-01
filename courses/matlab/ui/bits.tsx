@@ -41,7 +41,7 @@ export function CopyButton({ text, label = 'Copy code' }: { text: string; label?
   return (
     <button
       onClick={async () => { setState((await copyText(text)) ? 'done' : 'fail'); setTimeout(() => setState('idle'), 1600); }}
-      className="rounded-md border border-white/12 px-2.5 py-1 text-[12px] font-medium text-ink-dim transition-colors hover:border-white/25 hover:text-ink"
+      className="rounded-md border border-ink/[0.14] px-2.5 py-1 text-[12px] font-medium text-ink-dim transition-colors hover:border-ink/25 hover:text-ink"
     >
       {state === 'done' ? 'Copied' : state === 'fail' ? 'Select and copy' : label}
     </button>

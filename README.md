@@ -12,13 +12,13 @@ in the student's browser.
 | MATH 351 Numerical Analysis | lessons in `courses/studio/`, practice CBE in `courses/math351/` | studio kit; CBE: plain HTML and JavaScript |
 | COE 363 Data Structures and Algorithms | `courses/studio/` | studio kit |
 | STAT 392 Probability and Statistics | `courses/studio/` | studio kit |
-| COE 371 Microelectronics | `courses/coe371/` | Vite 5, React 18, Tailwind 3 |
+| COE 371 Linear Electronics | `courses/coe371/` | Vite 5, React 18, Tailwind 3 |
 
 The home page is `hub/index.html` (plain HTML). Light and dark colours live in `theme/theme.css`, and the theme button in `theme/theme.js`; the build puts both into every page. The phone layout (screens up to 860px: bottom tab bar, tiles, pills) lives in `theme/phone.css`.
 
 ## Colours
 
-Every page uses the colours of the CALM logo: cyan `#58C4DD` for banners, buttons and the selected page, gold `#F0C674`
+Every page uses the colours of the CALMA logo: cyan `#58C4DD` for banners, buttons and the selected page, gold `#F0C674`
 for highlights and near-black `#0E1117` for text. Cyan is too light to read as text on white, so text and thin lines use
 a darker cyan, `#0B6F87`, and a darker gold, `#946200`. Inside diagrams, red, green, blue and purple keep their meanings.
 The tokens are in each app’s `tailwind.config.js` (`brand`, `gold`), or `src/index.css` for the two trainers.

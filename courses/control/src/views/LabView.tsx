@@ -40,7 +40,7 @@ function Heading({ tab }: { tab: 'practice' | 'challenges' }) {
 export function LabView({ topic, tab }: { topic?: string; tab: 'practice' | 'challenges' }) {
   const status = useStore(progress, (p) => p.problems);
   const wins = useStore(progress, (p) => p.challenges);
-  useEffect(() => { document.title = 'Mastery Lab | Classical Control | CALM'; }, []);
+  useEffect(() => { document.title = 'Mastery Lab | Classical Control | CALMA'; }, []);
   const list = ORDERED;
   const units = TOPICS.map((t) => ({
     id: t.id, label: t.label, gold: t.midsem, lessons: t.lessons.flatMap((id) => { const l = lessonById(id); return l ? [{ href: `#l-${id}`, label: l.title }] : []; }),
@@ -66,7 +66,7 @@ export function LabView({ topic, tab }: { topic?: string; tab: 'practice' | 'cha
 export function ProblemPage({ id }: { id: string }) {
   const status = useStore(progress, (s) => s.problems);
   const p = PROBLEMS.find((x) => x.id === id);
-  useEffect(() => { document.title = 'Mastery Lab | Classical Control | CALM'; }, []);
+  useEffect(() => { document.title = 'Mastery Lab | Classical Control | CALMA'; }, []);
   if (!p) return <div className="mx-auto max-w-3xl px-5 py-20 text-ink-dim">Problem not found. <a className="text-cy" href="#lab">Back to the Mastery Lab</a></div>;
   return <RichContext.Provider value={{ widget: renderWidget }}><ProblemCard p={p} place={place(ORDERED, p, status)} /></RichContext.Provider>;
 }

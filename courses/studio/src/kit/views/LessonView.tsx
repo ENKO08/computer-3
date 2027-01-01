@@ -26,7 +26,7 @@ export function LessonView({ id }: { id: string }) {
   const { lessons: LESSONS, parts: PARTS, topics: TOPICS, problems: PROBLEMS } = course;
   const lesson = lessonById(id);
   const prog = useStore(progress, (p) => p);
-  useEffect(() => { document.title = lesson ? `${lesson.nav} | ${course.short} | CALM` : course.name; }, [lesson, course]);
+  useEffect(() => { document.title = lesson ? `${lesson.nav} | ${course.short} | CALMA` : course.name; }, [lesson, course]);
   if (!lesson) return <div className="mx-auto max-w-3xl px-5 py-20 text-ink-dim">Lesson not found. <a className="text-accent" href="#home">Back to the roadmap</a></div>;
   const idx = LESSONS.findIndex((l) => l.id === id);
   const prev = LESSONS[idx - 1], next = LESSONS[idx + 1];

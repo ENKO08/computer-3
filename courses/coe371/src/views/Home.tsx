@@ -66,7 +66,7 @@ export function Home() {
   return (
     <div>
       <CourseHero lines={['See the channel.', 'Feel the gain.']}
-        text="Microelectronics from op amps to CMOS logic. Move a slider and the device, its curves and the numbers all follow."
+        text="Linear Electronics from op amps to CMOS logic. Move a slider and the device, its curves and the numbers all follow."
         action={{ href: `#l-${firstOpen.id}`, label: started ? 'Continue the lessons' : 'Start the lessons' }}
         second={{ href: '#sims', label: 'Open the simulators' }}
         stats={{ done: LESSONS.filter((l) => prog.lessons[l.id]).length, total: LESSONS.length, solved: PROBLEMS.filter((p) => prog.problems[p.id] === 'correct').length, problems: PROBLEMS.length }}

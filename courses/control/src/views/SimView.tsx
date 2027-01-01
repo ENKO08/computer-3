@@ -5,7 +5,7 @@ import { useStore } from '../store/createStore';
 
 export function SimView() {
   const mode = useStore(simStore, (s) => s.mode);
-  useEffect(() => { document.title = 'Simulator | Classical Control | CALM'; }, []);
+  useEffect(() => { document.title = 'Simulator | Classical Control | CALMA'; }, []);
   return (
     <div className="mx-auto max-w-[1500px] px-4 pb-20 pt-6 lg:px-6">
       <h1 className="font-serif text-[2rem] leading-tight text-ink">Simulator</h1>

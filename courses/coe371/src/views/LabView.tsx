@@ -22,7 +22,7 @@ const ORDERED = TOPICS.flatMap((t) => PROBLEMS.filter((p) => p.topic === t.id));
 
 export function LabView({ topic }: { topic?: string }) {
   const status = useStore(progress, (p) => p.problems);
-  useEffect(() => { document.title = `Mastery Lab | Microelectronics | ${COURSE.site}`; }, []);
+  useEffect(() => { document.title = `Mastery Lab | Linear Electronics | ${COURSE.site}`; }, []);
   const list = ORDERED;
   const units = TOPICS.map((t) => ({
     id: t.id, label: t.label, lessons: t.lessons.flatMap((id) => { const l = lessonById(id); return l ? [{ href: `#l-${id}`, label: l.nav }] : []; }),
@@ -34,7 +34,7 @@ export function LabView({ topic }: { topic?: string }) {
 export function ProblemPage({ id }: { id: string }) {
   const status = useStore(progress, (s) => s.problems);
   const p = PROBLEMS.find((x) => x.id === id);
-  useEffect(() => { document.title = `Mastery Lab | Microelectronics | ${COURSE.site}`; }, []);
+  useEffect(() => { document.title = `Mastery Lab | Linear Electronics | ${COURSE.site}`; }, []);
   if (!p) return <div className="mx-auto max-w-3xl px-5 py-20 text-ink-dim">Problem not found. <a className="text-ac" href="#lab">Back to the Mastery Lab</a></div>;
   return <ProblemCard p={p} place={place(ORDERED, p, status)} />;
 }

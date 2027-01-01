@@ -45,7 +45,7 @@ export function QuickSignals({ onOpen }: { onOpen: (code: string) => void }) {
   return (
     <div className="grid gap-5 lg:grid-cols-[minmax(0,0.92fr)_minmax(0,1.08fr)]">
       <div className="min-w-0 space-y-4">
-        <div className="inline-flex rounded-lg border border-white/10 bg-bg p-0.5 text-[13px]" role="tablist" aria-label="Kind of signal">
+        <div className="inline-flex rounded-lg border border-ink/10 bg-bg p-0.5 text-[13px]" role="tablist" aria-label="Kind of signal">
           {(['ct', 'dt'] as const).map((m) => (
             <button key={m} role="tab" aria-selected={mode === m} onClick={() => { setMode(m); if (m !== mode) { const p = PRESETS.find((x) => x.mode === m)!; load(p); } }} className={`rounded-md px-3 py-1.5 font-medium transition-colors ${mode === m ? 'bg-accent/[0.16] text-accent' : 'text-ink-dim hover:text-ink'}`}>
               {m === 'ct' ? 'Continuous x(t)' : 'Discrete x[n]'}
@@ -65,7 +65,7 @@ export function QuickSignals({ onOpen }: { onOpen: (code: string) => void }) {
                 spellCheck={false}
                 autoCapitalize="off"
                 autoCorrect="off"
-                className={`w-full rounded-lg border bg-bg px-3 py-2.5 font-mono text-[14px] text-ink outline-none transition-colors focus:border-accent/60 ${built.errorAt === k || (errText && k === 0 && built.errorAt < 0 && fns.length === 1) ? 'border-co/60' : 'border-white/10'}`}
+                className={`w-full rounded-lg border bg-bg px-3 py-2.5 font-mono text-[14px] text-ink outline-none transition-colors focus:border-accent/60 ${built.errorAt === k || (errText && k === 0 && built.errorAt < 0 && fns.length === 1) ? 'border-co/60' : 'border-ink/10'}`}
                 placeholder={mode === 'ct' ? 'exp(-2*t).*u(t)' : '0.8.^n.*u(n)'}
                 aria-label={`${NAMES[k]}(${v})`}
               />
@@ -76,11 +76,11 @@ export function QuickSignals({ onOpen }: { onOpen: (code: string) => void }) {
           )}
         </div>
         <div className="flex flex-wrap items-end gap-3 text-[12.5px] text-ink-dim">
-          <label>from {v} =<input value={lo} onChange={(e) => setLo(e.target.value)} inputMode="decimal" className="ml-1.5 w-20 rounded-md border border-white/10 bg-bg px-2 py-1.5 font-mono text-[13px] text-ink outline-none focus:border-accent/60" /></label>
-          <label>to {v} =<input value={hi} onChange={(e) => setHi(e.target.value)} inputMode="decimal" className="ml-1.5 w-20 rounded-md border border-white/10 bg-bg px-2 py-1.5 font-mono text-[13px] text-ink outline-none focus:border-accent/60" /></label>
+          <label>from {v} =<input value={lo} onChange={(e) => setLo(e.target.value)} inputMode="decimal" className="ml-1.5 w-20 rounded-md border border-ink/10 bg-bg px-2 py-1.5 font-mono text-[13px] text-ink outline-none focus:border-accent/60" /></label>
+          <label>to {v} =<input value={hi} onChange={(e) => setHi(e.target.value)} inputMode="decimal" className="ml-1.5 w-20 rounded-md border border-ink/10 bg-bg px-2 py-1.5 font-mono text-[13px] text-ink outline-none focus:border-accent/60" /></label>
         </div>
         {errText && (
-          <div className="rounded-lg border border-co/30 bg-co/[0.07] px-3 py-2.5 text-[12.5px] leading-relaxed text-[#FFB4AE]" role="alert">
+          <div className="rounded-lg border border-co/30 bg-co/[0.07] px-3 py-2.5 text-[12.5px] leading-relaxed text-co" role="alert">
             <span className="font-semibold">MATLAB would stop here: </span>{errText}
             {hint && <div className="mt-1 text-ink-dim">{hint}</div>}
           </div>
@@ -94,7 +94,7 @@ export function QuickSignals({ onOpen }: { onOpen: (code: string) => void }) {
           <div className="mb-1.5 text-[11px] font-semibold uppercase tracking-[0.12em] text-ink-mute">Try one</div>
           <div className="flex flex-wrap gap-1.5">
             {PRESETS.map((p) => (
-              <button key={p.label} onClick={() => load(p)} className="rounded-full border border-white/10 px-2.5 py-1 text-[12px] text-ink-dim transition-colors hover:border-accent/50 hover:text-ink">{p.label}</button>
+              <button key={p.label} onClick={() => load(p)} className="rounded-full border border-ink/10 px-2.5 py-1 text-[12px] text-ink-dim transition-colors hover:border-accent/50 hover:text-ink">{p.label}</button>
             ))}
           </div>
         </div>
@@ -109,7 +109,7 @@ export function QuickSignals({ onOpen }: { onOpen: (code: string) => void }) {
       </div>
       <div className="min-w-0 space-y-3">
         <div ref={box} className="min-w-0">
-          {fig ? <FigureView fig={fig} width={Math.min(width, 640)} /> : <div className="flex aspect-[4/3] max-w-[640px] items-center justify-center rounded-md border border-dashed border-white/10 text-[13px] text-ink-mute">{errText ? 'Fix the expression to see the figure' : 'Drawing…'}</div>}
+          {fig ? <FigureView fig={fig} width={Math.min(width, 640)} /> : <div className="flex aspect-[4/3] max-w-[640px] items-center justify-center rounded-md border border-dashed border-ink/10 text-[13px] text-ink-mute">{errText ? 'Fix the expression to see the figure' : 'Drawing…'}</div>}
         </div>
         {built.code && (
           <div>

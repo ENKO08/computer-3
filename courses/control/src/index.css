@@ -2,6 +2,8 @@
 @tailwind components;
 @tailwind utilities;
 
+/* the shared MATLAB Lab reads the course colour from here */
+:root { --accent: var(--t-deep); }
 html, body { background: rgb(var(--t-bg)); color: rgb(var(--t-ink)); }
 body { font-family: Inter, system-ui, sans-serif; -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility; }
 ::selection { background: rgb(var(--t-deep) / 0.3); }

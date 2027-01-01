@@ -54,7 +54,7 @@ export function QuickControl({ onOpen }: { onOpen: (code: string) => void }) {
   return (
     <div className="grid gap-5 lg:grid-cols-[minmax(0,0.92fr)_minmax(0,1.08fr)]">
       <div className="min-w-0 space-y-4">
-        <div className="inline-flex rounded-lg border border-white/10 bg-bg p-0.5 text-[13px]" role="tablist" aria-label="How to enter G(s)">
+        <div className="inline-flex rounded-lg border border-ink/10 bg-bg p-0.5 text-[13px]" role="tablist" aria-label="How to enter G(s)">
           {(['expr', 'nd'] as const).map((m) => (
             <button key={m} role="tab" aria-selected={mode === m} onClick={() => setMode(m)} className={`rounded-md px-3 py-1.5 font-medium transition-colors ${mode === m ? 'bg-accent/[0.16] text-accent' : 'text-ink-dim hover:text-ink'}`}>
               {m === 'expr' ? 'G(s) in s' : 'Numerator / denominator'}
@@ -65,19 +65,19 @@ export function QuickControl({ onOpen }: { onOpen: (code: string) => void }) {
           <label className="block">
             <span className="mb-1 block text-[12px] font-medium text-ink-dim"><span className="font-mono text-ink">G(s)</span> =</span>
             <input value={g} onChange={(e) => setG(e.target.value)} spellCheck={false} autoCapitalize="off" autoCorrect="off" aria-label="G(s)"
-              className={`w-full rounded-lg border bg-bg px-3 py-2.5 font-mono text-[14px] text-ink outline-none focus:border-accent/60 ${errText ? 'border-co/60' : 'border-white/10'}`} placeholder="10/(s^2 + 2*s + 10)" />
+              className={`w-full rounded-lg border bg-bg px-3 py-2.5 font-mono text-[14px] text-ink outline-none focus:border-accent/60 ${errText ? 'border-co/60' : 'border-ink/10'}`} placeholder="10/(s^2 + 2*s + 10)" />
           </label>
         ) : (
           <div className="grid grid-cols-2 gap-2.5">
-            <label className="block"><span className="mb-1 block text-[12px] font-medium text-ink-dim">num</span><input value={num} onChange={(e) => setNum(e.target.value)} spellCheck={false} className="w-full rounded-lg border border-white/10 bg-bg px-3 py-2.5 font-mono text-[14px] text-ink outline-none focus:border-accent/60" /></label>
-            <label className="block"><span className="mb-1 block text-[12px] font-medium text-ink-dim">den</span><input value={den} onChange={(e) => setDen(e.target.value)} spellCheck={false} className="w-full rounded-lg border border-white/10 bg-bg px-3 py-2.5 font-mono text-[14px] text-ink outline-none focus:border-accent/60" /></label>
+            <label className="block"><span className="mb-1 block text-[12px] font-medium text-ink-dim">num</span><input value={num} onChange={(e) => setNum(e.target.value)} spellCheck={false} className="w-full rounded-lg border border-ink/10 bg-bg px-3 py-2.5 font-mono text-[14px] text-ink outline-none focus:border-accent/60" /></label>
+            <label className="block"><span className="mb-1 block text-[12px] font-medium text-ink-dim">den</span><input value={den} onChange={(e) => setDen(e.target.value)} spellCheck={false} className="w-full rounded-lg border border-ink/10 bg-bg px-3 py-2.5 font-mono text-[14px] text-ink outline-none focus:border-accent/60" /></label>
           </div>
         )}
         <div>
           <div className="mb-1.5 text-[11px] font-semibold uppercase tracking-[0.12em] text-ink-mute">Plot</div>
           <div className="flex flex-wrap gap-1.5">
             {PLOTS.map((p) => (
-              <button key={p.id} onClick={() => setPlot(p.id)} aria-pressed={plot === p.id} className={`rounded-md border px-2.5 py-1.5 text-[12.5px] font-medium transition-colors ${plot === p.id ? 'border-accent/60 bg-accent/[0.14] text-accent' : 'border-white/10 text-ink-dim hover:text-ink'}`}>{p.label}</button>
+              <button key={p.id} onClick={() => setPlot(p.id)} aria-pressed={plot === p.id} className={`rounded-md border px-2.5 py-1.5 text-[12.5px] font-medium transition-colors ${plot === p.id ? 'border-accent/60 bg-accent/[0.14] text-accent' : 'border-ink/10 text-ink-dim hover:text-ink'}`}>{p.label}</button>
             ))}
           </div>
           <label className="mt-2.5 inline-flex cursor-pointer items-center gap-2 text-[12.5px] text-ink-dim">
@@ -86,7 +86,7 @@ export function QuickControl({ onOpen }: { onOpen: (code: string) => void }) {
           </label>
         </div>
         {errText && (
-          <div className="rounded-lg border border-co/30 bg-co/[0.07] px-3 py-2.5 text-[12.5px] leading-relaxed text-[#FFB4AE]" role="alert">
+          <div className="rounded-lg border border-co/30 bg-co/[0.07] px-3 py-2.5 text-[12.5px] leading-relaxed text-co" role="alert">
             <span className="font-semibold">MATLAB would stop here: </span>{errText}
             {hint && <div className="mt-1 text-ink-dim">{hint}</div>}
           </div>
@@ -96,7 +96,7 @@ export function QuickControl({ onOpen }: { onOpen: (code: string) => void }) {
           <div className="mb-1.5 text-[11px] font-semibold uppercase tracking-[0.12em] text-ink-mute">Try one</div>
           <div className="flex flex-wrap gap-1.5">
             {PRESETS.map((p) => (
-              <button key={p.label} onClick={() => { setMode('expr'); setG(p.g); setPlot(p.plot); }} className="rounded-full border border-white/10 px-2.5 py-1 text-[12px] text-ink-dim transition-colors hover:border-accent/50 hover:text-ink">{p.label}</button>
+              <button key={p.label} onClick={() => { setMode('expr'); setG(p.g); setPlot(p.plot); }} className="rounded-full border border-ink/10 px-2.5 py-1 text-[12px] text-ink-dim transition-colors hover:border-accent/50 hover:text-ink">{p.label}</button>
             ))}
           </div>
         </div>
@@ -112,14 +112,14 @@ export function QuickControl({ onOpen }: { onOpen: (code: string) => void }) {
           <div className="flex flex-wrap items-center gap-1.5 text-[12px]">
             <span className="mr-1 text-ink-mute">Characteristics:</span>
             {(['peak', 'settle', 'rise', 'final'] as const).map((k) => (
-              <button key={k} onClick={() => setMarks({ ...marks, [k]: !marks[k] })} aria-pressed={marks[k]} className={`rounded-full border px-2.5 py-0.5 transition-colors ${marks[k] ? 'border-accent/60 bg-accent/[0.14] text-accent' : 'border-white/10 text-ink-dim hover:text-ink'}`}>
+              <button key={k} onClick={() => setMarks({ ...marks, [k]: !marks[k] })} aria-pressed={marks[k]} className={`rounded-full border px-2.5 py-0.5 transition-colors ${marks[k] ? 'border-accent/60 bg-accent/[0.14] text-accent' : 'border-ink/10 text-ink-dim hover:text-ink'}`}>
                 {k === 'peak' ? 'Peak response' : k === 'settle' ? 'Settling time' : k === 'rise' ? 'Rise time' : 'Steady state'}
               </button>
             ))}
           </div>
         )}
         <div ref={box} className="min-w-0">
-          {fig ? <FigureView fig={fig} width={Math.min(width, 640)} marks={marks} /> : <div className="flex aspect-[4/3] max-w-[640px] items-center justify-center rounded-md border border-dashed border-white/10 text-[13px] text-ink-mute">{errText ? 'Fix G(s) to see the figure' : 'Drawing…'}</div>}
+          {fig ? <FigureView fig={fig} width={Math.min(width, 640)} marks={marks} /> : <div className="flex aspect-[4/3] max-w-[640px] items-center justify-center rounded-md border border-dashed border-ink/10 text-[13px] text-ink-mute">{errText ? 'Fix G(s) to see the figure' : 'Drawing…'}</div>}
         </div>
         {built.code && (
           <div>

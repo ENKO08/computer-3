@@ -87,7 +87,7 @@ export function App() {
           <div className="flex shrink-0 items-center gap-2.5">
             <a href="../../index.html" className="flex min-h-11 items-center gap-2 font-head text-lg font-semibold" title="CALMA home: all courses" aria-label="CALMA home: all courses">
               <CalmMark className="h-7 w-7" />
-              <span className="phone-hide">CALM</span>
+              <span className="phone-hide">CALMA</span>
             </a>
             <span className="phone-hide text-mute" aria-hidden="true">/</span>
             <a href="../index.html" className="font-head text-lg font-semibold hover:text-ctrl" title="COE 381 lessons">COE 381</a>

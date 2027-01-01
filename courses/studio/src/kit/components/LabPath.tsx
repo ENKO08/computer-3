@@ -22,7 +22,7 @@ const ICON: Record<StepKind | 'done' | 'star', ReactNode> = {
 const plain = (t: string) => t.replace(/[$*\\{}]/g, '');
 const WIND = [0, 1, 1.6, 1, 0, -1, -1.6, -1];
 
-/** Cal, the CALM logo with eyes. */
+/** Cal, the CALMA logo with eyes. */
 export function Cal({ happy = false, className = '' }: { happy?: boolean; className?: string }) {
   return (
     <svg viewBox="0 0 96 96" className={className} aria-hidden="true">
